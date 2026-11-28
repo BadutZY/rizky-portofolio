@@ -617,7 +617,7 @@ export const projects: Project[] = [
     role: "Full Stack",
     duration: "About 1 week",
     team: "Solo for the website, within the 3 person Equinox Interactive team",
-    stack: ["React", "TypeScript", "CSS", "Tailwind CSS", "Vite", "Vercel"],
+    stack: ["Next.JS", "TypeScript", "CSS", "Tailwind CSS", "Vercel"],
     highlights: [
       "A hero with the slogan \"Small Team. Big Dreams.\" over a BoxSiege background",
       "About section with our story, our vision and our mission",
@@ -636,7 +636,7 @@ export const projects: Project[] = [
       { value: 2, suffix: "", label: "Themes, dark and light" },
     ],
     link: "https://equinoxinteractive.vercel.app/",
-    repo: "https://github.com/EquinoxInteractive/EquinoxInteractiveWebsite",
+    repo: "https://github.com/EquinoxInteractive/EquinoxInteractiveWebsiteNextJS",
     art: "landing",
     gallery: [
       "/projects/equinox-website.webp",

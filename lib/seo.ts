@@ -85,37 +85,37 @@ export const pages: Record<PageKey, PageInfo> = {
   home: {
     path: "/",
     name: "Home",
-    title: `${site.name} | ${site.roles[0]} & ${site.roles[1]}, ${city}`,
+    title: `${site.name} | Official Website`,
     description: `${site.intro} ${site.status}.`,
   },
   about: {
     path: "/about",
     name: label("/about", "About"),
-    title: `About Me, ${site.roles[0]} from ${city}, ${country}`,
+    title: "About Me",
     description: `About ${site.name}, a ${site.roles[0].toLowerCase()} from ${city}, ${country}. ${about.heroMeta[2].text}, ${about.heroMeta[1].text}. Story, journey, interests and music.`,
   },
   projects: {
     path: "/projects",
     name: label("/projects", "Projects"),
-    title: "Projects: Websites, Web Apps and Games",
+    title: "Projects",
     description: `${projects.length} projects by ${site.name}: websites, web apps, a 3D web experience and web games built with React, TypeScript, Supabase and Vercel. Search, filter and read each case study.`,
   },
   skills: {
     path: "/skills",
     name: label("/skills", "Skills"),
-    title: "Skills and Tech Stack",
+    title: "Skills",
     description: `The tech stack of ${site.name}: ${skillNames.length} technologies in ${skills.length} categories, including React, Next.js, Laravel, TypeScript, Supabase, Kotlin and Godot, plus the tools used every day.`,
   },
   experience: {
     path: "/experience",
     name: label("/experience", "Experience"),
-    title: "Experience, Education and Minecraft Mods",
+    title: "Experience",
     description: `From a first HTML website in 2023 to full-stack and game projects: the experience, Software Engineering education, competitions and Minecraft mods on Modrinth and CurseForge of ${site.name}.`,
   },
   contact: {
     path: "/contact",
     name: label("/contact", "Contact"),
-    title: "Contact, Collaborate or Request a Website",
+    title: "Contact",
     description: `Contact ${site.name} in ${city}, ${country} to collaborate on a project or ask for a website. Reach out on Instagram, X or GitHub. Usually replies within a day.`,
   },
 };
