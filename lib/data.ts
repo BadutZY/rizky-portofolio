@@ -9,7 +9,7 @@ export const site = {
   location: "Bogor, Indonesia",
   geo: { city: "Bogor", region: "West Java", country: "Indonesia", lat: -6.595, lon: 106.8166 },
   timezone: "Asia/Jakarta",
-  email: "",
+  email: "rizkimputra364@gmail.com",
   intro:
     "I'm a 17-year-old vibe coder from Bogor who builds websites, games and Minecraft mods, one curious experiment at a time.",
   available: true,
@@ -29,10 +29,15 @@ export const nav: NavItem[] = [
   { label: "Contact", href: "/contact", blurb: "Let's collaborate" },
 ];
 
+const linkedin = { href: "https://www.linkedin.com/in/rizky-mp/", handle: "Rizky Maulana Putra" };
+
 export const socials = [
   { label: "GitHub", href: "https://github.com/BadutZY", icon: "github", handle: "@BadutZY" },
   { label: "Instagram", href: "https://www.instagram.com/rzky.mp_36/", icon: "instagram", handle: "@rzky.mp_36" },
   { label: "X", href: "https://x.com/BadutZYY_", icon: "x", handle: "@BadutZYY_" },
+  ...(linkedin.href.trim()
+    ? [{ label: "LinkedIn", href: linkedin.href.trim(), icon: "linkedin", handle: linkedin.handle.trim() || site.name }]
+    : []),
 ];
 
 /**

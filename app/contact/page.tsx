@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/seo/JsonLd";
 import { contactGraph, pageMeta } from "@/lib/seo";
-import { site, socials } from "@/lib/data";
+import { site } from "@/lib/data";
 import PageHero from "@/components/pages/PageHero";
-import ContactForm from "@/components/pages/ContactForm";
-import CopyEmail from "@/components/pages/CopyEmail";
 import Faq from "@/components/pages/Faq";
 import SectionHead from "@/components/pages/SectionHead";
 import Icon from "@/components/ui/Icon";
 import Reveal from "@/components/ui/Reveal";
-import Magnetic from "@/components/ui/Magnetic";
 import Marquee from "@/components/ui/Marquee";
 import Clock from "@/components/ui/Clock";
 import Tilt from "@/components/about/Tilt";
@@ -23,9 +20,7 @@ export const metadata: Metadata = pageMeta("contact");
 const BAND = ["Say hello", "Let's collaborate", "Websites", "Games", "Minecraft mods", "New ideas"];
 
 export default function ContactPage() {
-  // The form and the email card only appear once site.email is filled in (lib/data.ts).
-  const hasEmail = site.email.trim().length > 0;
-
+  // No form. Once site.email is filled in (lib/data.ts), SocialCards adds an Email row with a copy button.
   return (
     <div className="ct-page">
       <JsonLd data={contactGraph()} />
@@ -35,33 +30,10 @@ export default function ContactPage() {
       <section className="sec-sm">
         <div className="wrap contact-grid">
           <Reveal>
-            {hasEmail ? (
-              <div className="form-card ct-card" id="ct-start">
-                <p className="ct-kicker">
-                  <i /> Send a message
-                </p>
-                <ContactForm />
-              </div>
-            ) : (
-              <SocialCards />
-            )}
+            <SocialCards />
           </Reveal>
 
           <aside className="cinfo">
-            {hasEmail && (
-              <Reveal delay={80}>
-                <Tilt max={5} scale={1.02}>
-                  <div className="cinfo-card spot ct-info">
-                    <span className="cinfo-ic ct-wig"><Icon name="mail" size={20} /></span>
-                    <div>
-                      <p>Email</p>
-                      <a href={`mailto:${site.email}`}>{site.email}</a>
-                    </div>
-                    <CopyEmail />
-                  </div>
-                </Tilt>
-              </Reveal>
-            )}
             <Reveal delay={140}>
               <Tilt max={5} scale={1.02}>
                 <div className="cinfo-card spot ct-info">
@@ -97,21 +69,6 @@ export default function ContactPage() {
                 </div>
               </Tilt>
             </Reveal>
-            {hasEmail && (
-              <Reveal delay={320}>
-                <ul className="csocial ct-soc">
-                  {socials.map((s) => (
-                    <li key={s.label}>
-                      <Magnetic strength={0.3}>
-                        <a href={s.href} target="_blank" rel="noreferrer" aria-label={s.label} data-cursor={s.label}>
-                          <Icon name={s.icon} size={22} />
-                        </a>
-                      </Magnetic>
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            )}
           </aside>
         </div>
       </section>

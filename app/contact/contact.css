@@ -67,6 +67,20 @@
 .ct-row:hover .ct-go-a { transform: translate(130%, -130%); }
 .ct-row:hover .ct-go-b { transform: none; }
 @media (max-width: 440px) { .ct-row { grid-template-columns: auto 1fr auto; } .ct-row-n { display: none; } }
+.ct-row-mail { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.75rem; align-items: stretch; }
+.ct-row-mail .mag { min-width: 0; }
+.ct-row-mail .ct-copy-row { width: clamp(60px, 9vw, 76px); height: auto; border-radius: 22px; }
+.ct-row-mail .ct-copy-tip { right: 0; }
+.ct-copy-lbl { display: none; }
+@media (max-width: 560px) {
+  .ct-row-mail { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+  .ct-row-mail .ct-copy-row { width: 100%; height: 3.4rem; display: flex; align-items: center; justify-content: center; }
+  .ct-row-mail .ct-copy-i { top: 0; bottom: 0; left: 1.4rem; }
+  .ct-row-mail .ct-copy-lbl { display: block; font-size: 0.95rem; font-weight: 600; letter-spacing: -0.01em; }
+  .ct-row-mail .ct-lbl-b, .ct-row-mail .ct-copy.ok .ct-lbl-a { display: none; }
+  .ct-row-mail .ct-copy.ok .ct-lbl-b { display: inline; }
+  .ct-row-mail .ct-copy-tip { display: none; }
+}
 
 /* info cards */
 .ct-info { transform-style: preserve-3d; }
