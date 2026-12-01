@@ -287,7 +287,7 @@ export const projects: Project[] = [
       { value: 2, suffix: "", label: "Live platforms tracked" },
       { value: 3, suffix: "", label: "Screen sizes designed" },
     ],
-    link: "https://vyrezta.vercel.app",
+    link: "#",
     art: "blog",
     featured: true,
     gallery: [
@@ -583,7 +583,7 @@ export const projects: Project[] = [
     role: "Web Developer",
     duration: "About 1 week",
     team: "Solo, as the only member of BadutZY Studio",
-    stack: ["React", "TypeScript", "CSS", "Tailwind CSS", "Vite", "Vercel"],
+    stack: ["Next.JS", "React", "TypeScript", "CSS", "Tailwind CSS", "Vite", "Vercel"],
     highlights: [
       "A hero introducing a solo indie game studio, with buttons to the games and the studio story",
       "About and Vision sections explaining who is behind the studio and what it aims for",
@@ -602,7 +602,7 @@ export const projects: Project[] = [
       { value: 7, suffix: "", label: "Sections on the site" },
     ],
     link: "https://badutzy-studio.vercel.app/",
-    repo: "https://github.com/BadutZY-Studio/badutzy-studio-website",
+    repo: "https://github.com/BadutZY-Studio/badutzy-studio-website-nextjs",
     art: "blog",
     gallery: [
       "/projects/badutzy-studio.webp",
@@ -622,7 +622,7 @@ export const projects: Project[] = [
     role: "Full Stack",
     duration: "About 1 week",
     team: "Solo for the website, within the 3 person Equinox Interactive team",
-    stack: ["Next.JS", "TypeScript", "CSS", "Tailwind CSS", "Vercel"],
+    stack: ["Next.JS", "React", "TypeScript", "CSS", "Tailwind CSS", "Vercel"],
     highlights: [
       "A hero with the slogan \"Small Team. Big Dreams.\" over a BoxSiege background",
       "About section with our story, our vision and our mission",
