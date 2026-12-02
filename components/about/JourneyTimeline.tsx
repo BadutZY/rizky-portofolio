@@ -6,10 +6,6 @@ import Reveal from "@/components/ui/Reveal";
 
 type Step = { year: string; title: string; text: string };
 
-/**
- * Timeline with a line that draws itself while you scroll. Each step turns on when the line reaches its dot
- * (year fills in, card lights up) and the step under the reading line is the "current" one.
- */
 export default function JourneyTimeline({ items }: { items: Step[] }) {
   const root = useRef<HTMLDivElement>(null);
 
@@ -21,7 +17,6 @@ export default function JourneyTimeline({ items }: { items: Step[] }) {
     const track = el.querySelector<HTMLElement>(".jt-track");
     if (!rows.length || !line || !track) return;
 
-    // vertical center of a step's dot, measured from the top of the list
     const dotY = (row: HTMLElement) => {
       const d = row.querySelector<HTMLElement>(".jt-dot")!;
       return row.offsetTop + d.offsetTop + d.offsetHeight / 2;
@@ -48,7 +43,7 @@ export default function JourneyTimeline({ items }: { items: Step[] }) {
     ScrollTrigger.addEventListener("refreshInit", place);
 
     const ctx = gsap.context(() => {
-      const READ = "62%"; // the reading line: 62% down the viewport
+      const READ = "62%";
       gsap.fromTo(
         line,
         { scaleY: 0 },
@@ -84,7 +79,6 @@ export default function JourneyTimeline({ items }: { items: Step[] }) {
       });
     }, el);
 
-    // fonts and the map above/below change heights after first paint
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
     return () => {

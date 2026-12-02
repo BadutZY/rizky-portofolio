@@ -12,7 +12,7 @@ import ExperienceTimeline from "@/components/experience/ExperienceTimeline";
 import EducationShowcase from "@/components/experience/EducationShowcase";
 import HoverList from "@/components/experience/HoverList";
 import ExpCta from "@/components/experience/ExpCta";
-import "../about/about.css"; // side rail and shared band spacing
+import "../about/about.css";
 import "./experience.css";
 
 export const metadata: Metadata = pageMeta("experience");
@@ -24,7 +24,6 @@ const sections = [
   { id: "exp-cta", label: "Contact" },
 ];
 
-// everything the page talks about, taken from the data so the bands never need editing by hand
 const topBand = [...experience, ...education].map((e) => e.title).concat(competitions.map((c) => c.title), published.map((p) => p.title));
 const bottomBand = projects.map((p) => p.title);
 

@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import { gsap, reducedMotion } from "@/lib/gsap";
 
-/** Paragraph whose words light up one by one while you scroll through it (GSAP scrub, same idea as the Home statement). */
 export default function ScrollWords({
   text,
   className = "lead",

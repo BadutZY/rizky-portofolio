@@ -14,7 +14,6 @@ import ContributionGraph from "@/components/pages/ContributionGraph";
 import { getContributions } from "@/lib/github";
 import "./skills.css";
 
-// the page is rebuilt at most once an hour, which also refreshes the GitHub contribution data
 export const revalidate = 3600;
 
 export const metadata: Metadata = pageMeta("skills");

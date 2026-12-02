@@ -12,7 +12,6 @@ function FactCard({ f, i }: { f: Fact; i: number }) {
   );
 }
 
-/** Quick facts as simple cards: staggered entrance and a plain hover (border and background). */
 export default function FactGrid({ facts }: { facts: Fact[] }) {
   return (
     <ul className="facts2">

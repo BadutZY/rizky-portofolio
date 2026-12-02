@@ -5,7 +5,6 @@ import { scrollToTarget } from "@/components/layout/SmoothScroll";
 
 type Sec = { id: string; label: string };
 
-/** Side navigation for the About page: dots for each section, the active one follows the scroll, click to glide there. */
 export default function AboutRail({ sections }: { sections: Sec[] }) {
   const [active, setActive] = useState(0);
   const [shown, setShown] = useState(false);

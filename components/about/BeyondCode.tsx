@@ -34,7 +34,6 @@ function FunCard({ f, i }: { f: Fun; i: number }) {
   );
 }
 
-/** Interests pop in with an Anime.js stagger and are pulled toward the pointer; fun facts are tilting spring cards. */
 export default function BeyondCode({ interests, funFacts }: { interests: string[]; funFacts: Fun[] }) {
   const list = useRef<HTMLUListElement>(null);
 

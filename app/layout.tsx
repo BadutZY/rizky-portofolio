@@ -29,7 +29,6 @@ export const viewport: Viewport = {
   ],
 };
 
-// Runs before render so the theme never flashes and the intro is not repeated within a session.
 const boot = `try{var d=document.documentElement;d.dataset.theme=localStorage.getItem('theme')||'dark';if(sessionStorage.getItem('intro'))d.dataset.intro='skip'}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

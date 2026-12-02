@@ -3,7 +3,6 @@
 import { useRef, type ReactNode } from "react";
 import { m, useMotionValue, useSpring, useTransform } from "motion/react";
 
-/** Card that tilts toward the pointer with spring physics (Motion). Mouse only, so touch scrolling is never blocked. */
 export default function Tilt({ children, className = "", max = 9, scale = 1.025 }: { children: ReactNode; className?: string; max?: number; scale?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const px = useMotionValue(0);

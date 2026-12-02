@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo";
 
-/** AI search and assistant crawlers. They are named on purpose so the intent (GEO and AIO) is explicit. */
 const AI_BOTS = [
   "GPTBot",
   "OAI-SearchBot",

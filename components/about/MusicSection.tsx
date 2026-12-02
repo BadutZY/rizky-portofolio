@@ -7,8 +7,6 @@ import Icon from "@/components/ui/Icon";
 import Tilt from "@/components/about/Tilt";
 import { music, ytMusicUrl } from "@/lib/music";
 
-/* ───────── YouTube IFrame API (loaded once, only when the section comes near the screen) ───────── */
-
 declare global {
   interface Window {
     YT?: any;
@@ -39,11 +37,8 @@ function loadYT(): Promise<any> {
   return ytLoading;
 }
 
-/* ───────── helpers ───────── */
-
 const BARS = 64;
 
-/** A stable, good looking fake waveform (same on the server and the client), different for every song. */
 function makeWave(seed: string, n = BARS): number[] {
   let h = 2166136261;
   for (let i = 0; i < seed.length; i++) {
@@ -86,8 +81,6 @@ function Eq({ on }: { on: boolean }) {
     </span>
   );
 }
-
-/* ───────── one player (pill with waveform) ───────── */
 
 type CardProps = {
   i: number;
@@ -222,8 +215,6 @@ const TrackCard = memo(function TrackCard({ i, id, title, artist, isActive, play
   );
 });
 
-/* ───────── the whole section ───────── */
-
 export default function MusicSection() {
   const { tracks, playlist } = music;
 
@@ -245,7 +236,6 @@ export default function MusicSection() {
   const pending = useRef<number | null>(null);
   const starting = useRef(false);
 
-  // an image that failed before React attached the onError handler
   useEffect(() => {
     const el = img.current;
     if (el && el.complete && el.naturalWidth === 0) setImgOk(false);
@@ -259,7 +249,6 @@ export default function MusicSection() {
         navigator.mediaSession.setActionHandler("play", () => player.current?.playVideo());
         navigator.mediaSession.setActionHandler("pause", () => player.current?.pauseVideo());
       } catch {
-        /* not supported */
       }
     },
     [tracks, playlist.title],
@@ -279,7 +268,6 @@ export default function MusicSection() {
     [tracks, setMedia],
   );
 
-  /** Create the (invisible) YouTube player. Called when the section is near the screen, or on the first click. */
   const ensure = useCallback(() => {
     if (player.current || starting.current || !host.current) return;
     starting.current = true;
@@ -359,7 +347,6 @@ export default function MusicSection() {
       try {
         player.current?.destroy?.();
       } catch {
-        /* ignore */
       }
       player.current = null;
       ready.current = false;
@@ -368,7 +355,6 @@ export default function MusicSection() {
     };
   }, [ensure]);
 
-  // progress: ask the player for the time while a song is playing
   useEffect(() => {
     if (!playing) return;
     const t = window.setInterval(() => {
@@ -386,7 +372,6 @@ export default function MusicSection() {
       const p = player.current;
       setStarted(true);
       if (!p || !ready.current) {
-        // the player is still loading: remember the click and start as soon as it is ready
         pending.current = i;
         activeRef.current = i;
         setActive(i);
@@ -428,7 +413,6 @@ export default function MusicSection() {
           <div className="pl-in">
             <div className="pl-art">
               {imgOk ? (
-                // eslint-disable-next-line @next/next/no-img-element
                 <img ref={img} src={playlist.cover} alt={`${playlist.title} cover`} loading="lazy" decoding="async" onError={() => setImgOk(false)} />
               ) : (
                 <div className="pl-ph" aria-hidden>

@@ -20,7 +20,6 @@ export const metadata: Metadata = pageMeta("contact");
 const BAND = ["Say hello", "Let's collaborate", "Websites", "Games", "Minecraft mods", "New ideas"];
 
 export default function ContactPage() {
-  // No form. Once site.email is filled in (lib/data.ts), SocialCards adds an Email row with a copy button.
   return (
     <div className="ct-page">
       <JsonLd data={contactGraph()} />

@@ -6,19 +6,8 @@ import { gsap, ScrollTrigger, reducedMotion } from "@/lib/gsap";
 import { whenGo } from "@/lib/motion";
 import Icon from "@/components/ui/Icon";
 
-// useLayoutEffect on the client (so the hidden start state is set before the first paint), plain useEffect on the server
 const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
-/**
- * Big quote.
- *  - Entrance: words rise out of their mask. This is a plain CSS transition started by an IntersectionObserver,
- *    NOT a ScrollTrigger animation, so a layout refresh (fonts, images, resize) can never rewind it and leave the
- *    quote hidden. The words are only hidden while JavaScript is running, so without JS the quote is simply visible.
- *  - Scroll: words light up with a GSAP scrub (opacity only). A scrub is recalculated from the scroll position on every
- *    refresh, so it can never get stuck either.
- *  - The quote mark drifts with scroll (GSAP) and leans toward the pointer with a spring (Motion) on different elements,
- *    so their transforms never clash.
- */
 export default function QuoteBlock({ text }: { text: string }) {
   const fig = useRef<HTMLElement>(null);
   const drift = useRef<HTMLDivElement>(null);
@@ -28,7 +17,6 @@ export default function QuoteBlock({ text }: { text: string }) {
   const sy = useSpring(y, { stiffness: 90, damping: 16, mass: 0.8 });
   const words = text.split(" ");
 
-  // 1) entrance: hide the words (JS only), then reveal them when the quote is on screen and the curtain/intro is gone
   useIsoLayoutEffect(() => {
     const el = fig.current;
     if (!el || reducedMotion()) return;
@@ -51,7 +39,6 @@ export default function QuoteBlock({ text }: { text: string }) {
       );
       io.observe(el);
     });
-    // the quote must never stay hidden: if nothing has revealed it after 9s, show it anyway
     failsafe = window.setTimeout(show, 9000);
 
     return () => {
@@ -62,7 +49,6 @@ export default function QuoteBlock({ text }: { text: string }) {
     };
   }, []);
 
-  // 2) scroll-driven light up and the drifting quote mark
   useEffect(() => {
     const el = fig.current;
     if (!el || reducedMotion()) return;
@@ -87,7 +73,6 @@ export default function QuoteBlock({ text }: { text: string }) {
       }
     }, el);
 
-    // fonts, images and the page curtain all change the height of the page: measure again when they are done
     const refresh = () => ScrollTrigger.refresh();
     document.fonts?.ready.then(refresh);
     window.addEventListener("load", refresh);
