@@ -25,7 +25,6 @@ function Point({ text, i }: { text: string; i: number }) {
   );
 }
 
-/** First few points are always visible, the rest open with a smooth height animation. */
 function Points({ points }: { points: string[] }) {
   const [open, setOpen] = useState(false);
   const id = useId();
@@ -34,7 +33,6 @@ function Points({ points }: { points: string[] }) {
 
   const toggle = () => {
     setOpen((o) => !o);
-    // heights change, so scroll-linked positions below must be measured again once the motion is done
     window.setTimeout(() => ScrollTrigger.refresh(), 720);
   };
 
@@ -68,13 +66,6 @@ function Points({ points }: { points: string[] }) {
   );
 }
 
-/**
- * Scroll-driven timeline.
- * - the line draws itself and each dot lights up (with one ping) when the line reaches it, reversing on the way back up
- * - the chapter under the reading line is "current": its card lifts and its year fills in
- * - the big year is sticky next to long cards and scrambles into place; hovering a card scrambles it again
- * - the ghost number inside each card drifts with the scroll, cards tilt toward the pointer (mouse only)
- */
 export default function ExperienceTimeline({
   items,
   icon = "briefcase",
@@ -94,7 +85,6 @@ export default function ExperienceTimeline({
     const track = el.querySelector<HTMLElement>(".xt-track");
     if (!rows.length || !line || !track) return;
 
-    // vertical center of a dot, measured from the top of the list
     const dotY = (row: HTMLElement) => {
       const d = row.querySelector<HTMLElement>(".xt-dot")!;
       return row.offsetTop + d.offsetTop + d.offsetHeight / 2;
@@ -120,7 +110,6 @@ export default function ExperienceTimeline({
     el.classList.add("xt-ready");
     ScrollTrigger.addEventListener("refreshInit", place);
 
-    // year text: scrambles into place the first time its chapter turns on, and again on hover
     const cancels = new Map<HTMLElement, () => void>();
     const finals = new Map<HTMLElement, string>();
     const scramble = (row: HTMLElement) => {
@@ -144,7 +133,7 @@ export default function ExperienceTimeline({
     }
 
     const ctx = gsap.context(() => {
-      const READ = "62%"; // the reading line: 62% down the viewport
+      const READ = "62%";
       gsap.fromTo(
         line,
         { scaleY: 0 },
@@ -194,7 +183,6 @@ export default function ExperienceTimeline({
       });
     }, el);
 
-    // fonts and the content above change heights after first paint
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
     return () => {

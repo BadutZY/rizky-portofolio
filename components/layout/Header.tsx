@@ -21,10 +21,8 @@ export default function Header() {
     setTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
   }, []);
 
-  // close the menu after any navigation
   useEffect(() => setOpen(false), [pathname]);
 
-  // the full-screen menu is mobile/tablet only: close it if the window grows into the desktop layout
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1040px)");
     const onChange = (e: MediaQueryListEvent) => e.matches && setOpen(false);
@@ -32,7 +30,6 @@ export default function Header() {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  // header gains a blurred backdrop once scrolled, hides while scrolling down and returns on scroll up
   const menuOpen = useRef(false);
   menuOpen.current = open;
   useEffect(() => {
@@ -62,7 +59,6 @@ export default function Header() {
     };
   }, [pathname]);
 
-  // lock scroll while the menu is open
   const opened = useRef(false);
   useEffect(() => {
     if (!open && !opened.current) return;
@@ -87,7 +83,6 @@ export default function Header() {
     };
     const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } };
     if (!doc.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return apply();
-    // circular reveal from the button: the whole page changes theme in one smooth sweep instead of piece by piece
     const r = e.currentTarget.getBoundingClientRect();
     const x = r.left + r.width / 2;
     const y = r.top + r.height / 2;

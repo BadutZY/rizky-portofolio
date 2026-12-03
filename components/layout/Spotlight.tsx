@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 
-/** One delegated pointer listener feeds --mx/--my to the card under the pointer (see .spot in globals.css). */
 export default function Spotlight() {
   useEffect(() => {
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;

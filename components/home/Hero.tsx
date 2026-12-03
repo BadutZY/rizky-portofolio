@@ -38,10 +38,8 @@ function RoleCycle() {
   );
 }
 
-/** Overlay copies of every word for the glitch. The hero uses only three of the five layers the page titles have (no torn slices). */
 const LAYERS = ["r", "c", "x"] as const;
 
-/** One word of the name, split into letters. Same markup as components/ui/GlitchTitle.tsx, so both effects work on it. */
 function NameWord({ w }: { w: string }) {
   return (
     <span className="st-word gt-word" data-gword>
@@ -71,12 +69,10 @@ export default function Hero() {
   const [first, ...rest] = site.name.split(" ");
   const marquee = skillNames;
 
-  // fit the name to the container: measure the real rendered text and size the font so every line fits
-  // (width scales linearly with font-size, so one measurement is exact). Re-runs on resize and when fonts load.
   useEffect(() => {
     const title = titleRef.current;
     if (!title) return;
-    const MAX = 13 * 16; // 13rem
+    const MAX = 13 * 16;
     const MIN = 28;
     let raf = 0;
     const fit = () => {
@@ -85,7 +81,6 @@ export default function Hero() {
         const avail = title.clientWidth;
         if (!avail) return;
         const size = parseFloat(getComputedStyle(title).fontSize) || 100;
-        // each line is a max-content box, so offsetWidth is the real text width (and ignores any glitch transform)
         let widest = 0;
         title.querySelectorAll<HTMLElement>(".hl > span").forEach((el) => {
           widest = Math.max(widest, el.offsetWidth);
@@ -107,7 +102,6 @@ export default function Hero() {
     };
   }, []);
 
-  // name: idle glitch (one word at a time) + ASCII lens under the pointer, the light versions (see `lite` in lib/)
   useEffect(() => {
     const title = titleRef.current;
     const wrap = wrapRef.current;
@@ -116,7 +110,6 @@ export default function Hero() {
     if (!title || !wrap || !inner || !canvas) return;
     const stopGlitch = attachTitleGlitch(inner, { lite: true });
     const stopLens = attachAsciiLens(wrap, inner, canvas, { lite: true });
-    // once the name has finished rising in: let glitch slices overflow the line boxes and enable the hover lens
     let t = 0;
     const stopGo = whenGo(() => {
       t = window.setTimeout(() => title.classList.add("is-revealed"), 1500);

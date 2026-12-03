@@ -9,7 +9,6 @@ import { scrollToTop, scrollToTarget } from "./SmoothScroll";
 
 type Ctx = {
   navigate: (href: string) => void;
-  /** called by the template whenever a new page has mounted */
   enter: (path: string) => void;
 };
 
@@ -30,10 +29,6 @@ function indexFor(path: string) {
   return String(i + 1).padStart(2, "0");
 }
 
-/**
- * Page transition: monochrome bars rise to cover the screen, the page name
- * is revealed, the route changes, and the bars fall away to open the new page.
- */
 export default function TransitionProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -74,13 +69,11 @@ export default function TransitionProvider({ children }: { children: React.React
         covered.current = false;
       },
     });
-    // 1) the page name leaves smoothly (slide up + fade) while the curtain is still closed ...
     const EXIT = 0.6;
     const STAG = 0.07;
     const exitEnd = EXIT + STAG * Math.max(0, words().length - 1);
     t.to(words(), { yPercent: -115, duration: EXIT, ease: "power3.inOut", stagger: STAG }, 0);
     t.to(words(), { opacity: 0, duration: EXIT * 0.6, ease: "power1.in", stagger: STAG }, EXIT * 0.35);
-    // 2) ... and only once it is completely gone do the bars open, so no text can sit on the new page
     t.set(label.current, { autoAlpha: 0 }, exitEnd);
     t.add(() => setGo(true), exitEnd + 0.12);
     t.to(bars(), { scaleY: 0, transformOrigin: "50% 0%", duration: 0.85, ease: "power4.inOut", stagger: { each: 0.06, from: "center" } }, exitEnd + 0.02);
@@ -114,7 +107,6 @@ export default function TransitionProvider({ children }: { children: React.React
         },
       });
       t.fromTo(bars(), { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.7, ease: "power4.inOut", stagger: { each: 0.06, from: "edges" } }, 0);
-      // the name only starts once the bars have (almost) covered the screen, so it never sits on the old page
       const TEXT_AT = 0.6;
       t.to(words(), { yPercent: 0, duration: 0.6, ease: "power4.out", stagger: 0.05 }, TEXT_AT);
       t.to({}, { duration: 0.25 }, ">");
@@ -131,10 +123,8 @@ export default function TransitionProvider({ children }: { children: React.React
       if (first || same) return;
       scrollToTop();
       requestAnimationFrame(() => ScrollTrigger.refresh());
-      // new page mounts hidden under the curtain; animations restart when "go" turns back on
       setGo(false);
       if (!covered.current && !reducedMotion() && overlay.current) {
-        // browser back/forward: cover instantly so the page still opens with the curtain
         setLabel(path);
         gsap.set(overlay.current, { autoAlpha: 1 });
         gsap.set(label.current, { autoAlpha: 1 });
@@ -159,7 +149,6 @@ export default function TransitionProvider({ children }: { children: React.React
           <span key={i} className="cv-bar" />
         ))}
       </div>
-      {/* sibling of the curtain, so its blend mode works against the page as well as the bars */}
       <div ref={label} className="cv-label" aria-hidden>
         <span className="cv-mask">
           <span className="cv-w cv-index" data-cv-index>

@@ -3,7 +3,6 @@ import Reveal from "@/components/ui/Reveal";
 import Icon from "@/components/ui/Icon";
 import SectionHead from "@/components/pages/SectionHead";
 
-/** Home summary of the Experience page: latest hands-on work and education, kept short. */
 export default function ExperiencePreview() {
   const latest = experience[0];
   const school = education[0];

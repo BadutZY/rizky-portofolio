@@ -1,12 +1,9 @@
-/** Small, dependency-free effects used on the Contact page. Everything cleans up after itself. */
-
 export const prefersReduced = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export const hasFinePointer = () =>
   typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-/** Expanding circle from the click point. The host element needs `position: relative; overflow: hidden` (class .ct-rip). */
 export function ripple(e: React.PointerEvent<HTMLElement> | React.MouseEvent<HTMLElement>) {
   if (prefersReduced()) return;
   const host = e.currentTarget;
@@ -22,7 +19,6 @@ export function ripple(e: React.PointerEvent<HTMLElement> | React.MouseEvent<HTM
   window.setTimeout(() => dot.remove(), 1200);
 }
 
-/** Monochrome particle burst from an element (success moment). Uses the Web Animations API, then removes every node. */
 export function burst(origin: HTMLElement, count = 34) {
   if (prefersReduced()) return;
   const r = origin.getBoundingClientRect();

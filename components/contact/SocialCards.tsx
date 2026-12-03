@@ -11,7 +11,6 @@ import { ripple } from "./fx";
 
 type Item = { label: string; href: string; icon: string; handle: string; mail?: boolean };
 
-/** One big row per platform. The fill sweeps in from the side the pointer entered, the handle decodes, the arrow flies out. */
 function Row({ s, i }: { s: Item; i: number }) {
   const ref = useRef<HTMLAnchorElement>(null);
   const handle = useRef<HTMLElement>(null);

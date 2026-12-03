@@ -9,7 +9,6 @@ type Props = LinkProps &
     href: string;
   };
 
-/** next/link that plays the page curtain before changing route. Modified clicks keep native behavior. */
 const TransitionLink = forwardRef<HTMLAnchorElement, Props>(function TransitionLink({ href, onClick, target, ...rest }, ref) {
   const { navigate } = usePageTransition();
   return (

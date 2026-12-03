@@ -3,13 +3,6 @@
 import { useEffect, useRef } from "react";
 import { hasFinePointer, prefersReduced } from "./fx";
 
-/**
- * Ambient layer behind the whole Contact page:
- *  - a soft light that follows the pointer with easing (one element, transform only)
- *  - a faint grid that fades out toward the bottom
- *  - slowly floating outline shapes with a light pointer parallax
- * Everything pauses when the tab is hidden, and the pointer parts only run with a mouse.
- */
 export default function ContactBackdrop() {
   const root = useRef<HTMLDivElement>(null);
   const glow = useRef<HTMLDivElement>(null);

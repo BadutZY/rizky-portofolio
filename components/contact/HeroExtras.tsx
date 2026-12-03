@@ -10,7 +10,6 @@ import { prefersReduced } from "./fx";
 const WORDS = ["website", "web app", "game", "Minecraft mod", "crazy idea"];
 const RING = "SAY HELLO • LET'S COLLABORATE • ";
 
-/** Live state of the site owner, derived from a timezone (no network). */
 function useAvailability(tz: string) {
   const [state, setState] = useState<{ label: string; on: boolean }>({ label: "Checking...", on: false });
   useEffect(() => {
@@ -27,17 +26,12 @@ function useAvailability(tz: string) {
   return state;
 }
 
-/**
- * Strip under the page title: a sentence whose last word decodes into the next one every few seconds,
- * a live availability pill, and a rotating badge that jumps to the form or the social cards.
- */
 export default function HeroExtras({ timezone, targetId }: { timezone: string; targetId: string }) {
   const word = useRef<HTMLSpanElement>(null);
   const root = useRef<HTMLDivElement>(null);
   const ring = useRef<SVGSVGElement>(null);
   const av = useAvailability(timezone);
 
-  // word cycler, paused offscreen and while the tab is hidden
   useEffect(() => {
     const el = word.current;
     const host = root.current;
@@ -64,7 +58,6 @@ export default function HeroExtras({ timezone, targetId }: { timezone: string; t
     };
   }, []);
 
-  // the badge speeds up on hover and eases back (rotation is driven by one rAF, not by restarting CSS)
   useEffect(() => {
     const svg = ring.current;
     if (!svg || prefersReduced()) return;

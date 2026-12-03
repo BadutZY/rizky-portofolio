@@ -4,7 +4,6 @@ import Icon from "@/components/ui/Icon";
 import Magnetic from "@/components/ui/Magnetic";
 import TransitionLink from "@/components/layout/TransitionLink";
 
-/** Closing call to action with the socials. The FAQ now lives only on the Contact page. */
 export default function ContactCta() {
   return (
     <>

@@ -5,7 +5,6 @@ import Icon from "@/components/ui/Icon";
 import { gsap } from "@/lib/gsap";
 import { scrollToTarget } from "./SmoothScroll";
 
-/** Top progress bar plus a floating back-to-top button with a progress ring. No polling: scroll plus ResizeObserver. */
 export default function ScrollProgress() {
   const bar = useRef<HTMLDivElement>(null);
   const ring = useRef<SVGCircleElement>(null);

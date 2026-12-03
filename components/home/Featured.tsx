@@ -9,7 +9,6 @@ import StackTag from "@/components/ui/StackTag";
 import SectionHead from "@/components/pages/SectionHead";
 import ProjectModal from "@/components/pages/ProjectModal";
 
-/** Sticky stacking project cards: each card slides over the previous one, which scales back. */
 export default function Featured() {
   const root = useRef<HTMLElement>(null);
   const list = projects.filter((p) => p.featured);

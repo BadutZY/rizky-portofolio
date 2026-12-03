@@ -7,13 +7,10 @@ import Reveal from "@/components/ui/Reveal";
 import Icon from "@/components/ui/Icon";
 import TransitionLink from "@/components/layout/TransitionLink";
 
-/** Large statement whose words light up one by one as you scroll through it. */
 export default function Statement() {
   const root = useRef<HTMLElement>(null);
   const words = about.statement.split(" ");
 
-  // words light up as you scroll through the text. Only a class is toggled when a word flips (the fade is a CSS
-  // transition), so scrolling does no per-frame work here (the old version scrubbed 40 tweens every frame).
   useEffect(() => {
     const el = root.current;
     if (!el) return;

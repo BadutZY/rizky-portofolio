@@ -5,11 +5,6 @@ import { m, useMotionValue, useSpring, useTransform } from "motion/react";
 
 const TARGETS = "a, button, input, textarea, select, summary, [data-cursor], [data-cursor-snap]";
 
-/**
- * Cursor built on Motion springs. It follows the pointer with spring physics, grows over links, shows a
- * label for [data-cursor="Label"], and morphs into the outline of buttons and chips (snap) so the target
- * feels "picked up". Mouse and trackpad only. No blend modes, so it costs nothing while scrolling.
- */
 export default function Cursor() {
   const wrap = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLDivElement>(null);
@@ -49,7 +44,6 @@ export default function Cursor() {
       cancelSettle?.();
       cancelEnter?.();
     };
-    /** while snapped, the outline stays on the element and leans slightly toward the pointer */
     const snapTo = (el: HTMLElement, cx: number, cy: number) => {
       const rc = el.getBoundingClientRect();
       px.set(rc.left + rc.width / 2 + (cx - (rc.left + rc.width / 2)) * 0.12);
@@ -65,12 +59,6 @@ export default function Cursor() {
       if (label.current) label.current.textContent = text;
       b.classList.toggle("snap", snap);
     };
-    /**
-     * Leaving a snapped outline in two calm steps instead of one jump:
-     * 1) the outline stays hollow and shrinks into a small ring,
-     * 2) only then does it fill in (CSS fade) and settle into its final size.
-     * Without a snapped outline there is nothing to wait for, so it applies at once.
-     */
     const settle = (apply: () => void) => {
       cancelAll();
       if (!b.classList.contains("snap")) {
@@ -132,7 +120,6 @@ export default function Cursor() {
         cancelAll();
         set(text.length > 4 ? 84 : 68, 42, text);
       } else if (snappable) {
-        // Two calm steps: 1) the dot turns into a hollow ring where it is, 2) only then does the hollow outline grow around the element.
         cancelAll();
         snapEl = null;
         ox.set(0);

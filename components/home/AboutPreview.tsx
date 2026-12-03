@@ -6,7 +6,6 @@ import SectionHead from "@/components/pages/SectionHead";
 import BadgeSection from "@/components/pages/BadgeSection";
 import TransitionLink from "@/components/layout/TransitionLink";
 
-/** Home summary of the About page, kept short: portrait, one intro paragraph and four quick facts. The rest lives on /about. */
 const QUICK = ["Age", "Year", "Focus", "Status"];
 
 export default function AboutPreview() {

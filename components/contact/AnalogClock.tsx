@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import { site } from "@/lib/data";
 
-/** Tiny analog clock for the site owner's timezone. Hands move with a spring-like tick, updated once a second. */
 export default function AnalogClock() {
   const h = useRef<SVGLineElement>(null);
   const m = useRef<SVGLineElement>(null);

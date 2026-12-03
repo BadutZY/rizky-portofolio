@@ -2,16 +2,11 @@ import type { Entry } from "@/lib/data";
 import Icon from "@/components/ui/Icon";
 import Reveal from "@/components/ui/Reveal";
 
-/** "Grade 10: Pascal..." becomes a label and a text. Points without a short label before the colon keep the whole text. */
 const parse = (p: string) => {
   const i = p.indexOf(":");
   return i > 0 && i <= 14 ? { k: p.slice(0, i), v: p.slice(i + 1).trim() } : { k: "", v: p };
 };
 
-/**
- * Education as a stepper: a line fills from step to step while the dots light up in turn (CSS, started by Reveal),
- * hovering one step dims the others, and the last step of an ongoing course is marked as the current one.
- */
 export default function EducationShowcase({ items }: { items: Entry[] }) {
   return (
     <div className="edu-list">

@@ -5,7 +5,6 @@ import Reveal from "@/components/ui/Reveal";
 const CODING_SINCE = 2023;
 
 export default function Stats() {
-  // Numbers set by hand in about.stats win; otherwise they are counted from the real data on the site.
   const stats =
     about.stats.length > 0
       ? about.stats

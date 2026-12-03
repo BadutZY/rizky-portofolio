@@ -1,7 +1,6 @@
 import { skillNames } from "@/lib/data";
 import Marquee from "@/components/ui/Marquee";
 
-/** Decorative closing marquee under the skills summary. */
 export default function SkillsBand() {
   const a = skillNames;
   const b = [...a].reverse();

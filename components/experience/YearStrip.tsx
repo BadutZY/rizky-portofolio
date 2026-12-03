@@ -7,15 +7,9 @@ import type { Entry } from "@/lib/data";
 
 const yearOf = (period: string) => /\d{4}/.exec(period)?.[0] ?? period;
 
-/**
- * Horizontal "route map" of the chapters, oldest on the left. The line draws itself and the dots light up one by one
- * when it scrolls into view; later it follows the timeline below and any dot glides you to its chapter.
- * `items` are newest first (same order as the timeline); `targetPrefix` matches the ids set on the timeline rows.
- */
 export default function YearStrip({ items, targetPrefix }: { items: Entry[]; targetPrefix: string }) {
   const [active, setActive] = useState<number | null>(null);
 
-  // chronological order, but keep the original index so every dot knows which card it belongs to
   const chrono = items.map((e, i) => ({ e, i })).reverse();
 
   useEffect(() => {

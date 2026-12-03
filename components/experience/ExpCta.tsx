@@ -9,10 +9,6 @@ import Reveal from "@/components/ui/Reveal";
 import SplitText from "@/components/ui/SplitText";
 import TransitionLink from "@/components/layout/TransitionLink";
 
-/**
- * Closing card. The title rises word by word, a big arrow turns and drifts while the card scrolls past,
- * and the border and background glow where the pointer is (the .spot / --mx --my system used on all cards).
- */
 export default function ExpCta() {
   const root = useRef<HTMLDivElement>(null);
 

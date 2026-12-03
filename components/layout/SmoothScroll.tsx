@@ -4,10 +4,8 @@ import { useEffect } from "react";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger, reducedMotion } from "@/lib/gsap";
 
-/** Active Lenis instance (null with reduced motion or before mount). */
 export const lenisRef: { current: Lenis | null } = { current: null };
 
-/** Smoothed scroll velocity in px per frame, signed. Read from any animation loop, no listeners needed. */
 export const scrollState = { velocity: 0, direction: 0 };
 
 export function scrollToTop() {
@@ -24,8 +22,6 @@ export function scrollToTarget(target: string | number | HTMLElement, offset = -
   else target.scrollIntoView({ behavior: "smooth" });
 }
 
-// Several things can lock page scrolling at once (intro, menu, project modal). A plain on/off switch lets
-// one of them unlock the page while another still needs it locked, so locks are counted instead.
 let locks = 0;
 
 export function lockScroll(lock: boolean) {
@@ -38,10 +34,6 @@ export function lockScroll(lock: boolean) {
   document.documentElement.style.overflow = locked ? "hidden" : "";
 }
 
-/**
- * Lenis smooth scrolling driven by the GSAP ticker, so ScrollTrigger, Lenis and every other animation
- * loop share one requestAnimationFrame and always see the same scroll position in the same frame.
- */
 export default function SmoothScroll() {
   useEffect(() => {
     if (reducedMotion()) return;
@@ -49,7 +41,7 @@ export default function SmoothScroll() {
       lerp: 0.1,
       wheelMultiplier: 1,
       smoothWheel: true,
-      syncTouch: false, // touch keeps native momentum, which is smoother and cheaper on phones
+      syncTouch: false,
       allowNestedScroll: true,
       autoRaf: false,
     });
@@ -63,13 +55,11 @@ export default function SmoothScroll() {
 
     const tick = (t: number) => {
       lenis.raf(t * 1000);
-      // ease the velocity so consumers (ticker, skew) never see a hard jump
       scrollState.velocity += (lenis.velocity - scrollState.velocity) * 0.18;
     };
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
-    // page height changes (accordion, images, fonts) must refresh scroll animations, but only once things settle
     let t = 0;
     const ro = new ResizeObserver(() => {
       window.clearTimeout(t);

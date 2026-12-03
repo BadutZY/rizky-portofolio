@@ -2,7 +2,6 @@ import { competitions, experience, projects, published } from "@/lib/data";
 import Counter from "@/components/ui/Counter";
 import Reveal from "@/components/ui/Reveal";
 
-/** Count-up numbers taken straight from the data on this site, so they can never go out of date. */
 export default function ExpStats() {
   const stats = [
     { value: experience.length, label: "Chapters so far" },

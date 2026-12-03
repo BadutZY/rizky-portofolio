@@ -27,7 +27,6 @@ function HoverRow({ r, i, icon }: { r: Row; i: number; icon: string }) {
       cancel.current();
       cancel.current = scrambleTo(yr.current, r.year, 480);
     }
-    // touch has no hover, so the highlight plays once on tap and fades again
     if (touch) {
       window.clearTimeout(timer.current);
       timer.current = window.setTimeout(() => setHot(false), 900);
@@ -61,7 +60,6 @@ function HoverRow({ r, i, icon }: { r: Row; i: number; icon: string }) {
   );
 }
 
-/** List whose rows draw their top line when scrolled into view, then fill, scramble the year and show an arrow on hover or tap. */
 export default function HoverList({ rows, icon }: { rows: Row[]; icon: string }) {
   return (
     <ul className="hv">
