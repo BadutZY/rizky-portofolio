@@ -11,7 +11,6 @@ import Icon from "@/components/ui/Icon";
 type Grid = { lon0: number; lat1: number; step: number; rows: string[] };
 type Layer = { step: number; lon: Float32Array; lat: Float32Array; kind: Uint8Array };
 
-/** Turn a generated dot grid (one string per row: 0 sea, 1 land, 2 Indonesia) into flat arrays of land dots. */
 function decode(g: Grid): Layer {
   const lon: number[] = [], lat: number[] = [], kind: number[] = [];
   g.rows.forEach((row, r) => {
@@ -44,19 +43,12 @@ const km = (lat: number, lon: number) => {
   return 12742 * Math.asin(Math.sqrt(a));
 };
 const dms = (v: number, pos: string, neg: string) => `${Math.abs(v).toFixed(4)}° ${v >= 0 ? pos : neg}`;
-/** How visible a dot layer is for its on-screen dot spacing: fades in as dots get far enough apart, out when they get too sparse. */
 const vis = (s: number, small: boolean) => {
   const k = small ? 0.9 : 1;
   const t = s < 2 * k ? 0 : s < 3.4 * k ? (s - 2 * k) / (1.4 * k) : s < 9.5 ? 1 : s < 17 ? 1 - (s - 9.5) / 7.5 : 0;
   return t * t * (3 - 2 * t);
 };
 
-/**
- * Dot-matrix map of the world that zooms from the whole planet, to Indonesia, to West Java, with a pin on Bogor.
- * Built from real country borders (see lib/geo-dots.ts). Three dot layers of different detail cross-fade as you zoom.
- * Interaction: dots swell and lean away from the pointer, a dashed line measures the distance from Bogor to the pointer
- * (with live latitude and longitude), a click sends a ripple, and clicking Indonesia or the pin zooms in.
- */
 export default function LocationMap() {
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -87,7 +79,7 @@ export default function LocationMap() {
     let visible = false, seen = false, alive = true;
     let targets: { cx: number; cy: number; ls: number }[] = [];
     const cam = { cx: 0, cy: 13, ls: 0 };
-    let intro = 0; // 0..1 fade-in of the whole map
+    let intro = 0;
     let prev = 0, lastActive = 0, lastDraw = 0;
     const m = { x: 0, y: 0, on: false, px: 0, py: 0, tpx: 0, tpy: 0 };
     let ripples: { x: number; y: number; t0: number }[] = [];
@@ -150,15 +142,14 @@ export default function LocationMap() {
         const v = vis(s, small) * ease;
         if (v < 0.02) continue;
         const rBase = Math.max(0.6, Math.min(2.7, s * 0.3));
-        const mainA = new Path2D(); // Indonesia
-        const mainB = new Path2D(); // everything else
+        const mainA = new Path2D();
+        const mainB = new Path2D();
         const x0 = -12, x1 = W + 12, y0 = -12, y1 = H + 12;
         for (let i = 0; i < L.lon.length; i++) {
           let x = sx(L.lon[i]);
           let y = sy(L.lat[i]);
           if (x < x0 || x > x1 || y < y0 || y > y1) continue;
           const ind = L.kind[i] === 2;
-          // pointer + ripple influence
           let e = 0, ox = 0, oy = 0;
           if (m.on) {
             const dx = x - m.x, dy = y - m.y, d2 = dx * dx + dy * dy;
@@ -201,7 +192,6 @@ export default function LocationMap() {
         ctx.fill(mainA);
       }
 
-      // pin and a dashed measuring line from Bogor to the pointer
       const px = sx(LON), py = sy(LAT);
       if (m.on) {
         ctx.globalAlpha = 0.45 * ease;
@@ -223,7 +213,6 @@ export default function LocationMap() {
         pin.current.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
         pin.current.style.opacity = String(ease);
       }
-      // nearby cities appear once zoomed in on Java
       const z = clamp((cam.ls - targets[1].ls - 0.5) / (targets[2].ls - targets[1].ls - 0.5));
       CITIES.forEach((ct, i) => {
         const el = cityRefs.current[i];
@@ -238,7 +227,7 @@ export default function LocationMap() {
       if (!alive || !visible || document.hidden) return;
       const now = performance.now();
       const busyRecently = m.on || ripples.length > 0 || now - lastActive < 600;
-      if (!busyRecently && now - lastDraw < 90) return; // idle: only the camera and pin need updating
+      if (!busyRecently && now - lastDraw < 90) return;
       lastDraw = now;
       if (draw(now)) lastActive = now;
     };
@@ -287,7 +276,6 @@ export default function LocationMap() {
       const p = local(e);
       ripples.push({ x: p.x, y: p.y, t0: performance.now() });
       if (ripples.length > 4) ripples.shift();
-      // clicking Indonesia from the world view zooms in
       if (stopRef.current === 0) {
         const g = toGeo(p.x, p.y);
         if (g.lon > 94 && g.lon < 142 && g.lat < 7 && g.lat > -12) go(1);
@@ -328,7 +316,6 @@ export default function LocationMap() {
       draw(performance.now());
     }
     gsap.ticker.add(tick);
-    // with reduced motion the camera jumps, so redraw when the chosen stop changes
     const poll = reduce ? window.setInterval(() => draw(performance.now()), 250) : 0;
 
     return () => {

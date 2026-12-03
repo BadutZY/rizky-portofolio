@@ -6,10 +6,6 @@ import Icon from "@/components/ui/Icon";
 import Reveal from "@/components/ui/Reveal";
 import { scrambleTo } from "@/lib/scramble";
 
-/**
- * Accordion with keyboard support (arrow keys, Home, End), a line that draws under the open question,
- * a number that decodes on hover and an answer that fades in line by line.
- */
 export default function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   const btns = useRef<(HTMLButtonElement | null)[]>([]);

@@ -3,7 +3,6 @@ import GlitchTitle from "@/components/ui/GlitchTitle";
 import PageBackdrop, { type BackdropVariant } from "@/components/ui/PageBackdrop";
 import TransitionLink from "@/components/layout/TransitionLink";
 
-/** Shared header for inner pages: breadcrumb, big animated title, lead text, optional meta chips. */
 export default function PageHero({
   index,
   title,
@@ -17,7 +16,6 @@ export default function PageHero({
   lead?: string;
   crumb?: { label: string; href?: string }[];
   meta?: { icon: string; text: string }[];
-  /** interactive background for the header area (see components/ui/PageBackdrop.tsx) */
   bg?: BackdropVariant;
 }) {
   const trail = crumb ?? [{ label: title }];

@@ -12,21 +12,11 @@ import { lockScroll } from "@/components/layout/SmoothScroll";
 
 type Shot = { src: string; caption?: string };
 
-/** Gallery entries can be a plain path or { src, caption }, so normalise them once. */
 const shotsOf = (g?: GalleryItem[]): Shot[] => (g ?? []).map((x) => (typeof x === "string" ? { src: x } : x));
 
 const DEFAULT_RATIO = 4 / 3;
-/** Thumbnail boxes keep each photo's own shape, within sane limits (anything wilder is letterboxed, never cropped). */
 const boxRatio = (r: number) => Math.min(4, Math.max(0.5, r));
 
-/**
- * Project detail shown as a modal, so projects no longer need their own page.
- * Pass the slug of the project to show (or null to close) and a setter for it.
- *
- * Motion is driven by GSAP (transform and opacity only, so it stays on the GPU):
- * the backdrop fades, the panel rises and settles, the cover zooms out, and the content
- * lines glide in one after another. Closing is a short, quiet reverse.
- */
 export default function ProjectModal({ slug, onChange }: { slug: string | null; onChange: (slug: string | null) => void }) {
   const [current, setCurrent] = useState<Project | null>(null);
   const root = useRef<HTMLDivElement>(null);
@@ -39,21 +29,18 @@ export default function ProjectModal({ slug, onChange }: { slug: string | null; 
   const isOpen = useRef(false);
   const prevSlug = useRef<string | null>(null);
 
-  // gallery viewer: index of the open image (null = closed)
   const [lb, setLb] = useState<number | null>(null);
   const lbClose = useRef<HTMLButtonElement>(null);
   const swipeX = useRef<number | null>(null);
   const shots = useMemo(() => shotsOf(current?.gallery), [current]);
-  // natural width / height of every gallery image, so each thumbnail can take the shape of its photo
   const [ratios, setRatios] = useState<Record<string, number>>({});
   const sizing = useRef<Set<string>>(new Set());
   const count = shots.length;
   const lbOpen = lb !== null;
-  // the viewer stays mounted while its exit animation plays, then it is removed (closeLb)
   const [lbClosing, setLbClosing] = useState(false);
   const lbTimer = useRef(0);
   const closeLb = useCallback(() => {
-    if (lbTimer.current) return; // already closing
+    if (lbTimer.current) return;
     setLbClosing(true);
     lbTimer.current = window.setTimeout(() => {
       lbTimer.current = 0;
@@ -64,7 +51,6 @@ export default function ProjectModal({ slug, onChange }: { slug: string | null; 
   useEffect(() => () => window.clearTimeout(lbTimer.current), []);
   const step = useCallback((d: number) => setLb((v) => (v === null || count === 0 ? v : (v + d + count) % count)), [count]);
 
-  // content lines glide in one after another (also used when switching to another project)
   const playContent = useCallback((delay: number) => {
     const p = panel.current;
     if (!p) return;
@@ -114,14 +100,12 @@ export default function ProjectModal({ slug, onChange }: { slug: string | null; 
     tl.current = t;
   }, []);
 
-  // mount the project when a slug arrives
   useEffect(() => {
     if (!slug) return;
     const p = getProject(slug);
     if (p) setCurrent(p);
   }, [slug]);
 
-  // open when the modal has mounted, close when the slug goes away
   useEffect(() => {
     if (!current) return;
     if (slug && !isOpen.current) {
@@ -138,8 +122,6 @@ export default function ProjectModal({ slug, onChange }: { slug: string | null; 
     }
   }, [slug, current, playOpen, playContent, playClose]);
 
-  // switching to another project while open: back to top and glide the new content in
-  // (layout effect, so the new content never flashes at full opacity for one frame)
   useLayoutEffect(() => {
     if (!current) {
       prevSlug.current = null;
@@ -149,12 +131,11 @@ export default function ProjectModal({ slug, onChange }: { slug: string | null; 
     window.clearTimeout(lbTimer.current);
     lbTimer.current = 0;
     setLbClosing(false);
-    setLb(null); // a different project always starts with the viewer closed
+    setLb(null);
     if (prevSlug.current && prevSlug.current !== current.slug) playContent(0.05);
     prevSlug.current = current.slug;
   }, [current, playContent]);
 
-  // lock page scrolling while the modal exists (the scrollbar gutter is reserved in CSS, so nothing jumps)
   const mounted = current !== null;
   useEffect(() => {
     if (!mounted) return;
@@ -162,7 +143,6 @@ export default function ProjectModal({ slug, onChange }: { slug: string | null; 
     return () => lockScroll(false);
   }, [mounted]);
 
-  // Esc closes (the gallery viewer first, then the modal); arrow keys flip through the gallery
   const close = useCallback(() => onChange(null), [onChange]);
   useEffect(() => {
     if (!mounted) return;
@@ -180,7 +160,6 @@ export default function ProjectModal({ slug, onChange }: { slug: string | null; 
     return () => window.removeEventListener("keydown", onKey);
   }, [mounted, close, lbOpen, lbClosing, closeLb, step]);
 
-  // viewer focus: move it to the close button, give it back to the thumbnail afterwards
   useEffect(() => {
     if (!lbOpen) return;
     const from = document.activeElement as HTMLElement | null;
@@ -190,7 +169,6 @@ export default function ProjectModal({ slug, onChange }: { slug: string | null; 
     };
   }, [lbOpen]);
 
-  // measure the gallery images once, so the grid can be laid out before anything is painted
   useEffect(() => {
     shots.forEach(({ src }) => {
       if (sizing.current.has(src)) return;
@@ -203,7 +181,6 @@ export default function ProjectModal({ slug, onChange }: { slug: string | null; 
     });
   }, [shots]);
 
-  // warm up the neighbouring images so flipping feels instant
   useEffect(() => {
     if (lb === null || count < 2) return;
     [1, count - 1].forEach((d) => {
@@ -212,7 +189,6 @@ export default function ProjectModal({ slug, onChange }: { slug: string | null; 
     });
   }, [lb, count, shots]);
 
-  // safety net: whatever happens to the timeline, an open modal must end up visible and usable
   useEffect(() => {
     if (!slug || !mounted) return;
     const id = window.setTimeout(() => {

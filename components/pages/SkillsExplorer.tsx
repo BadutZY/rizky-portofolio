@@ -12,10 +12,6 @@ import type { Skill } from "@/lib/data";
 type Group = { group: string; icon: string; items: Skill[] };
 const ALL = "All";
 
-/**
- * Interactive stack: a category switcher with a sliding pill, live search, cards that tilt in 3D toward the pointer,
- * logos that lean toward the cursor, a ripple when a logo is clicked, and staggered enter / exit when the category changes.
- */
 export default function SkillsExplorer({ groups }: { groups: Group[] }) {
   const [active, setActive] = useState(ALL);
   const [q, setQ] = useState("");
@@ -35,7 +31,6 @@ export default function SkillsExplorer({ groups }: { groups: Group[] }) {
   }, [groups, active, needle]);
   const matches = visible.reduce((n, g) => n + g.hits, 0);
 
-  // sliding pill under the active tab, kept in sync on resize
   useLayoutEffect(() => {
     const bar = tabs.current;
     if (!bar) return;
@@ -54,7 +49,6 @@ export default function SkillsExplorer({ groups }: { groups: Group[] }) {
     return () => ro.disconnect();
   }, [active]);
 
-  // start the entrance once the section is on screen (and the page curtain is gone)
   useEffect(() => {
     const el = root.current;
     if (!el) return;
@@ -81,7 +75,6 @@ export default function SkillsExplorer({ groups }: { groups: Group[] }) {
     };
   }, []);
 
-  // 3D tilt on the cards and the "leaning" logos: one delegated listener each, so they survive re-renders
   useEffect(() => {
     const el = root.current;
     if (!el) return;
@@ -93,7 +86,6 @@ export default function SkillsExplorer({ groups }: { groups: Group[] }) {
     };
   }, []);
 
-  /** Cards fly out, then the new category flies in (the grid is keyed by `active`, so it plays the CSS entrance again). */
   const pick = (name: string) => {
     if (name === active || busy.current) return;
     const cells = grid.current ? Array.from(grid.current.children) : [];
@@ -117,7 +109,7 @@ export default function SkillsExplorer({ groups }: { groups: Group[] }) {
     const el = (e.target as HTMLElement).closest<HTMLElement>(".sk-t");
     if (!el) return;
     el.classList.remove("pulse");
-    void el.offsetWidth; // restart the animation
+    void el.offsetWidth;
     el.classList.add("pulse");
   };
 

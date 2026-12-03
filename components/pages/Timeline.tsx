@@ -6,7 +6,6 @@ import type { Entry } from "@/lib/data";
 import Icon from "@/components/ui/Icon";
 import Reveal from "@/components/ui/Reveal";
 
-/** Vertical timeline whose line draws itself while scrolling. */
 export default function Timeline({ items, icon = "briefcase" }: { items: Entry[]; icon?: string }) {
   const root = useRef<HTMLOListElement>(null);
 

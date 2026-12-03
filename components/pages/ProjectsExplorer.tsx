@@ -17,7 +17,6 @@ const SORTS: { id: Sort; label: string }[] = [
 
 const haystack = (p: Project) => [p.title, p.desc, p.kind, p.year, p.role, ...p.stack].join(" ").toLowerCase();
 
-/** One grid cell: glides to its new place when the list changes, and rises into view the first time it is scrolled to. */
 function Item({ p, idx, pos, go, onOpen }: { p: Project; idx: number; pos: number; go: boolean; onOpen: (slug: string) => void }) {
   const ref = useRef<HTMLLIElement>(null);
   const seen = useInView(ref, { once: true, margin: "0px 0px -8% 0px" });
@@ -35,11 +34,6 @@ function Item({ p, idx, pos, go, onOpen }: { p: Project; idx: number; pos: numbe
   );
 }
 
-/**
- * Projects list with live search, kind filter (with counts), sorting and a grid / list switch.
- * The toolbar sticks under the header, gets a frosted background once it is stuck and shows how far
- * through the list you are. Cards animate with Motion layout animations, so nothing remounts.
- */
 export default function ProjectsExplorer() {
   const kinds = useMemo(() => ["All", ...Array.from(new Set(projects.map((p) => p.kind)))], []);
   const counts = useMemo(() => {
@@ -63,10 +57,8 @@ export default function ProjectsExplorer() {
   const list = useRef<HTMLUListElement>(null);
   const input = useRef<HTMLInputElement>(null);
 
-  // entrance animations wait until the intro / page curtain is gone
   useEffect(() => whenGo(() => setGo(true)), []);
 
-  // toolbar: frosted once it is stuck to the top
   useEffect(() => {
     const el = sentinel.current;
     if (!el) return;
@@ -75,7 +67,6 @@ export default function ProjectsExplorer() {
     return () => io.disconnect();
   }, []);
 
-  // toolbar: sits under the header while it is visible and moves up when the header hides on scroll
   useEffect(() => {
     const h = document.querySelector(".header");
     const b = bar.current;
@@ -87,7 +78,6 @@ export default function ProjectsExplorer() {
     return () => mo.disconnect();
   }, []);
 
-  // "/" jumps to the search field
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
@@ -100,7 +90,6 @@ export default function ProjectsExplorer() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  // progress through the list
   const { scrollYProgress } = useScroll({ target: list, offset: ["start 75%", "end 35%"] });
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 26, mass: 0.4 });
 

@@ -1,6 +1,5 @@
 import { site } from "@/lib/data";
 
-/** Generated monochrome portrait placeholder. Set site.photo in lib/data.ts to show a real photo. */
 export default function Portrait() {
   const initials = site.name
     .split(" ")

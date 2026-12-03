@@ -3,7 +3,6 @@ import Counter from "@/components/ui/Counter";
 import Marquee from "@/components/ui/Marquee";
 import Reveal from "@/components/ui/Reveal";
 
-/** Numbers that count up when scrolled into view, plus a slow ticker of every technology used across the projects. */
 export default function ProjectsStats() {
   const stack = Array.from(new Set(projects.flatMap((p) => p.stack)));
   const kinds = new Set(projects.map((p) => p.kind)).size;

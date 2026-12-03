@@ -7,11 +7,9 @@ import SkillIcon from "@/components/ui/SkillIcon";
 import { reducedMotion } from "@/lib/gsap";
 import { bindTilt } from "@/lib/tilt";
 
-/** Daily tools. Tiles pop in with an Anime.js grid stagger that ripples from the center, then tilt in 3D toward the pointer. */
 export default function ToolsGrid() {
   const root = useRef<HTMLUListElement>(null);
 
-  // pointer tilt + glare on every tile (one delegated listener)
   useEffect(() => {
     const el = root.current;
     if (!el) return;

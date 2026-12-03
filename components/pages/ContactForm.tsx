@@ -12,12 +12,6 @@ const MIN = 10;
 const MAX = 600;
 const RING = 2 * Math.PI * 15;
 
-/**
- * Contact form. On submit it opens the visitor's email app with a prefilled message,
- * so it works without a backend. Swap the handler for your own API route if you prefer.
- * Extras: live validation marks, a message counter ring, error shake, a paper plane that flies off on send
- * and a particle burst plus self-drawing check on success.
- */
 export default function ContactForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -37,7 +31,6 @@ export default function ContactForm() {
   const progress = Math.min(1, msg.length / MAX);
   const touch = (k: keyof typeof touched) => () => setTouched((t) => ({ ...t, [k]: true }));
 
-  // the success mark draws itself (Anime.js line drawing) and a burst of particles leaves it
   useEffect(() => {
     if (state !== "done" || !check.current || prefersReduced()) return;
     const a = animate(createDrawable(check.current.querySelectorAll("path")), { draw: ["0 0", "0 1"], duration: 700, delay: 250, ease: "outExpo" });
@@ -48,7 +41,6 @@ export default function ContactForm() {
     };
   }, [state]);
 
-  // the error message goes away on its own as soon as everything is valid
   useEffect(() => {
     if (err && okName && okEmail && okMsg) setErr("");
   }, [err, okName, okEmail, okMsg]);

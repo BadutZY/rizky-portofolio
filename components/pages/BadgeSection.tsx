@@ -15,11 +15,6 @@ function webglOk() {
   }
 }
 
-/**
- * About page hero object. The 3D engine (three, Rapier) is a separate chunk that only loads when this block
- * is near the screen, runs only while visible, and the static portrait is used instead with reduced motion
- * or when WebGL is missing, so the page is complete either way.
- */
 export default function BadgeSection() {
   const box = useRef<HTMLDivElement>(null);
   const [mode, setMode] = useState<"pending" | "3d" | "static">("pending");
@@ -32,8 +27,6 @@ export default function BadgeSection() {
     const el = box.current;
     if (!el) return;
     const a = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: "400px" });
-    // a small margin keeps the badge running until it is really out of sight, so it does not stop and restart
-    // while the card is only partly covered during scrolling
     const b = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: "120px" });
     a.observe(el);
     b.observe(el);

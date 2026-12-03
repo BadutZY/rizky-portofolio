@@ -5,20 +5,14 @@ import SkillIcon from "@/components/ui/SkillIcon";
 import { whenGo } from "@/lib/motion";
 import type { Skill } from "@/lib/data";
 
-/** How many logos sit on each ring (inner to outer). Fewer skills than this just fills the inner rings first. */
 const RINGS = [6, 10, 14];
-const SPEED = [38, 58, 84]; // seconds per turn
+const SPEED = [38, 58, 84];
 type Group = { group: string; items: Skill[] };
 
-/**
- * Orbiting logos. Three rings turn at different speeds (the outer one the other way), logos stay upright,
- * the whole stage leans toward the pointer in 3D, and hovering a logo pauses the orbit and shows its name in the core.
- * Skills with a logo are picked round-robin from every group, so each ring mixes frontend, backend, mobile, etc.
- */
 export default function SkillsOrbit({ groups, total }: { groups: Group[]; total: number }) {
   const root = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
-  const holding = useRef(false); // true while a logo is hovered: the stage stops leaning so the logo never slides away from the cursor
+  const holding = useRef(false);
   const [on, setOn] = useState<{ name: string; group: string } | null>(null);
 
   const rings = useMemo(() => {
@@ -45,7 +39,6 @@ export default function SkillsOrbit({ groups, total }: { groups: Group[]; total:
     return out.filter((r) => r.length);
   }, [groups]);
 
-  // entrance: rings scale in one after another once the orbit is on screen (and the page curtain is gone)
   useEffect(() => {
     const el = root.current;
     if (!el) return;
@@ -68,7 +61,6 @@ export default function SkillsOrbit({ groups, total }: { groups: Group[]; total:
     };
   }, []);
 
-  // the stage leans toward the pointer (mouse only)
   useEffect(() => {
     const el = root.current;
     const st = stage.current;
@@ -114,7 +106,6 @@ export default function SkillsOrbit({ groups, total }: { groups: Group[]; total:
   };
 
   return (
-    // a tap outside any logo clears the name on touch screens (there is no pointer-leave there)
     <div
       ref={root}
       className="orb"

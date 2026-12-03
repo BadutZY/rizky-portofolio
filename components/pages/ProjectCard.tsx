@@ -8,13 +8,6 @@ import Icon from "@/components/ui/Icon";
 
 const TAGS = 4;
 
-/**
- * Project card. Everything here is driven by Motion springs / scroll progress, transform and opacity only:
- * - the card tilts toward the pointer (mouse only, so touch scrolling is never blocked)
- * - the cover drifts the opposite way (pointer parallax) and slides slowly while the card crosses the screen (scroll parallax)
- * - a soft light follows the pointer, and a shine sweeps across on hover
- * - the stack tags lift one after another on hover
- */
 export default function ProjectCard({ p, i, onOpen }: { p: Project; i: number; onOpen: (slug: string) => void }) {
   const ref = useRef<HTMLButtonElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);

@@ -21,15 +21,13 @@ const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const plural = (n: number) => `${n.toLocaleString("en-US")} contribution${n === 1 ? "" : "s"}`;
 const clamp = (v: number, lo: number, hi: number) => Math.min(Math.max(v, lo), Math.max(lo, hi));
 
-// tooltip layout (px)
-const TIP_GAP = 12; // distance between the cell and the tooltip
-const TIP_EDGE = 8; // minimum distance to the screen edges
-const TIP_TOP_SAFE = 84; // space kept free at the top for the fixed header
+const TIP_GAP = 12;
+const TIP_EDGE = 8;
+const TIP_TOP_SAFE = 84;
 
 type Hover = { i: number; l: number; t: number; w: number; h: number };
 type TipPos = { x: number; y: number; side: "top" | "bottom"; ax: number };
 
-/** GitHub-style contribution heatmap, drawn in the site's black and white with brightness as the intensity. */
 export default function ContributionGraph({ data }: { data: Contributions }) {
   const [range, setRange] = useState<3 | 6 | 12>(12);
   const [hover, setHover] = useState<Hover | null>(null);
@@ -41,7 +39,6 @@ export default function ContributionGraph({ data }: { data: Contributions }) {
   const scroller = useRef<HTMLDivElement>(null);
   const tipEl = useRef<HTMLDivElement>(null);
 
-  // the visible slice of days for the chosen range
   const days = useMemo<Day[]>(() => {
     const all = data.days;
     if (range === 12) return all;
@@ -51,7 +48,6 @@ export default function ContributionGraph({ data }: { data: Contributions }) {
     return all.filter((d) => ms(d.date) > from);
   }, [data, range]);
 
-  // columns of 7 (Sunday first); blanks pad the first week
   const { weeks, labels } = useMemo(() => {
     const lead = wd(days[0].date);
     const cells: (Day | null)[] = [...Array<null>(lead).fill(null), ...days];
@@ -63,7 +59,6 @@ export default function ContributionGraph({ data }: { data: Contributions }) {
       const first = wk.find(Boolean) as Day;
       const m = new Date(ms(first.date)).getUTCMonth();
       if (m !== last) {
-        // skip a label that would collide with the previous one
         if (!labels.length || w - labels[labels.length - 1].w >= 3) labels.push({ w, text: month(first.date) });
         last = m;
       }
@@ -84,7 +79,6 @@ export default function ContributionGraph({ data }: { data: Contributions }) {
       } else run = 0;
       if (d.count > best.count) best = d;
     }
-    // current streak counts back from the latest day (today may still be empty, so start from yesterday then)
     let current = 0;
     let k = days.length - 1;
     if (days[k].count === 0) k--;
@@ -93,14 +87,13 @@ export default function ContributionGraph({ data }: { data: Contributions }) {
     return { total, active, longest, current, best, byDay, busiest, max: Math.max(...byDay, 1) };
   }, [days]);
 
-  const flat = days; // index lookup for the hovered cell
+  const flat = days;
   const selected = useMemo(() => {
     if (hover) return flat[hover.i];
     if (pinned) return flat.find((d) => d.date === pinned) ?? null;
     return null;
   }, [hover, pinned, flat]);
 
-  // play the entrance once, when the graph scrolls into view
   useEffect(() => {
     const el = root.current;
     if (!el) return;
@@ -108,7 +101,6 @@ export default function ContributionGraph({ data }: { data: Contributions }) {
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  // start at the newest week on small screens
   useEffect(() => {
     const s = scroller.current;
     if (s) s.scrollLeft = s.scrollWidth;
@@ -118,7 +110,6 @@ export default function ContributionGraph({ data }: { data: Contributions }) {
     setHover(null);
   }, [range]);
 
-  // the tooltip is fixed to the screen, so close it when the page or the graph scrolls underneath it
   useEffect(() => {
     if (!hover) return;
     const close = () => setHover(null);
@@ -133,8 +124,6 @@ export default function ContributionGraph({ data }: { data: Contributions }) {
     };
   }, [hover]);
 
-  // place the tooltip next to the hovered cell: above by default, flipped below when there is no room,
-  // and always kept inside the screen. Measured before paint so it never flashes in the wrong spot.
   useLayoutEffect(() => {
     const el = tipEl.current;
     if (!hover || !el) {
