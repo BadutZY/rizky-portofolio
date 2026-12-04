@@ -1,6 +1,5 @@
 const CHARS = "abcdefghijklmnopqrstuvwxyz0123456789#%&*+";
 
-/** Scrambles the letters, then locks them one by one into the final text. */
 export function scrambleTo(el: HTMLElement, text: string, duration = 550) {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     el.textContent = text;

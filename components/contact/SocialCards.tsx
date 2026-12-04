@@ -76,7 +76,6 @@ function Row({ s, i }: { s: Item; i: number }) {
   );
 }
 
-/** Big links to the social accounts, where a direct message works best. Once site.email is filled in (lib/data.ts), an Email row with a copy button is added at the bottom. */
 export default function SocialCards() {
   const items: Item[] = [...socials];
   if (site.email.trim()) items.push({ label: "Email", href: `mailto:${site.email}`, icon: "mail", handle: site.email, mail: true });

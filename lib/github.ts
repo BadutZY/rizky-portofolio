@@ -6,11 +6,9 @@ export type Contributions = {
   user: string;
   total: number;
   days: Day[];
-  /** true when fetched from github.com just now, false when the bundled snapshot is used instead */
   live: boolean;
 };
 
-/** Parse the public contribution calendar that github.com serves for any profile (no token needed). */
 function parse(html: string): Day[] {
   const tips = new Map<string, string>();
   for (const m of html.matchAll(/<tool-tip[^>]*?\sfor="([^"]+)"[^>]*>\s*([^<]*?)\s*</g)) tips.set(m[1], m[2]);
@@ -27,10 +25,6 @@ function fromSnapshot(): Contributions {
   return { user: snapshot.user, total: days.reduce((a, d) => a + d.count, 0), days, live: false };
 }
 
-/**
- * The last year of contributions for site.github. Refreshed at most once an hour (Next.js revalidation).
- * If GitHub cannot be reached, the saved snapshot in lib/github-snapshot.json is used so the page never breaks.
- */
 export async function getContributions(): Promise<Contributions> {
   try {
     const res = await fetch(`https://github.com/users/${site.github}/contributions`, {

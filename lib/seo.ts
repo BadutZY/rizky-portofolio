@@ -16,33 +16,19 @@ import {
   type Project,
 } from "./data";
 
-/**
- * SEO, GEO and AIO in one place.
- * Everything here is built from lib/data.ts, so when you change your content (projects, skills, intro, FAQ ...)
- * the meta tags, structured data (JSON-LD), sitemap and llms.txt follow automatically.
- */
-
 type Json = Record<string, unknown>;
 
-/**
- * The public address of the website. It must be the same address Google indexes (Google currently shows the www version).
- * Override it with NEXT_PUBLIC_SITE_URL in Vercel (Settings > Environment Variables) if you ever change the main domain.
- */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.rizkymp.my.id").replace(/\/+$/, "");
 
-/** Absolute URL for a path on this site ("/" gives the home page). Full URLs are returned as they are. */
 export const abs = (path = "/"): string => (/^https?:\/\//.test(path) ? path : `${SITE_URL}${path}`);
 
 const unique = <T>(list: T[]): T[] => [...new Set(list)];
 const strip = (handle: string) => handle.replace(/^@/, "");
 
-/** Stable ids so every JSON-LD node can point at the same person and website. */
 export const ID = {
   person: `${SITE_URL}/#person`,
   website: `${SITE_URL}/#website`,
 };
-
-/* ───────── Facts taken from the data ───────── */
 
 const city = site.geo.city;
 const country = site.geo.country;
@@ -54,7 +40,6 @@ export const OG_IMAGE = abs("/opengraph-image");
 const OG_ALT = `${site.name}, ${site.roles[0]} from ${city}, ${country}`;
 export const OG_IMAGES = [{ url: OG_IMAGE, width: 1200, height: 630, alt: OG_ALT }];
 
-/** Search keywords. Google ignores them, but Bing, Yandex and many AI tools still read them. */
 export const keywords: string[] = unique([
   site.name,
   `${site.name} ${city}`,
@@ -72,8 +57,6 @@ export const keywords: string[] = unique([
   "JKT48 fan website",
   "Software Engineering student Indonesia",
 ]);
-
-/* ───────── Pages ───────── */
 
 export type PageKey = "home" | "about" | "projects" | "skills" | "experience" | "contact";
 
@@ -120,10 +103,8 @@ export const pages: Record<PageKey, PageInfo> = {
   },
 };
 
-/** Lets browsers and AI tools discover llms.txt from every page. */
 const ALTERNATE_TYPES = { "text/plain": [{ url: "/llms.txt", title: "llms.txt" }] };
 
-/** Meta tags for one page: title, description, canonical URL, Open Graph and X (Twitter) card. */
 export function pageMeta(key: PageKey): Metadata {
   const p = pages[key];
   const url = abs(p.path);
@@ -153,7 +134,6 @@ export function pageMeta(key: PageKey): Metadata {
   };
 }
 
-/** Site wide meta tags, used by app/layout.tsx. */
 export function siteMeta(): Metadata {
   const home = pages.home;
   const { lat, lon } = site.geo;
@@ -191,7 +171,6 @@ export function siteMeta(): Metadata {
       images: [OG_IMAGE],
       ...(xHandle ? { creator: xHandle } : {}),
     },
-    // location hints (GEO): city level only
     other: {
       "geo.region": "ID-JB",
       "geo.placename": `${city}, ${site.geo.region}, ${country}`,
@@ -201,11 +180,8 @@ export function siteMeta(): Metadata {
   };
 }
 
-/* ───────── Structured data (JSON-LD) ───────── */
-
 const graph = (...nodes: Json[]): Json => ({ "@context": "https://schema.org", "@graph": nodes });
 
-/** The person behind the website. Only things that are already public on the site are used (no email, no birth date). */
 function personNode(): Json {
   const interests = about.interests.filter((i) => !/^playing games$/i.test(i));
   return {
@@ -281,7 +257,6 @@ function webPage(key: PageKey, type: string = "WebPage", extra: Json = {}): Json
   };
 }
 
-/** One project as a schema.org node. Websites are CreativeWork, apps are WebApplication, games are VideoGame. */
 function projectNode(p: Project): Json {
   const type = p.kind === "Web Game" ? "VideoGame" : p.kind === "Website" ? "CreativeWork" : "WebApplication";
   const appCategory = p.kind === "Web 3D" ? "3D web experience" : "Web application";
@@ -330,7 +305,6 @@ const projectList = (list: Project[], id: string, name: string): Json => ({
   itemListElement: list.map((p, i) => ({ "@type": "ListItem", position: i + 1, item: projectNode(p) })),
 });
 
-/** Added to every page by app/layout.tsx: who the person is and what the website is. */
 export function siteGraph(): Json {
   return graph(personNode(), websiteNode());
 }
@@ -426,7 +400,6 @@ export function experienceGraph(): Json {
   );
 }
 
-/** The FAQ here is the same list shown on the Contact page, so the markup always matches what visitors can read. */
 export function contactGraph(): Json {
   return graph(
     webPage("contact", "ContactPage", { mainEntity: { "@id": ID.person } }),
@@ -443,9 +416,6 @@ export function contactGraph(): Json {
   );
 }
 
-/* ───────── llms.txt (for AI tools) ───────── */
-
-/** Plain text summary of the whole website for AI tools. Served at /llms.txt by app/llms.txt/route.ts. */
 export function llmsTxt(): string {
   const line = (title: string, path: string, desc: string) => `- [${title}](${abs(path)}): ${desc}`;
   const out: string[] = [

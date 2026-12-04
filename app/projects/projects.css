@@ -1,6 +1,4 @@
-/* ───────── Projects page: stats, toolbar, animated cards ───────── */
 
-/* stats */
 .pj-stats-sec { padding-top: clamp(0.5rem, 2vw, 1.5rem); padding-bottom: clamp(1.25rem, 3vw, 2.25rem); }
 .pj-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; margin-bottom: clamp(1.75rem, 4vw, 3rem); }
 @media (min-width: 860px) { .pj-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; } }
@@ -17,7 +15,6 @@
 }
 .pj-ticker { mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
 
-/* toolbar */
 .pj-sentinel { height: 1px; margin-bottom: -1px; pointer-events: none; }
 .pj-bar { position: sticky; top: 0.75rem; z-index: 40; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "search sort seg" "chips chips chips"; align-items: center; gap: 0.85rem 0.75rem; padding: 0.75rem; margin: 0 -0.75rem 2.25rem; border: 1px solid transparent; border-radius: 26px; transition: top 0.55s var(--ease), background 0.4s, border-color 0.4s, box-shadow 0.4s; }
 .pj-bar[data-hdr="show"] { top: 5.25rem; }
@@ -55,7 +52,6 @@
 .pj-prog { position: absolute; left: 1.4rem; right: 1.4rem; bottom: -1px; height: 2px; border-radius: 2px; background: var(--fg); transform-origin: left; opacity: 0; transition: opacity 0.4s; pointer-events: none; }
 .pj-bar.stuck .pj-prog { opacity: 1; }
 
-/* list */
 .pgrid { position: relative; }
 .pj-reveal { will-change: transform, opacity; }
 .pj-reveal .pcard-media { clip-path: inset(0 0 100% 0 round 20px); transition: clip-path 1.2s var(--ease) 0.08s, border-color 0.4s; }
@@ -63,7 +59,6 @@
 .pj-reveal.is-in .pcard-media { animation: pj-unclip 0s 1.4s forwards; }
 @keyframes pj-unclip { to { clip-path: none; } }
 
-/* card */
 .pgrid .pcard { position: relative; border-radius: 22px; outline-offset: 8px; transform-style: preserve-3d; -webkit-tap-highlight-color: transparent; }
 .pgrid .pcard-media { isolation: isolate; background: var(--soft); transform: translateZ(0); }
 .pcard-img { position: absolute; inset: -8% -3%; will-change: transform; }
@@ -97,13 +92,11 @@
 @keyframes pj-shine { from { left: -60%; } to { left: 130%; } }
 .pcard:active .pcard-go { transform: scale(0.9) rotate(0); }
 
-/* list layout: the cover keeps its shape, tags sit under the description */
 @media (min-width: 860px) {
   .pgrid.list .pcard-tags { grid-column: 2; }
   .pgrid.list .pcard-media { grid-row: 1 / 4; }
 }
 
-/* empty state */
 .pj-empty { display: grid; justify-items: center; gap: 0.6rem; padding: clamp(3rem, 8vw, 6rem) 1rem; text-align: center; border: 1px dashed var(--line); border-radius: 26px; }
 .pj-empty-ic { width: 72px; height: 72px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); color: var(--mut); animation: pj-bob 3.2s ease-in-out infinite; }
 .pj-empty h3 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 650; letter-spacing: -0.035em; }
@@ -113,14 +106,11 @@
 .pj-reset:active { transform: scale(0.96); }
 @keyframes pj-bob { 50% { transform: translateY(-8px); } }
 
-/* count */
 .pj-count { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3em; }
 .pj-count-n { position: relative; display: inline-block; overflow: hidden; vertical-align: bottom; line-height: 1.5; }
 .pj-count-n b { display: inline-block; font-weight: 700; color: var(--fg); font-variant-numeric: tabular-nums; }
 .pj-link { margin-left: 0.6rem; color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
 
-/* ───────── Mobile toolbar ─────────
-   row 1: search + grid/list switch · row 2: sort + filter chips (one swipeable line) */
 @media (max-width: 640px) {
   .pj-bar { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "search seg" "filters filters"; gap: 0.55rem; margin: 0 -0.5rem 1.75rem; padding: 0.55rem; border-radius: 22px; }
   .pj-bar[data-hdr="show"] { top: 4.9rem; }
@@ -154,9 +144,6 @@
   .pcard-zoom, .pcard-shine, .pcard-view, .pcard-title, .pcard-tags li, .pj-stat, .pj-stat-bar { transition: none; animation: none; }
   .pj-empty-ic { animation: none; }
 }
-/* ───────── Grid / list switch: desktop only ─────────
-   The list layout only exists from 860px up (see .pgrid.list above), so on phones and small tablets the switch
-   changed nothing. It is hidden there and the toolbar columns close up around it. */
 @media (max-width: 859px) {
   .pj-top .seg { display: none; }
   .pj-bar { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "search sort" "chips chips"; }

@@ -1,12 +1,8 @@
-/* ───────── Experience page: motion layer ─────────
-   Rules kept from the rest of the site: only transform and opacity move, content is visible without JS,
-   prefers-reduced-motion is handled globally (see globals.css) and pointer-only effects are mouse only. */
 
 @keyframes xt-live { 0% { box-shadow: 0 0 0 0 rgba(var(--fg-rgb), 0.5); } 70%, 100% { box-shadow: 0 0 0 9px rgba(var(--fg-rgb), 0); } }
 @keyframes xt-ping { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(2.4); opacity: 0; } }
 @keyframes hv-draw { 0% { transform: scaleX(0); opacity: 1; } 65% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
 
-/* ── year strip (route map under the hero) ── */
 .ys { position: relative; display: grid; grid-template-columns: repeat(var(--n), 1fr); padding-top: 0.25rem; }
 .ys-line { position: absolute; top: calc(0.25rem + 0.2rem + 9px - 1px); left: calc(50% / var(--n)); right: calc(50% / var(--n)); height: 2px; border-radius: 2px; background: var(--line); overflow: hidden; }
 .ys-fill { position: absolute; inset: 0; background: var(--fg); transform-origin: 0 50%; transform: scaleX(0); transition: transform calc((var(--n) - 1) * 0.9s) linear 0.3s; }
@@ -27,7 +23,6 @@
 .ys-i:focus-visible .ys-dot { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--fg); }
 @media (min-width: 640px) { .ys-t { display: block; } }
 
-/* ── stats ── */
 .xs { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
 .xs > li { display: grid; }
 .xs-card { position: relative; height: 100%; display: grid; gap: 0.2rem; align-content: start; padding: 1.3rem 1.35rem 1.5rem; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; transition: border-color 0.4s, transform 0.6s var(--ease); }
@@ -38,7 +33,6 @@
 .xs-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--fg); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.7s var(--ease); }
 .xs-card:hover .xs-bar { transform: scaleX(1); }
 
-/* ── timeline ── */
 .xt { position: relative; --yw: 12rem; --lx: 17px; --dot: 34px; }
 .xt-track, .xt-line { position: absolute; left: var(--lx); width: 2px; margin-left: -1px; top: 0; height: 0; border-radius: 2px; pointer-events: none; }
 .xt-track { background: var(--line); }
@@ -77,7 +71,6 @@
 .xt-ready .xt-ck { background: transparent; border-color: var(--line); color: transparent; }
 .xt-ready .xt-item.on .xt-ck { background: var(--fg); border-color: var(--fg); color: var(--bg); transition-delay: calc(0.35s + var(--i) * 0.1s); }
 .xt-ready .xt-item .xt-pts li:hover .xt-ck { transition-delay: 0s; transform: scale(1.2) rotate(-8deg); }
-/* before the line reaches a chapter its points wait just to the left (only while JS is running) */
 .xt-ready .xt-item:not(.on) .xt-body { opacity: 0.3; }
 .xt-ready .xt-item:not(.on) .xt-pts li { opacity: 0; transform: translateX(-14px); }
 
@@ -98,7 +91,6 @@
   .xt-yr { font-size: clamp(2.8rem, 5vw, 4.4rem); }
 }
 
-/* ── education stepper ── */
 .edu { position: relative; padding: clamp(1.4rem, 4vw, 2.6rem); border: 1px solid var(--line); border-radius: 28px; transition: border-color 0.4s; }
 .edu:hover { border-color: color-mix(in srgb, var(--fg) 45%, var(--line)); }
 .edu-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 1rem; }
@@ -108,7 +100,6 @@
 
 .edu-steps { --gap: 2rem; position: relative; display: grid; gap: 1.8rem; margin-top: clamp(2rem, 5vw, 3rem); padding-left: 2.2rem; }
 .edu-steps li { position: relative; transition: opacity 0.4s; }
-/* one segment per step, from its dot to the next one, filling in turn (vertical here, horizontal from 900px) */
 .edu-steps li:not(:last-child)::before, .edu-steps li:not(:last-child)::after { content: ""; position: absolute; left: calc(-2.2rem + 6px); top: calc(0.3rem + 8px); width: 2px; height: calc(100% + 1.8rem); border-radius: 2px; }
 .edu-steps li:not(:last-child)::before { background: var(--line); }
 .edu-steps li:not(:last-child)::after { background: var(--fg); transform: scaleY(0); transform-origin: 50% 0; transition: transform 0.9s linear calc(0.3s + var(--i) * 0.9s); }
@@ -133,7 +124,6 @@
   .rv.in .edu-steps li:not(:last-child)::after { transform: none; }
 }
 
-/* ── hover list (challenges and published mods) ── */
 .hv { display: grid; }
 .hv-li { position: relative; border-top: 1px solid var(--line); }
 .hv-li:last-child { border-bottom: 1px solid var(--line); }
@@ -162,7 +152,6 @@
   .hv-n, .hv-go { display: block; }
 }
 
-/* ── closing card ── */
 .cvx { position: relative; overflow: hidden; }
 .cvx::after { content: ""; position: absolute; inset: 0; z-index: 2; padding: 1px; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.4s; background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--fg-rgb), 0.9), transparent 60%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; }
 @media (hover: hover) { .cvx:hover::after { opacity: 1; } }
@@ -170,7 +159,6 @@
 .cvx-arrow svg { width: clamp(150px, 32vw, 380px); height: auto; stroke-width: 0.9; }
 .cvx .btn-row { position: relative; z-index: 1; }
 
-/* ── small screens ── */
 @media (max-width: 559px) {
   .xs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
   .xs-card { padding: 1rem 1rem 1.15rem; }

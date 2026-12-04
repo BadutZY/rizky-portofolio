@@ -375,8 +375,7 @@ export default function Band({
                 )
             )}
           >
-            {/* @ts-expect-error geometry/map are not declared? */}
-            <mesh geometry={nodes.card.geometry}>
+            <mesh geometry={(nodes.card as THREE.Mesh).geometry}>
               <meshPhysicalMaterial
                 map={skin}
                 clearcoat={1}
@@ -386,13 +385,11 @@ export default function Band({
               />
             </mesh>
             <mesh
-              // @ts-expect-error geometry/map are not declared?
-              geometry={nodes.clip.geometry}
+              geometry={(nodes.clip as THREE.Mesh).geometry}
               material={materials.metal}
               material-roughness={0.3}
             />
-            {/* @ts-expect-error geometry/map are not declared? */}
-            <mesh geometry={nodes.clamp.geometry} material={materials.metal} />
+            <mesh geometry={(nodes.clamp as THREE.Mesh).geometry} material={materials.metal} />
             <mesh position={RIVET_POSITION} scale={[1, 1, 0.75]}>
               <sphereGeometry args={[0.017, 32, 16]} />
               <meshStandardMaterial

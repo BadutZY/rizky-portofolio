@@ -1,20 +1,12 @@
 import { MONO, clamp } from "@/lib/ascii";
 import { garble, ringPush, ring, type SceneFactory } from "./engine";
 
-/**
- * Contact: "Signal". A transmitter on the right broadcasts rings of dots that spread out over a tilted plane, while small
- * message words (hello, halo, DM me...) orbit it like satellites and flash when a ring passes through them. Under it a little
- * chat line types itself. The pointer is the receiver: a dashed beam with a travelling packet links the transmitter to it,
- * the closer it gets the faster the transmitter pulses, dots near it scatter and light up cyan, and satellites it touches
- * read out their message (they flicker while it moves). Holding the button transmits rapidly, a click sends an extra pulse.
- * ~10 satellites and at most ~700 dots, batched into a few paths.
- */
 const MSGS = ["hello", "halo", "hi!", "@", "DM me", "let's talk", "ping", "idea?", "collab?", "hola", "say hi", "email"];
 const LINES = ["> hello?", "< halo! got an idea?", "> let's build it", "< send me a message"];
-const RATIO = 0.45; // how flat the plane looks
-const TILT = -0.3; // radians
+const RATIO = 0.45;
+const TILT = -0.3;
 const ORBITS = [0.42, 0.66, 0.9, 1.18];
-const SPEED = 0.115; // ring growth, px per ms
+const SPEED = 0.115;
 const TYPE_MS = 46;
 const HOLD_MS = 1900;
 
@@ -68,7 +60,6 @@ const scene: SceneFactory = () => {
       const life = rMax / SPEED;
       const dotGap = api.small ? 11 : 9;
 
-      // the transmitter: pulses faster when the pointer comes close, rapid-fire while the button is held
       const dAnchor = api.m.on ? Math.hypot(api.m.x - ax, api.m.y - ay) : 9999;
       const prox = Math.max(0, 1 - dAnchor / 340);
       charge += ((api.m.down ? 1 : 0) - charge) * (1 - Math.exp(-dt * 6));
@@ -90,7 +81,6 @@ const scene: SceneFactory = () => {
         if (pulses.length > 9) pulses.splice(0, pulses.length - 9);
       }
 
-      // orbit guides
       ctx.strokeStyle = fg;
       ctx.lineWidth = 1;
       ctx.globalAlpha = 0.07;
@@ -100,7 +90,6 @@ const scene: SceneFactory = () => {
         ctx.stroke();
       }
 
-      // glow of the transmitter
       const gr = base * (0.55 + charge * 0.35 + prox * 0.15) * (1 + Math.sin(t * 2) * 0.04);
       const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, gr);
       grad.addColorStop(0, `rgba(${api.accent},${(0.24 + charge * 0.2).toFixed(3)})`);
@@ -116,7 +105,6 @@ const scene: SceneFactory = () => {
       ctx.fill();
       ctx.restore();
 
-      // rings of dots spreading over the plane
       const hot = new Path2D();
       const anyRipple = api.ripples.length > 0;
       const RR = 110;
@@ -164,7 +152,6 @@ const scene: SceneFactory = () => {
       ctx.globalAlpha = 0.9;
       ctx.fill(hot);
 
-      // satellites on their orbits
       ctx.textBaseline = "middle";
       ctx.textAlign = "left";
       let flashing = false;
@@ -173,11 +160,10 @@ const scene: SceneFactory = () => {
         const rx = base * ORBITS[s.o];
         const th = s.a0 + s.sp * t;
         const px = Math.cos(th) * rx, py = Math.sin(th) * rx * RATIO;
-        const z = (Math.sin(th) + 1) / 2; // 1 = in front, 0 = behind
+        const z = (Math.sin(th) + 1) / 2;
         const x = ax + px * cT - py * sT;
         const y = ay + px * sT + py * cT;
 
-        // a passing ring makes it flash
         for (const born of pulses) {
           const d = Math.abs((now - born) * SPEED - rx);
           if (d < 16) s.flash = Math.max(s.flash, 1 - d / 16);
@@ -196,7 +182,6 @@ const scene: SceneFactory = () => {
         const hotc = h > 0.45;
         const col = hotc ? ac : fg;
 
-        // short tail behind it
         ctx.fillStyle = col;
         const dir = s.sp > 0 ? -1 : 1;
         for (let k = 1; k <= 6; k++) {
@@ -221,7 +206,6 @@ const scene: SceneFactory = () => {
         ctx.fillText(garble(s.t, h * (0.25 + api.m.speed * 0.9) + s.flash * 0.5, s.seed, step), x + 9, y - 7);
       }
 
-      // transmitter core
       const beat = pulses.length ? Math.max(0, 1 - (now - pulses[pulses.length - 1]) / 600) : 0;
       ctx.fillStyle = ac;
       ctx.strokeStyle = ac;
@@ -234,7 +218,6 @@ const scene: SceneFactory = () => {
       ctx.arc(ax, ay, 9 + beat * 5, 0, 6.283);
       ctx.stroke();
 
-      // receiver beam from the transmitter to the pointer
       if (api.m.on) {
         ctx.strokeStyle = ac;
         ctx.fillStyle = ac;
@@ -261,7 +244,6 @@ const scene: SceneFactory = () => {
         ctx.stroke();
       }
 
-      // the chat line that types itself under the orbits
       if (!lineStart) lineStart = now;
       const text = LINES[line];
       const typed = api.reduce ? text.length : Math.min(text.length, Math.floor((now - lineStart) / TYPE_MS));

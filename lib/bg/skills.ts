@@ -1,13 +1,6 @@
 import { MONO, clamp } from "@/lib/ascii";
 import { garble, ringPush, ring, type SceneFactory } from "./engine";
 
-/**
- * Skills: "Network". Technology names float as nodes of a graph, grouped into small clusters (frontend, backend, games,
- * mobile, mods, deploy) that link up when they come close, with little signals travelling along the links.
- * The pointer is a probe: it pulls nearby nodes closer (holding the button pulls harder), plugs into them with cyan lines and
- * makes their labels flicker through code symbols. A click fires the nearest node and the signal spreads through the graph
- * hop by hop, lighting every link on its way. ~28 nodes, ~80 links, one pass.
- */
 const GROUPS = [
   { name: "frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind"] },
   { name: "backend", items: ["Laravel", "PHP", "Node", "Prisma", "Supabase", "MySQL", "SQL"] },
@@ -16,7 +9,6 @@ const GROUPS = [
   { name: "mods", items: ["Fabric", "Gradle"] },
   { name: "deploy", items: ["Vercel", "Vite"] },
 ];
-// where each cluster lives (fractions of the canvas), for wide and for narrow screens
 const WIDE = [[0.17, 0.4], [0.4, 0.72], [0.58, 0.3], [0.78, 0.7], [0.92, 0.34], [0.06, 0.82]];
 const NARROW = [[0.28, 0.3], [0.74, 0.24], [0.3, 0.62], [0.74, 0.6], [0.5, 0.88], [0.12, 0.88]];
 const HOP_MS = 140;
@@ -72,7 +64,6 @@ const scene: SceneFactory = () => {
       const ac = `rgb(${api.accent})`;
       let active = now < fireEnd;
 
-      // a click fires the nearest node; the signal then spreads along the links of the previous frame, one hop at a time
       const newest = api.ripples.length ? api.ripples[api.ripples.length - 1] : null;
       if (newest && newest.t0 !== lastRip) {
         let src = -1, best = 220;
@@ -101,7 +92,6 @@ const scene: SceneFactory = () => {
       }
       lastRip = newest ? newest.t0 : 0;
 
-      // place every node: it floats around its cluster, then the pointer and rings nudge it
       for (let i = 0; i < nodes.length; i++) {
         const k = nodes[i];
         const [au, av] = anchors[k.g];
@@ -132,7 +122,6 @@ const scene: SceneFactory = () => {
         if (k.heat > 0.02) active = true;
       }
 
-      // links between close nodes: same cluster is closer and brighter
       eI.length = 0; eJ.length = 0; eD.length = 0;
       ctx.lineWidth = 1;
       ctx.strokeStyle = fg;
@@ -155,7 +144,6 @@ const scene: SceneFactory = () => {
         }
       }
 
-      // the spreading signal: each lit link is drawn from the node that fired first towards the next one
       ctx.strokeStyle = ac;
       ctx.lineWidth = 1.6;
       for (let e = 0; e < eI.length; e++) {
@@ -173,7 +161,6 @@ const scene: SceneFactory = () => {
         ctx.stroke();
       }
 
-      // pointer probe: cyan lines to the nodes it reaches
       ctx.lineWidth = 1;
       if (api.m.on) {
         ctx.strokeStyle = ac;
@@ -202,7 +189,6 @@ const scene: SceneFactory = () => {
         }
       }
 
-      // ambient signals running along the links
       ctx.fillStyle = ac;
       if (!api.reduce && eI.length) {
         for (const p of packets) {
@@ -223,7 +209,6 @@ const scene: SceneFactory = () => {
         }
       }
 
-      // nodes and labels
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
       for (const k of nodes) {

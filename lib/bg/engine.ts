@@ -1,37 +1,21 @@
 import { SCRAMBLE, hash } from "@/lib/ascii";
 
-/**
- * Shared engine for the page backdrops (About, Projects, Experience, Skills).
- *
- * One canvas per page, and each page brings its own "scene" (lib/bg/*.ts). The engine does the boring, heavy parts once:
- *  - sizes the canvas (device pixel ratio capped at 1.5) and keeps it sized
- *  - tracks the pointer (smoothed) and clicks/taps (rings)
- *  - runs ONE requestAnimationFrame loop that only exists while the canvas is on screen
- *  - drops to ~25fps while nothing is happening and goes back to full speed when the pointer or a ring is active
- *  - follows the theme colour, and draws a single still frame when the visitor prefers reduced motion
- */
-
 export type Ripple = { x: number; y: number; t0: number };
 
 export type Api = {
   w: number;
   h: number;
   dpr: number;
-  /** narrow screens get fewer and smaller things */
   small: boolean;
   reduce: boolean;
-  /** "r,g,b" of the current text colour, and of the accent (cyan, same family as the title glitch) */
   rgb: string;
   accent: string;
-  /** smoothed pointer in canvas pixels; `on` is false when the pointer is outside the canvas,
-   *  `speed` is how fast it moves (0..1, smoothed) and `down` is true while it is pressed on an empty spot */
   m: { x: number; y: number; on: boolean; speed: number; down: boolean };
   ripples: Ripple[];
 };
 
 export type Scene = {
   resize?: (a: Api) => void;
-  /** draw one frame; return true while something is animating because of the visitor (keeps full frame rate) */
   draw: (ctx: CanvasRenderingContext2D, now: number, dt: number, a: Api) => boolean;
 };
 
@@ -39,13 +23,8 @@ export type SceneFactory = (a: Api) => Scene;
 
 export const RIPPLE_MS = 1800;
 
-/** Result of `ringPush`: strength of the strongest ring at a point (0..1) and the push it gives (pixels). */
 export const ring = { k: 0, ox: 0, oy: 0 };
 
-/**
- * How much the click rings touch the point (x, y). Fills the shared `ring` object (so no allocations per call):
- * `k` strength 0..1, `ox`/`oy` a push away from the ring's centre, scaled by `force`. `width` is the thickness of the ring.
- */
 export function ringPush(a: Api, now: number, x: number, y: number, width = 80, force = 12): typeof ring {
   ring.k = 0;
   ring.ox = 0;
@@ -65,7 +44,6 @@ export function ringPush(a: Api, now: number, x: number, y: number, width = 80, 
   return ring;
 }
 
-/** Replaces some letters with code symbols. `h` is how much (0..1); `step` changes a few times a second. */
 export function garble(text: string, h: number, seed: number, step: number): string {
   if (h < 0.1) return text;
   let out = "";
@@ -123,7 +101,6 @@ export function mountBackdrop(canvas: HTMLCanvasElement, factory: SceneFactory, 
     return act;
   };
 
-  /** Turn the last known pointer position into canvas coordinates (also keeps working while the page scrolls). */
   const locate = () => {
     if (!ptr.has) return;
     const r = canvas.getBoundingClientRect();
@@ -146,7 +123,7 @@ export function mountBackdrop(canvas: HTMLCanvasElement, factory: SceneFactory, 
     if (document.hidden) return;
     locate();
     const busy = api.m.on || api.ripples.length > 0 || now - lastActive < 1200;
-    if (!busy && now - lastDraw < 40) return; // idle drift at ~25fps
+    if (!busy && now - lastDraw < 40) return;
     const dt = Math.min(0.05, Math.max(0.001, (now - lastDraw) / 1000));
     lastDraw = now;
     const k = 1 - Math.pow(0.8, dt * 60);
@@ -220,7 +197,6 @@ export function mountBackdrop(canvas: HTMLCanvasElement, factory: SceneFactory, 
   });
   ro.observe(canvas);
 
-  // the loop only exists while the canvas is on screen
   const io = new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
     if (visible) start();

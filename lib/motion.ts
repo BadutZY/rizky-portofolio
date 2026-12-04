@@ -1,8 +1,3 @@
-/**
- * "go" is the single switch that starts entrance animations.
- * It is off while the intro or a page transition curtain is covering the screen,
- * and turns on the moment the curtain starts to open.
- */
 const root = () => document.documentElement;
 
 export function setGo(on: boolean) {
@@ -16,7 +11,6 @@ export function setGo(on: boolean) {
   }
 }
 
-/** Run cb as soon as entrance animations are allowed. Returns a cleanup function. */
 export function whenGo(cb: () => void): () => void {
   if (root().dataset.go) {
     cb();
@@ -31,7 +25,6 @@ export function whenGo(cb: () => void): () => void {
     cb();
   };
   window.addEventListener("app:go", run);
-  // Safety net so content can never stay hidden.
   const t = window.setTimeout(run, 7000);
   return () => {
     done = true;

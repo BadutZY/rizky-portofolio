@@ -1,6 +1,4 @@
-/* ───────── Skills page ───────── */
 
-/* intro: text + stats on one side, orbit on the other */
 .sk-intro { display: grid; gap: clamp(2.5rem, 6vw, 4.5rem); align-items: center; }
 @media (min-width: 960px) { .sk-intro { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } }
 .sk-intro-p { max-width: 38em; font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.55; margin-top: 1.5rem; }
@@ -10,17 +8,7 @@
 .sk-stat-n { display: block; font-size: clamp(2rem, 4.4vw, 3.4rem); font-weight: 700; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
 .sk-stat-l { display: block; margin-top: 0.5rem; color: var(--mut); font-size: 0.9rem; }
 
-/* ── Orbit ──
-   Hover rules (why every logo can be hovered now):
-   - Every wrapper layer (stage, rings, slots...) is pointer-events: none. Only the logo button itself is hit-testable.
-     Before, the full-size transparent ring layers stacked on top of each other and swallowed the pointer, so only
-     a few logos (the ones on the top layer) ever got the hover.
-   - No preserve-3d / translateZ inside the stage any more. The stage is one flat plane that leans toward the pointer,
-     so hit-testing and paint order stay simple and stable (no flicker).
-   - The lean freezes while a logo is hovered (class .hold), so the logo never slides away from under the cursor. */
 .orb { --chip: clamp(38px, 8.6cqw, 58px); position: relative; width: min(100%, 620px); aspect-ratio: 1; margin-inline: auto; container-type: inline-size; perspective: 1200px; }
-/* Phones and tablets: the rings are square boxes that rotate, and a rotated square is up to 1.41x wider than the orbit,
-   which pushed the page sideways. Everything visible stays inside the orbit box, so clip the rest (desktop is untouched). */
 @media (max-width: 959px) { .orb { overflow: clip; overflow-clip-margin: 12px; } }
 .orb-stage { --px: 0; --py: 0; position: absolute; inset: 0; pointer-events: none; transform: rotateX(calc(var(--py) * -6deg)) rotateY(calc(var(--px) * 7deg)); transition: transform 0.45s var(--ease); will-change: transform; }
 .orb-core { position: absolute; left: 50%; top: 50%; z-index: 3; width: 25cqw; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; display: grid; place-items: center; text-align: center; background: var(--fg); color: var(--bg); pointer-events: none; }
@@ -35,14 +23,12 @@
 .orb-rw { position: absolute; inset: 0; z-index: 1; pointer-events: none; transition: opacity 1s var(--ease), transform 1.4s var(--ease); transition-delay: calc(var(--r) * 0.2s); }
 .orb:not(.in) .orb-rw { opacity: 0; transform: scale(0.35); }
 .orb.in .orb-rw { opacity: 1; transform: none; }
-/* the ring that holds the hovered logo always paints above the other rings */
 .orb-rw:has(.orb-chip:hover), .orb-rw:has(.orb-chip:focus-visible) { z-index: 2; }
 .orb-ring { position: absolute; inset: 0; pointer-events: none; will-change: transform; animation: orb-spin var(--dur) linear infinite; animation-direction: var(--dir); }
 .orb-path { position: absolute; left: 50%; top: 50%; width: calc(var(--rad) * 2); aspect-ratio: 1; translate: -50% -50%; border: 1px dashed var(--line); border-radius: 50%; pointer-events: none; }
 .orb-slot { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; transform: rotate(var(--a)) translateX(var(--rad)); }
 .orb-pos { position: absolute; left: 0; top: 0; translate: -50% -50%; pointer-events: none; }
 .orb-item { display: block; pointer-events: none; will-change: transform; animation: orb-unspin var(--dur) linear infinite; animation-direction: var(--dir); }
-/* the only hit-testable part: the logo button. ::after is an invisible, slightly larger hit area that does not scale, so the hover never flickers at the edge */
 .orb-chip { position: relative; pointer-events: auto; display: grid; place-items: center; width: var(--chip); height: var(--chip); border-radius: 50%; background: var(--bg); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(var(--fg-rgb), 0.07); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform 0.4s var(--ease), border-color 0.3s, box-shadow 0.4s; }
 .orb-chip::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
 .orb-chip .sk-logo { width: 56%; height: 56%; pointer-events: none; }
@@ -52,7 +38,6 @@
 @keyframes orb-spin { to { transform: rotate(360deg); } }
 @keyframes orb-unspin { from { transform: rotate(calc(var(--a) * -1)); } to { transform: rotate(calc(var(--a) * -1 - 360deg)); } }
 
-/* ── Stack explorer ── */
 .sk-sec-tight { padding-top: 0; }
 .sk-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: clamp(1.5rem, 3vw, 2.25rem); }
 .sk-tabs { position: relative; display: flex; gap: 0.15rem; padding: 0.3rem; max-width: 100%; border: 1px solid var(--line); border-radius: 999px; overflow-x: auto; scrollbar-width: none; }
@@ -72,7 +57,6 @@
 .sk-count { margin: 1.25rem 0 1.25rem; color: var(--mut); font-size: 0.88rem; min-height: 1.3em; }
 .sk-empty { padding: 3rem 0; color: var(--mut); animation: orb-swap 0.5s var(--ease) both; }
 
-/* cards enter one after another when the section appears, and again every time the category changes */
 .sk-explorer:not(.in) .sk-cell { opacity: 0; }
 .sk-explorer.in .sk-cell { animation: sk-in 0.9s var(--ease) both; animation-delay: calc(var(--i) * 90ms); }
 @keyframes sk-in { from { opacity: 0; transform: translateY(40px) scale(0.96); } to { opacity: 1; transform: none; } }
@@ -80,7 +64,6 @@
 .sk-grid.single { grid-template-columns: minmax(0, 1fr); }
 .sk-grid.single .sk-icons { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
 
-/* tilt: --rx / --ry / --mx / --my come from lib/tilt.ts */
 .tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.8s var(--ease), border-color 0.4s, background 0.4s; will-change: transform; }
 .tilt.hot { transition: transform 0.12s linear, border-color 0.4s, background 0.4s; }
 .sk-explorer .sk-card.tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.8s var(--ease), border-color 0.4s, background 0.4s; }
@@ -107,10 +90,8 @@
 .sk-t.pulse::after { content: ""; position: absolute; left: 50%; top: 40%; width: 12px; height: 12px; translate: -50% -50%; border-radius: 50%; border: 2px solid var(--fg); pointer-events: none; animation: sk-ripple 0.75s var(--ease) both; }
 @keyframes sk-ripple { from { transform: scale(0.4); opacity: 0.9; } to { transform: scale(12); opacity: 0; } }
 
-/* My workspace sits right under the stack cards, in the same section */
 .sk-workspace { margin-top: clamp(3rem, 6vw, 5rem); }
 
-/* Daily tools: tilt + glare; keep the coloured logos visible on hover (the default hover inverts the whole tile) */
 .tools-grid .tool { position: relative; isolation: isolate; overflow: hidden; }
 .tools-grid .tool.tilt { transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
 .tools-grid .tool.tilt:hover { transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px); }
@@ -120,7 +101,6 @@
 .tools-grid .tool .sk-logo { width: 30px; height: 30px; transition: transform 0.6s var(--spring); }
 .tools-grid .tool:hover .sk-logo { transform: scale(1.25) rotate(-8deg); }
 
-/* Recent focus: tags drift gently, each on its own beat */
 .sk-focus li { animation: sk-float 6s ease-in-out infinite; animation-delay: calc(var(--i) * -1.7s); }
 .sk-focus li:hover { animation-play-state: paused; transform: scale(1.08); }
 @keyframes sk-float { 50% { transform: translateY(-7px); } }
@@ -139,7 +119,6 @@
   .sk-t:hover, .sk-t:hover .sk-ic, .tilt { transform: none; }
 }
 
-/* ───────── GitHub contribution graph (black and white: brightness = amount of activity) ───────── */
 .gh { --cs: 15px; --gap: 4px; --c0: color-mix(in srgb, var(--fg) 7%, transparent); }
 .gh[data-range="6"] { --cs: clamp(15px, 2.4vw, 25px); --gap: 5px; }
 .gh[data-range="3"] { --cs: clamp(18px, 3.4vw, 36px); --gap: 6px; }
@@ -176,17 +155,14 @@
 .gh-grid .gh-c.hot { transform: scale(1.35); position: relative; z-index: 2; box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--fg); }
 .gh-grid .gh-c.pin { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--fg); }
 
-/* entrance: cells pop in column by column once the graph is on screen; the grid is remounted on a range change so it replays */
 .gh:not(.in) .gh-grid .gh-c:not(.gh-blank) { opacity: 0; transform: scale(0.3); }
 .gh.in .gh-grid .gh-c:not(.gh-blank) { animation: gh-pop 0.55s var(--spring) both; animation-delay: calc(var(--w) * 14ms); }
 @keyframes gh-pop { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: scale(1); } }
 
-/* legend hover dims every other level */
 .gh[data-hl] .gh-grid .gh-c:not(.gh-blank) { opacity: 0.14; }
 .gh[data-hl="0"] .gh-grid .gh-c[data-l="0"], .gh[data-hl="1"] .gh-grid .gh-c[data-l="1"], .gh[data-hl="2"] .gh-grid .gh-c[data-l="2"],
 .gh[data-hl="3"] .gh-grid .gh-c[data-l="3"], .gh[data-hl="4"] .gh-grid .gh-c[data-l="4"] { opacity: 1; }
 
-/* the tooltip lives in <body> and is fixed to the screen, so the graph's scroll area can never clip it */
 .gh-tip { position: fixed; z-index: 130; width: max-content; max-width: calc(100vw - 16px); padding: 0.55rem 0.85rem; border-radius: 12px; background: var(--fg); color: var(--bg); font-size: 0.8rem; line-height: 1.35; pointer-events: none; display: grid; gap: 0.1rem; text-align: center; white-space: nowrap; animation: gh-tip-in 0.15s ease-out both; }
 .gh-tip b { font-size: 0.9rem; }
 .gh-tip span { opacity: 0.7; }
@@ -223,5 +199,4 @@
   .gh-tip { animation: none; }
 }
 
-/* the global .chip.on is transparent (an animated pill sits behind it on the Projects page), so give these chips a plain fill */
 .gh .chip.on { background: var(--fg); color: var(--bg); border-color: var(--fg); }

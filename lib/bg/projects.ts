@@ -1,19 +1,10 @@
 import { MONO, clamp, hash } from "@/lib/ascii";
 import { ringPush, ring, type SceneFactory } from "./engine";
 
-/**
- * Projects: "Build". A mosaic of small squares (think pixels, cards, a screen full of projects) that swell and fade in slow
- * waves. A window frame with corner marks hops across the mosaic and, once it lands, a tiny screen builds itself out of
- * tiles inside it: a landing page, a dashboard or a platformer level, with the file name typed above the frame.
- * Near the pointer tiles grow, light up cyan and leave a fading trail. A click opens a new window right where you click,
- * and resting the pointer inside a window keeps it from hopping away.
- * Squares are batched into 7 paths (one fill per brightness level), so a frame is just a handful of draw calls.
- */
 const LEVELS = 6;
 const W = 8;
 const H = 5;
 
-// '#' bright, '+' medium, '.' faint, '@' accent
 const SHAPES = [
   { file: "landing.tsx", rows: ["#.....++", "........", "####.+++", "##...+++", "#.@..+++"] },
   { file: "dashboard.tsx", rows: ["#+++++++", "#.###.##", "#.###.##", "#.......", "#.+++.+."] },
@@ -66,7 +57,6 @@ const scene: SceneFactory = (a) => {
         sel.landed = api.reduce ? now - 5000 : 0;
       }
 
-      // a click opens a window at that spot
       const newest = api.ripples.length ? api.ripples[api.ripples.length - 1] : null;
       if (newest && newest.t0 !== lastRip) open(now, Math.round(newest.x / cell - W / 2), Math.round(newest.y / cell - H / 2));
       lastRip = newest ? newest.t0 : 0;
@@ -81,8 +71,7 @@ const scene: SceneFactory = (a) => {
         sel.landed = now;
       }
 
-      // pointer resting inside the window keeps it open
-      const wx0 = sel.x * cell, wy0 = sel.y * cell; // left/top edge of the window's first tile
+      const wx0 = sel.x * cell, wy0 = sel.y * cell;
       const hovered = api.m.on && api.m.x > wx0 && api.m.x < wx0 + W * cell && api.m.y > wy0 && api.m.y < wy0 + H * cell;
       if (!api.reduce && !sel.moving && !hovered && now > sel.next) {
         open(now, Math.floor(Math.random() * Math.max(1, cols - W - 1)), Math.floor(Math.random() * Math.max(1, rows - H - 1)));
@@ -122,7 +111,6 @@ const scene: SceneFactory = (a) => {
           const rp = ringPush(api, now, px, py, 70, 0);
           const k = rp.k;
 
-          // the little screen that builds itself inside the window
           let s = 0;
           let accent = false;
           const ci = i - sel.tx, cj = j - sel.ty;
@@ -163,7 +151,6 @@ const scene: SceneFactory = (a) => {
       ctx.fillStyle = `rgb(${api.accent})`;
       ctx.fill(hot);
 
-      // window frame with corner marks and the file name
       const x0 = wx0 + 1, y0 = wy0 + 1;
       const ww = W * cell - 2, hh = H * cell - 2;
       const frameCol = hovered ? `rgb(${api.accent})` : `rgb(${api.rgb})`;

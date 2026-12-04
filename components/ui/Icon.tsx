@@ -58,7 +58,6 @@ const ICONS: Record<string, ReactNode> = {
   linkedin: <>{P("M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z")}<rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></>,
   instagram: <><rect x="2" y="2" width="20" height="20" rx="5" />{P("M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z")}{P("M17.5 6.5h.01")}</>,
   x: <>{P("M4 4l11.7 16H20L8.3 4H4z")}{P("M4.5 20l6.2-6.6M13.3 10.6 19.5 4")}</>,
-  // ── skill icons (add new ones here, one line each) ──
   html: <>{P("m18 16 4-4-4-4")}{P("m6 8-4 4 4 4")}{P("m14.5 4-5 16")}</>,
   braces: <>{P("M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1")}{P("M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1")}</>,
   typescript: <>{P("M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z")}{P("M14 2v6h6")}{P("m10 13-2 2 2 2")}{P("m14 13 2 2-2 2")}</>,

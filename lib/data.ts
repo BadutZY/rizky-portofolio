@@ -1,4 +1,3 @@
-//ALL WEBSITE CONTENT HERE.
 
 export const site = {
   name: "Rizky Maulana Putra",
@@ -40,15 +39,10 @@ export const socials = [
     : []),
 ];
 
-/**
- * The main way to reach you, used by the footer and the menu. It is your email once you add one,
- * and your Instagram until then.
- */
 export const primaryContact = site.email
   ? { label: site.email, href: `mailto:${site.email}`, external: false }
   : { label: `${socials[1].handle} on Instagram`, href: socials[1].href, external: true };
 
-/** Title shown on the page-transition curtain. */
 export function titleFor(path: string): string {
   if (path === "/") return "Home";
   const first = "/" + path.split("/").filter(Boolean)[0];
@@ -57,12 +51,9 @@ export function titleFor(path: string): string {
   return "Page";
 }
 
-/* ───────── About ───────── */
-
 export const about = {
   statement:
     "I'm a vibe coder who loves turning ideas into websites, games and Minecraft mods, and I try to learn something new with every project.",
-  /** The three small facts under the title of the About page. */
   heroMeta: [
     { icon: "map-pin", text: "Bogor, Indonesia" },
     { icon: "graduation", text: "Software Engineering, Grade 12" },
@@ -121,10 +112,6 @@ export const about = {
     { k: "First income", v: "Minecraft mod downloads" },
     { k: "Favorite stack", v: "React with TypeScript" },
   ],
-  /**
-   * Numbers are left empty on purpose for now. Add items like
-   * { value: 10, suffix: "+", label: "Projects built" } and the stats blocks on Home and About appear again.
-   */
   stats: [] as { value: number; suffix: string; label: string }[],
 };
 
@@ -150,8 +137,6 @@ export const faqs = [
     a: "A direct message on Instagram or X is the easiest way. You can also look at my code on GitHub if you'd like to see how I work.",
   },
 ];
-
-/* ───────── Experience ───────── */
 
 export type Entry = { period: string; title: string; org: string; place?: string; desc: string; points?: string[] };
 
@@ -223,11 +208,8 @@ export const published = [
   { title: "Auto Use Totem", org: "Minecraft mod on Modrinth and CurseForge", year: "2025" },
 ];
 
-/* ───────── Projects ───────── */
-
 export type ArtKind = "landing" | "dashboard" | "kanban" | "shop" | "mobile" | "blog";
 
-/** A gallery entry: just the image path, or an object when you also want a caption. */
 export type GalleryItem = string | { src: string; caption?: string };
 
 export type Project = {
@@ -238,7 +220,7 @@ export type Project = {
   desc: string;
   overview: string;
   role: string;
-  client?: string; // optional, shown in the project details only when set
+  client?: string;
   duration: string;
   team: string;
   stack: string[];
@@ -247,10 +229,10 @@ export type Project = {
   solution: string;
   results: { value: number; suffix: string; label: string }[];
   link?: string;
-  links?: { label: string; href: string }[]; // optional: several live links, shown instead of the single link button
+  links?: { label: string; href: string }[];
   repo?: string;
   image?: string;
-  images?: string[]; // optional: 2 or more covers that fade into each other on the cards and in the modal
+  images?: string[];
   gallery?: GalleryItem[];
   art: ArtKind;
   featured?: boolean;
@@ -857,18 +839,6 @@ export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);
 }
 
-/* ───────── Skills ───────── */
-
-/**
- * HOW TO ADD A SKILL (coloured logo, no percentages)
- * Add one line to the right group below:
- *   { name: "Vue", logo: "vue" }
- * - logo: the Devicon name (find it at https://devicon.dev). Shown in its original colours.
- * - logo: "/skills/my-logo.svg" uses your own file from public/skills/.
- * - mono: true for logos that are black by design (GitHub, Vercel, Next.js, Express): they turn white in dark theme.
- * - icon: optional line icon from components/ui/Icon.tsx, used when there is no logo (or it fails to load).
- * The Skills page, the home marquee and the hero ticker update automatically.
- */
 export type Skill = { name: string; logo?: string; icon?: string; mono?: boolean };
 
 export const skills: { group: string; icon: string; items: Skill[] }[] = [
@@ -951,10 +921,8 @@ export const skills: { group: string; icon: string; items: Skill[] }[] = [
   },
 ];
 
-/** Plain list of skill names, used by the marquees. */
 export const skillNames: string[] = skills.flatMap((g) => g.items.map((i) => i.name));
 
-/** "My workspace" tiles. Same format as skills: { name, logo, mono? } (see the note above `Skill`). */
 export const tools: Skill[] = [
   { name: "Visual Studio Code", logo: "vscode" },
   { name: "Visual Studio", logo: "visualstudio" },
@@ -970,5 +938,4 @@ export const tools: Skill[] = [
   { name: "GitHub", logo: "github", mono: true },
 ];
 
-/** Shown on the Skills page under "Recent focus". */
 export const learning = ["Website development", "Game development", "Mod creation"];

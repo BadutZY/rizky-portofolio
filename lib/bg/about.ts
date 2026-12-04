@@ -1,13 +1,6 @@
 import { MONO, clamp } from "@/lib/ascii";
 import { garble, ringPush, ring, type SceneFactory } from "./engine";
 
-/**
- * About: "Drift". Words from my world (vibecoding, JKT48, Godot, Minecraft...) float upwards like thoughts, in three depths
- * with big outlined words far behind them. The pointer is a camera (near words move more than far ones) and a lens:
- * words close to it swell and glow cyan, flicker through code symbols while the pointer moves and settle back into
- * readable text when it rests. The hottest words are tied to the pointer with soft threads, it leaves a short ink trail,
- * and a click sends a ring plus a burst of sparks. About 30 words, 3 outlined words and some dust, one pass, no per-pixel work.
- */
 const WORDS = [
   "vibecoding", "JKT48 ♡", "Godot", "Minecraft mods", "React", "Next.js", "Unity", "Laravel", "TypeScript",
   "Kotlin", "games", "ideas", "learn", "build", "Bogor", "2023", "Java", "websites", "create", "try again",
@@ -55,9 +48,8 @@ const scene: SceneFactory = (a) => {
         seed: (Math.random() * 1000) | 0,
         ox: 0, oy: 0, heat: 0, px: 0, py: 0,
       }))
-      .sort((p, q) => p.z - q.z); // far words are drawn first
+      .sort((p, q) => p.z - q.z);
     dust = Array.from({ length: a.small ? 26 : 64 }, () => ({ x: Math.random() * a.w, y: Math.random() * a.h, z: Math.random(), ph: Math.random() * 6.28 }));
-    // three outlined words, each on its own row so they never sit on top of each other
     const nb = a.small ? 2 : 3;
     const rows = shuffle(a.small ? [0.3, 0.72] : [0.24, 0.52, 0.8]);
     bigs = shuffle(BIG).slice(0, nb).map((t, i) => ({
@@ -90,13 +82,11 @@ const scene: SceneFactory = (a) => {
       const ac = `rgb(${api.accent})`;
       let active = false;
 
-      // camera follows the pointer a little: near words move more than far ones
       const ck = 1 - Math.exp(-dt * 3);
       cam.x += ((api.m.on ? api.m.x - api.w / 2 : 0) - cam.x) * ck;
       cam.y += ((api.m.on ? api.m.y - api.h / 2 : 0) - cam.y) * ck;
       if (Math.abs(cam.x) + Math.abs(cam.y) > 0.6) active = true;
 
-      // a click sends sparks out from where it landed
       const newest = api.ripples.length ? api.ripples[api.ripples.length - 1] : null;
       if (newest && newest.t0 !== lastRip) {
         for (let i = 0; i < 16; i++) {
@@ -108,7 +98,6 @@ const scene: SceneFactory = (a) => {
       }
       lastRip = newest ? newest.t0 : 0;
 
-      // big outlined words, far behind everything
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
       ctx.strokeStyle = fg;
@@ -124,7 +113,6 @@ const scene: SceneFactory = (a) => {
         ctx.strokeText(b.t, b.x - cam.x * 0.012, b.y - cam.y * 0.012);
       }
 
-      // dust: tiny twinkling squares
       ctx.fillStyle = fg;
       for (const d of dust) {
         const tw = 0.5 + 0.5 * Math.sin(t * 0.8 + d.ph);
@@ -132,7 +120,6 @@ const scene: SceneFactory = (a) => {
         ctx.fillRect(d.x - cam.x * d.z * 0.04, d.y - cam.y * d.z * 0.04, 1.6, 1.6);
       }
 
-      // words
       ctx.textAlign = "center";
       hot.length = 0;
       for (const k of toks) {
@@ -171,7 +158,6 @@ const scene: SceneFactory = (a) => {
         k.py = by + k.oy;
         if (h > 0.35) hot.push(k);
 
-        // swell and glow near the pointer; flicker while it moves, settle when it rests
         const size = 10 + k.z * 13 + h * 7;
         ctx.font = `${h > 0.35 ? 700 : 500} ${size.toFixed(1)}px ${MONO}`;
         ctx.globalAlpha = clamp(0.07 + k.z * 0.15 + h * 0.78);
@@ -179,7 +165,6 @@ const scene: SceneFactory = (a) => {
         ctx.fillText(garble(k.t, h * (0.3 + api.m.speed * 0.9), k.seed, step), k.px, k.py);
       }
 
-      // soft threads from the pointer to the hottest words
       if (api.m.on && hot.length) {
         hot.sort((p, q) => q.heat - p.heat);
         ctx.strokeStyle = ac;
@@ -199,7 +184,6 @@ const scene: SceneFactory = (a) => {
         }
       }
 
-      // ink trail behind the pointer
       if (api.m.on) {
         const last = trail[trail.length - 1];
         if (!last || Math.hypot(api.m.x - last.x, api.m.y - last.y) > 7) trail.push({ x: api.m.x, y: api.m.y, life: 1 });
@@ -219,7 +203,6 @@ const scene: SceneFactory = (a) => {
         if (trail.length) active = true;
       }
 
-      // sparks from a click
       if (sparks.length) {
         ctx.font = `500 12px ${MONO}`;
         ctx.fillStyle = ac;

@@ -1,4 +1,3 @@
-/* About page: dot-matrix location map */
 .geo-stage { position: relative; aspect-ratio: 2.3 / 1; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; background: var(--bg); touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: border-color 0.4s; }
 .geo-stage:hover { border-color: color-mix(in srgb, var(--fg) 35%, var(--line)); }
 @media (max-width: 640px) { .geo-stage { aspect-ratio: 4 / 3.4; } }
@@ -8,7 +7,6 @@
 .geo-chips .chip { padding: 0.4rem 0.9rem; font-size: 0.84rem; background: rgba(var(--bg-rgb), 0.6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .geo-chips .chip.on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 
-/* the pin: a solid dot, two pulsing rings and a label pill, all positioned by the canvas loop */
 .geo-pin { position: absolute; left: 0; top: 0; z-index: 4; width: 0; height: 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; will-change: transform; opacity: 0; }
 .geo-dot { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: var(--fg); box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--fg); transition: transform 0.4s var(--spring); }
 .geo-pin:hover .geo-dot { transform: scale(1.3); }

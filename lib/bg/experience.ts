@@ -1,13 +1,6 @@
 import { MONO } from "@/lib/ascii";
 import { RIPPLE_MS, type Api, type SceneFactory } from "./engine";
 
-/**
- * Experience: "Timeline". Flowing contour lines that fade in from the left and swell towards the right like progress over
- * the years. Four milestones (2023 to 2026) stand on them with a short caption; a runner travels along the middle line
- * and sends a pulse ring out of every milestone it passes. The pointer pulls the lines towards it like gravity, lights up the
- * stretch it touches and scrubs through time: a thin cursor line reads out the year under it (2025.3). A click sends a wave
- * through the lines. ~15 lines of ~110 points each, nothing else.
- */
 const MARKS = [
   { u: 0.12, year: "2023", tag: "first line of code" },
   { u: 0.37, year: "2024", tag: "vocational school" },
@@ -20,7 +13,6 @@ const scene: SceneFactory = () => {
   const pulse = [0, 0, 0, 0];
   let prevHead = -1;
 
-  /** y of line `i` at x, and how strongly the pointer or a ring touches it there (0..1) */
   const sample = (i: number, n: number, x: number, t: number, now: number, a: Api): [number, number] => {
     const u = x / a.w;
     const base = a.h * (0.2 + (0.68 * i) / (n - 1));
@@ -57,7 +49,6 @@ const scene: SceneFactory = () => {
       ctx.lineJoin = "round";
       const hot = new Path2D();
 
-      // the lines: transparent on the left, stronger on the right
       for (let i = 0; i < n; i++) {
         ctx.beginPath();
         let px = 0, py = 0;
@@ -92,7 +83,6 @@ const scene: SceneFactory = () => {
       const idxs = a.small ? [0, 3] : [0, 1, 2, 3];
       const ux = a.small ? [0.2, 0.8] : MARKS.map((m) => m.u);
 
-      // runner: a dot that travels along the middle line with a short comet tail
       const head = ((t * 0.09) % 1.2) * a.w - a.w * 0.1;
       if (!a.reduce) {
         if (prevHead >= 0 && head > prevHead) {
@@ -114,7 +104,6 @@ const scene: SceneFactory = () => {
         }
       }
 
-      // milestones: dashed marker, year, caption, a node on the middle line and the pulse ring
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       const showTag = !a.small;
@@ -169,7 +158,6 @@ const scene: SceneFactory = () => {
         ctx.fill();
       });
 
-      // time scrubber under the pointer
       if (a.m.on) {
         const u = a.m.x / a.w;
         const year = 2023 + Math.max(0, Math.min(3.4, (u - 0.12) / 0.25));

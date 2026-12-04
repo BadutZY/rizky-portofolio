@@ -1,14 +1,6 @@
 import { MONO, SCRAMBLE, clamp, hash } from "@/lib/ascii";
 import { garble, ringPush, ring, type SceneFactory } from "./engine";
 
-/**
- * Home hero: "Lattice". A sparse, evenly spaced lattice of small symbols (about 300 to 480 of them, where the old canvas
- * drew around 5000 cells) that breathes like slow waves. Same language as the other page backdrops:
- * the pointer is a camera and a lens (symbols near it swell, glow cyan or red (the two colours of the name glitch), flicker through code symbols while it moves and
- * settle again when it rests, a few soft threads tie it to the hottest ones), it leaves a short ink trail, and a click or
- * tap sends a ring plus a burst of sparks. One pass, one sine per symbol, no per-pixel work. The edge fade is baked into
- * the symbol opacity (nothing to mask), and symbols faded out by it are never drawn.
- */
 const IDLE = "·+·:·-·+·";
 const SPARK = "+*·:×";
 
@@ -25,7 +17,6 @@ const scene: SceneFactory = (a) => {
   const hot: Node[] = [];
 
   const seed = () => {
-    // spacing grows with the canvas, so the symbol count stays small on big screens
     const sp = Math.max(a.small ? 40 : 60, Math.sqrt((a.w * a.h) / (a.small ? 220 : 480)));
     const cols = Math.ceil(a.w / sp) + 1;
     const rows = Math.ceil(a.h / sp) + 1;
@@ -34,7 +25,6 @@ const scene: SceneFactory = (a) => {
       for (let i = 0; i < cols; i++) {
         const x = (i + (j % 2 ? 0.5 : 0)) * sp;
         const y = j * sp;
-        // edge fade, same shape the old CSS mask had: ellipse 85% x 75% around (50%, 38%)
         const t = Math.hypot((x - a.w * 0.5) / (a.w * 0.85), (y - a.h * 0.38) / (a.h * 0.75));
         const vg = t <= 0.25 ? 1 : t >= 0.85 ? 0 : (0.85 - t) / 0.6;
         if (vg < 0.04) continue;
@@ -55,17 +45,14 @@ const scene: SceneFactory = (a) => {
       const R = api.small ? 120 : 200;
       const fg = `rgb(${api.rgb})`;
       const ac = `rgb(${api.accent})`;
-      // second accent: the red of the name glitch, so the background and the title belong together
       const rd = `rgb(${api.accent.startsWith("0,120") ? "220,30,70" : "255,45,85"})`;
       let active = false;
 
-      // camera follows the pointer a little
       const ck = 1 - Math.exp(-dt * 3);
       cam.x += ((api.m.on ? api.m.x - api.w / 2 : 0) - cam.x) * ck;
       cam.y += ((api.m.on ? api.m.y - api.h / 2 : 0) - cam.y) * ck;
       if (Math.abs(cam.x) + Math.abs(cam.y) > 0.6) active = true;
 
-      // a click sends sparks out from where it landed
       const newest = api.ripples.length ? api.ripples[api.ripples.length - 1] : null;
       if (newest && newest.t0 !== lastRip) {
         for (let i = 0; i < 14; i++) {
@@ -119,13 +106,11 @@ const scene: SceneFactory = (a) => {
         const alpha = clamp((0.07 + wave * 0.13 + (n.tint ? 0.06 : 0) + h * 0.8) * n.vg);
         if (alpha < 0.03) continue;
 
-        // only three font sizes, so the font is set rarely
         const font = h < 0.15 ? `500 13px ${MONO}` : h < 0.5 ? `600 18px ${MONO}` : `700 23px ${MONO}`;
         if (font !== curFont) {
           ctx.font = font;
           curFont = font;
         }
-        // hot symbols glow cyan or red; a few idle ones carry a faint cyan tint so the lattice is not plain white
         const fill = h > 0.45 ? (n.c ? rd : ac) : n.tint ? ac : fg;
         if (fill !== curFill) {
           ctx.fillStyle = fill;
@@ -136,7 +121,6 @@ const scene: SceneFactory = (a) => {
         ctx.fillText(h > 0.12 && glyph === n.g && h > 0.3 ? SCRAMBLE[(hash(n.seed + step) * SCRAMBLE.length) | 0] : glyph, n.px, n.py);
       }
 
-      // soft threads from the pointer to the hottest symbols
       if (api.m.on && hot.length) {
         hot.sort((p, q) => q.heat - p.heat);
         ctx.strokeStyle = ac;
@@ -156,7 +140,6 @@ const scene: SceneFactory = (a) => {
         }
       }
 
-      // ink trail behind the pointer
       if (api.m.on) {
         const last = trail[trail.length - 1];
         if (!last || Math.hypot(api.m.x - last.x, api.m.y - last.y) > 8) trail.push({ x: api.m.x, y: api.m.y, life: 1 });
@@ -176,7 +159,6 @@ const scene: SceneFactory = (a) => {
         if (trail.length) active = true;
       }
 
-      // sparks from a click
       if (sparks.length) {
         ctx.font = `500 12px ${MONO}`;
         const drag = Math.exp(-dt * 2.2);

@@ -1,14 +1,8 @@
-/**
- * Small pointer helpers for the Skills page. Each one uses ONE delegated listener on `root`,
- * so elements that mount or unmount later (filtering, tab changes) work without re-binding.
- * Mouse only: touch scrolling is never touched. Does nothing with prefers-reduced-motion.
- */
 const enabled = () =>
   typeof window !== "undefined" &&
   window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
   !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** 3D tilt toward the pointer. Sets --rx / --ry (deg) and --mx / --my (px, for the glare) and toggles `.hot`. */
 export function bindTilt(root: HTMLElement, selector: string, max = 8): () => void {
   if (!enabled()) return () => {};
   let cur: HTMLElement | null = null;
@@ -59,7 +53,6 @@ export function bindTilt(root: HTMLElement, selector: string, max = 8): () => vo
   };
 }
 
-/** Makes the element's inner icon lean toward the pointer: sets --tx / --ty (px) on the matched element. */
 export function bindFollow(root: HTMLElement, selector: string, strength = 9): () => void {
   if (!enabled()) return () => {};
   let cur: HTMLElement | null = null;

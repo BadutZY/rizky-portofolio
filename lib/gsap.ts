@@ -3,7 +3,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
-  // the mobile address bar growing and shrinking must not re-trigger every scroll animation
   ScrollTrigger.config({ ignoreMobileResize: true });
 }
 
