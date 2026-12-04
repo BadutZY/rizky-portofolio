@@ -3,10 +3,6 @@
 import { Fragment, useEffect, useRef } from "react";
 import { whenGo } from "@/lib/motion";
 
-/**
- * Splits text into words or characters that rise out of a mask.
- * Starts on scroll into view once the intro or page curtain is gone.
- */
 export default function SplitText({
   text,
   as: Tag = "span",

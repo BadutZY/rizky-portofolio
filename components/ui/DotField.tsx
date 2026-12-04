@@ -3,11 +3,6 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
 
-/**
- * Interactive monochrome dot grid. Dots swell and drift away from the cursor, plus a slow ambient wave.
- * Cheap on purpose: dots are batched into a few paths by (radius, alpha) bucket instead of one fill per dot,
- * the loop runs on the shared GSAP ticker, drops to 30fps when the pointer is idle and stops offscreen.
- */
 export default function DotField({ className = "" }: { className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
 

@@ -3,7 +3,6 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { whenGo } from "@/lib/motion";
 
-/** Fades and slides in when scrolled into view (and only after the intro or page curtain is gone). */
 export default function Reveal({
   children,
   className = "",

@@ -1,4 +1,3 @@
-/** Renders structured data (JSON-LD) in the page. "<" is escaped so the data can never close the script tag. */
 export default function JsonLd({ data }: { data: Record<string, unknown> }) {
   return (
     <script

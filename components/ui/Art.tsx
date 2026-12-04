@@ -151,7 +151,6 @@ function Blog() {
 
 const MAP: Record<ArtKind, () => React.ReactElement> = { landing: Landing, dashboard: Dashboard, kanban: Kanban, shop: Shop, mobile: Mobile, blog: Blog };
 
-/** Monochrome wireframe "screenshot" generated in SVG, used until real project images are added. */
 export default function Art({ kind, className = "", chrome = true }: { kind: ArtKind; className?: string; chrome?: boolean }) {
   const Body = MAP[kind];
   return (

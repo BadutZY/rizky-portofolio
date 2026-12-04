@@ -10,11 +10,6 @@ import Band from "./Band";
 const MODEL = "/assets/3d/card.glb";
 const art = (theme: string) => ({ card: `/assets/images/card_${theme}.webp`, tag: `/assets/images/tag_${theme}.webp` });
 
-/**
- * Interactive 3D lanyard badge: drag, throw and swing the card. Built on React Three Fiber and Rapier physics,
- * adapted from the MIT licensed "Interactive 3D Event Badge" by Daffa Haidar Nabil Zufar (see README).
- * The card is light on the dark theme and dark on the light theme, and swaps live when the theme changes.
- */
 export default function Badge3D({ active }: { active: boolean }) {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
 

@@ -5,16 +5,13 @@ import { gsap } from "@/lib/gsap";
 import { whenGo } from "@/lib/motion";
 import { MONO, SCRAMBLE, hash, type Ripple } from "@/lib/ascii";
 
-/** Light to dense. Index 0 is empty so the field stays airy. */
 const RAMP = " ·.:-+=*#%@";
 
-/** Every symbol the field can draw. Each one is rendered ONCE per alpha level into a small sprite sheet (the atlas). */
 const GLYPHS = Array.from(new Set((RAMP.slice(1) + SCRAMBLE).split("")));
 const GLYPH_INDEX = new Map(GLYPHS.map((g, i) => [g, i]));
 const RAMP_GI = Array.from(RAMP).map((g) => GLYPH_INDEX.get(g) ?? -1);
 const SCRAMBLE_GI = Array.from(SCRAMBLE).map((g) => GLYPH_INDEX.get(g) ?? 0);
 
-/** Opacity steps baked into the atlas (dense at the faint end, where the ambient texture lives). */
 const LEVELS = [0.04, 0.07, 0.1, 0.13, 0.17, 0.22, 0.3, 0.4, 0.52, 0.65, 0.8, 0.95];
 const LUT_N = 64;
 const ALPHA_LUT = new Uint8Array(LUT_N + 1).map((_, k) => {
@@ -24,29 +21,12 @@ const ALPHA_LUT = new Uint8Array(LUT_N + 1).map((_, k) => {
   return best;
 });
 
-/** Sharpness vs cost: the canvas is capped at this pixel ratio (large screens are capped at 1, see resize()). */
 const MAX_DPR = 1.5;
 
-/** Frame gaps (ms): pointer moving = every frame, pointer resting / fading out, and the idle drift. */
 const GAP_ACTIVE = 0;
 const GAP_REST = 40;
 const GAP_IDLE = 70;
 
-/**
- * Hero background: a calm, evenly spaced grid of text symbols that drifts like slow waves (no shape, no picture).
- * Interaction: near the pointer the symbols grow denser and brighter, flicker through code characters and lean away,
- * leaving a fading trail. Clicking or tapping sends a ring across the field.
- *
- * Built to be cheap (the old version drew ~6000 fillText calls per frame, at 60fps whenever the pointer was over it):
- *  - symbols are pre-rendered into an atlas, a frame is only drawImage() calls (no text shaping, no alpha changes)
- *  - the edge fade is baked into the cell opacity, so no CSS mask has to be re-composited on every frame
- *  - the wave maths is split per column / row / cell, so a cell costs a few multiplications and no Math.sin
- *  - fewer, slightly larger cells, a lower pixel ratio on big screens
- *  - the pointer only stores its position (no layout reads while moving), the canvas is measured once per frame
- *  - slow frame rate when idle or resting, full rate only while the pointer actually moves
- *  - starts only after the intro, stops offscreen, in a hidden tab, and with reduced motion draws a single frame
- * The "dotfield" class is kept so the hero parallax still targets it.
- */
 export default function AsciiField({ className = "" }: { className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -58,8 +38,8 @@ export default function AsciiField({ className = "" }: { className?: string }) {
 
     let w = 0, h = 0, dpr = 1, cols = 0, rows = 0, cw = 16, ch = 26, fs = 13;
     let heat = new Float32Array(0);
-    let vig = new Float32Array(0); // edge fade per cell (what the CSS mask used to do)
-    let radS = new Float32Array(0); // sin / cos of the radial wave phase per cell (fixed per layout)
+    let vig = new Float32Array(0);
+    let radS = new Float32Array(0);
     let radC = new Float32Array(0);
     let colA = new Float32Array(0), colSx = new Float32Array(0), colCx = new Float32Array(0);
     let rowB = new Float32Array(0), rowSy = new Float32Array(0), rowCy = new Float32Array(0);
@@ -68,14 +48,12 @@ export default function AsciiField({ className = "" }: { className?: string }) {
     let started = false;
     let lastDraw = 0, lastActive = 0, lastMove = 0, prevDraw = 0;
     let ripples: Ripple[] = [];
-    // pointer: raw client position (written by the event, no layout read) and the smoothed local position
     const ptr = { cx: 0, cy: 0, in: false };
     const m = { x: -9999, y: -9999, tx: -9999, ty: -9999, on: false };
 
-    // atlas
     let atlas: HTMLCanvasElement | null = null;
-    let sw = 0, sh = 0; // sprite size in CSS px
-    let swp = 0, shp = 0; // sprite size in atlas px
+    let sw = 0, sh = 0;
+    let swp = 0, shp = 0;
 
     const buildAtlas = () => {
       sw = Math.ceil(fs * 0.8 + 4);
@@ -105,7 +83,6 @@ export default function AsciiField({ className = "" }: { className?: string }) {
       const r = c.getBoundingClientRect();
       w = r.width;
       h = r.height;
-      // big canvases are the expensive ones, so they render at 1x; small ones can afford a sharper picture
       dpr = Math.min(window.devicePixelRatio || 1, w * h > 1.2e6 ? 1 : MAX_DPR);
       const small = w < 640;
       cw = small ? 13 : 16;
@@ -118,7 +95,6 @@ export default function AsciiField({ className = "" }: { className?: string }) {
       c.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // everything that only depends on the layout is computed once here
       vig = new Float32Array(cols * rows);
       radS = new Float32Array(cols * rows);
       radC = new Float32Array(cols * rows);
@@ -138,7 +114,6 @@ export default function AsciiField({ className = "" }: { className?: string }) {
           const ph = Math.hypot(i - ccx, (j - ccy) * 1.6) * 0.16;
           radS[idx] = Math.sin(ph);
           radC[idx] = Math.cos(ph);
-          // same shape as the old CSS mask: radial-gradient(ellipse 85% 75% at 50% 38%, #000 25%, transparent 85%)
           const x0 = i * cw + cw / 2;
           const t = Math.hypot((x0 - w * 0.5) / (w * 0.85), (y0 - h * 0.38) / (h * 0.75));
           vig[idx] = t <= 0.25 ? 1 : t >= 0.85 ? 0 : (0.85 - t) / 0.6;
@@ -152,7 +127,6 @@ export default function AsciiField({ className = "" }: { className?: string }) {
       const dt = Math.min(0.05, Math.max(0.001, (now - prevDraw) / 1000));
       prevDraw = now;
 
-      // pointer: one layout read per frame, then local coordinates
       if (ptr.in) {
         const r = c.getBoundingClientRect();
         const x = ptr.cx - r.left, y = ptr.cy - r.top;
@@ -183,7 +157,6 @@ export default function AsciiField({ className = "" }: { className?: string }) {
       const hasRipples = ripples.length > 0;
       let any = false;
 
-      // per frame, per column / row (the old code did all of this per cell)
       const tx = t * 0.0003;
       for (let i = 0; i < cols; i++) {
         colA[i] = Math.sin(i * 0.17 + t * 0.00055);
@@ -205,16 +178,14 @@ export default function AsciiField({ className = "" }: { className?: string }) {
           const idx = j * cols + i;
           const vg = vig[idx];
           const hv0 = heat[idx];
-          if (vg < 0.03) continue; // faded out by the edge mask: nothing visible, nothing to compute
+          if (vg < 0.03) continue;
           const x0 = i * cw + cw / 2;
 
-          // ambient: four slow sine waves, quantised to a few levels so the grid reads as neat, quiet texture
-          const d = colSx[i] * cy + colCx[i] * sy; // sin(x + y) without a Math.sin per cell
-          const r = radS[idx] * cTr - radC[idx] * sTr; // sin(phase - t) likewise
+          const d = colSx[i] * cy + colCx[i] * sy;
+          const r = radS[idx] * cTr - radC[idx] * sTr;
           let v = ((colA[i] + b + d + r) * 0.125 + 0.28) / 0.56;
           v = v < 0 ? 0 : v > 1 ? 1 : v;
 
-          // pointer + ripples
           let hv = hv0, ox = 0, oy = 0;
           if (m.on) {
             const dx = x0 - m.x, dy = y0 - m.y;
@@ -313,7 +284,7 @@ export default function AsciiField({ className = "" }: { className?: string }) {
     resize();
     const mo = new MutationObserver(() => {
       readColor();
-      buildAtlas(); // the symbols are baked in the current text colour
+      buildAtlas();
       if (reduce) draw(0);
     });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
@@ -333,7 +304,6 @@ export default function AsciiField({ className = "" }: { className?: string }) {
     document.addEventListener("pointerleave", onLeave);
     window.addEventListener("pointerup", onUp);
 
-    // do not render behind the intro / page curtain: the CPU is busy with that animation, and nobody can see the field yet
     let stopGo = () => {};
     if (reduce) draw(0);
     else

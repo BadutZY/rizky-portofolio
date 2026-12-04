@@ -4,18 +4,8 @@ import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
 import { MONO, SCRAMBLE, clamp, hash, type Ripple } from "@/lib/ascii";
 
-/** Brightness ramp: light to dense. The letter body is drawn with these, so edges soften and the middle stays solid. */
 const RAMP = " .:-=+*#%@";
 
-/**
- * A giant word drawn with text symbols instead of pixels.
- * The word is rendered to a hidden mask, sampled into a grid of cells, and every cell becomes one character
- * (dense symbols inside the letters, lighter ones on the edges).
- * Interaction: the pointer (mouse, pen or finger) pushes the characters away and makes them flicker through code
- * symbols, leaving a fading trail. A click or tap sends a ring through the letters. Characters also reveal themselves
- * with a left to right sweep the first time the footer scrolls into view.
- * Cheap on purpose: one canvas, one fillStyle, throttled to ~30fps when nothing is happening, paused offscreen.
- */
 export default function AsciiName({ text, className = "" }: { text: string; className?: string }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const ref = useRef<HTMLCanvasElement>(null);
@@ -33,7 +23,7 @@ export default function AsciiName({ text, className = "" }: { text: string; clas
     let color = "255,255,255";
     let visible = false;
     let seen = false;
-    let revealAt = 0; // performance.now() when the sweep started (0 = not yet)
+    let revealAt = 0;
     let lastDraw = 0;
     let lastActive = 0;
     let prevDraw = 0;
@@ -46,14 +36,13 @@ export default function AsciiName({ text, className = "" }: { text: string; clas
       color = getComputedStyle(document.documentElement).getPropertyValue("--fg-rgb").trim() || "255,255,255";
     };
 
-    /** Build the grid: render the word big into a hidden canvas, then average it down to one coverage value per cell. */
     const build = () => {
       W = Math.floor(box.clientWidth);
       if (W < 40) return false;
       const target = W < 520 ? 6.5 : W < 900 ? 8 : W < 1400 ? 9.5 : 11;
       cols = Math.max(20, Math.round(W / target));
       cw = W / cols;
-      fs = cw / 0.6; // a monospace glyph is ~0.6em wide
+      fs = cw / 0.6;
       ch = Math.round(fs * 1.12);
 
       const family = getComputedStyle(document.body).fontFamily || "sans-serif";
@@ -76,7 +65,6 @@ export default function AsciiName({ text, className = "" }: { text: string; clas
       rows = Math.max(6, Math.ceil((glyphH + ch * 2) / ch));
       H = rows * ch;
 
-      // mask
       const mask = document.createElement("canvas");
       mask.width = Math.round(W);
       mask.height = Math.round(H);
@@ -94,7 +82,7 @@ export default function AsciiName({ text, className = "" }: { text: string; clas
 
       cov = new Float32Array(cols * rows);
       heat = new Float32Array(cols * rows);
-      const S = 3; // samples per axis per cell
+      const S = 3;
       for (let j = 0; j < rows; j++) {
         for (let i = 0; i < cols; i++) {
           let sum = 0;
@@ -137,7 +125,6 @@ export default function AsciiName({ text, className = "" }: { text: string; clas
       const t = reduce ? 0 : now;
       const step = Math.floor(t / 80);
 
-      // reveal sweep (left to right) with a flickering leading edge
       let sweepX = W + 400;
       if (!reduce) {
         if (revealAt) sweepX = -120 + ((now - revealAt) / REVEAL_MS) * (W + 360);
@@ -154,7 +141,6 @@ export default function AsciiName({ text, className = "" }: { text: string; clas
           let hv = heat[idx];
           const base = cov[idx];
 
-          // pointer
           let f = 0, ox = 0, oy = 0;
           if (m.on) {
             const dx = x0 - m.x, dy = y0 - m.y;
@@ -168,7 +154,6 @@ export default function AsciiName({ text, className = "" }: { text: string; clas
               if (f > hv) hv = f;
             }
           }
-          // ripples
           let k = 0;
           for (let r = 0; r < ripples.length; r++) {
             const rp = ripples[r];
@@ -184,11 +169,10 @@ export default function AsciiName({ text, className = "" }: { text: string; clas
               oy += (dy / d) * kk * cw * 1.8;
             }
           }
-          // sweep edge
           let edge = 0;
           const ds = x0 - sweepX;
           if (ds > 0) {
-            if (!reduce) continue; // not revealed yet
+            if (!reduce) continue;
           } else if (ds > -90) edge = 1 + ds / 90;
 
           const e = Math.max(hv * hv * 1.1, k, edge * 0.8);
@@ -209,7 +193,6 @@ export default function AsciiName({ text, className = "" }: { text: string; clas
             if (e > 0.12 && hash(idx * 31 + step) < e * 1.15) ch0 = SCRAMBLE[Math.floor(hash(idx * 17 + step * 5) * SCRAMBLE.length)];
             alpha = alpha + (1 - alpha) * e;
           } else {
-            // outside the letters: only the symbols the pointer, a ripple or the sweep wakes up
             ch0 = hash(idx * 31 + step) < 0.5 ? "." : SCRAMBLE[Math.floor(hash(idx * 17 + step * 5) * SCRAMBLE.length)];
             alpha = e * 0.5;
           }
@@ -227,7 +210,7 @@ export default function AsciiName({ text, className = "" }: { text: string; clas
       const now = performance.now();
       if (!revealAt && seen) revealAt = now;
       const busy = m.on || ripples.length > 0 || now - lastActive < 900 || (revealAt && now - revealAt < REVEAL_MS + 300);
-      if (!busy && now - lastDraw < 45) return; // idle shimmer at ~22fps
+      if (!busy && now - lastDraw < 45) return;
       lastDraw = now;
       if (draw(now)) lastActive = now;
     };
@@ -268,7 +251,6 @@ export default function AsciiName({ text, className = "" }: { text: string; clas
       }
     };
     ready();
-    // the word is measured with the site font, so rebuild once it has loaded
     document.fonts?.load(`800 100px ${getComputedStyle(document.body).fontFamily}`).then(ready).catch(() => {});
     document.fonts?.ready.then(ready);
 

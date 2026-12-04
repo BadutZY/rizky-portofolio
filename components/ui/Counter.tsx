@@ -4,7 +4,6 @@ import { useEffect, useRef } from "react";
 import { animate } from "animejs";
 import { reducedMotion } from "@/lib/gsap";
 
-/** Counts up (Anime.js) when scrolled into view. The final value is already in the DOM, so nothing shifts. */
 export default function Counter({ value, suffix = "", className }: { value: number; suffix?: string; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
 

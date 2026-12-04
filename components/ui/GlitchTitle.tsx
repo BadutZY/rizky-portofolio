@@ -5,17 +5,8 @@ import { whenGo } from "@/lib/motion";
 import { attachTitleGlitch } from "@/lib/title-glitch";
 import { attachAsciiLens } from "@/lib/ascii-lens";
 
-/** Overlay copies of every word, stacked on the real letters. See lib/title-glitch.ts for what each one does. */
 const LAYERS = ["r", "c", "s1", "s2", "x"] as const;
 
-/**
- * Big page title with two effects on top of the usual letter reveal:
- *  - idle glitch: one word at a time, at random moments (lib/title-glitch.ts)
- *  - ASCII lens: the area under the pointer turns into ASCII art (lib/ascii-lens.ts)
- *
- * The reveal is the same one SplitText uses (.st / .st-mask / .st-c), so it starts after the intro or page curtain.
- * The real letters stay in the DOM, the heading carries the aria-label, and everything else is aria-hidden.
- */
 export default function GlitchTitle({
   text,
   delay = 150,
@@ -29,7 +20,6 @@ export default function GlitchTitle({
   const innerRef = useRef<HTMLSpanElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  // letters rise in once the curtain is open and the title is on screen
   useEffect(() => {
     const el = innerRef.current;
     if (!el) return;
@@ -52,7 +42,6 @@ export default function GlitchTitle({
     };
   }, []);
 
-  // idle glitch + hover lens
   useEffect(() => {
     const wrap = wrapRef.current;
     const inner = innerRef.current;

@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { site } from "@/lib/data";
 
-/** Live local time for the site owner. */
 export default function Clock({ withZone = true }: { withZone?: boolean }) {
   const [time, setTime] = useState("");
   useEffect(() => {
