@@ -269,7 +269,8 @@ export const projects: Project[] = [
       { value: 2, suffix: "", label: "Live platforms tracked" },
       { value: 3, suffix: "", label: "Screen sizes designed" },
     ],
-    link: "#",
+    // link: "#",
+    repo: "https://github.com/BadutZY/vyrezta-website",
     art: "blog",
     featured: true,
     gallery: [
