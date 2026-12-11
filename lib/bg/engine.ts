@@ -10,6 +10,7 @@ export type Api = {
   reduce: boolean;
   rgb: string;
   accent: string;
+  accent2: string;
   m: { x: number; y: number; on: boolean; speed: number; down: boolean };
   ripples: Ripple[];
 };
@@ -65,7 +66,8 @@ export function mountBackdrop(canvas: HTMLCanvasElement, factory: SceneFactory, 
     small: false,
     reduce: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     rgb: "255,255,255",
-    accent: "0,212,255",
+    accent: "224,112,15",
+    accent2: "242,162,94",
     m: { x: -9999, y: -9999, on: false, speed: 0, down: false },
     ripples: [],
   };
@@ -78,8 +80,10 @@ export function mountBackdrop(canvas: HTMLCanvasElement, factory: SceneFactory, 
 
   const readTheme = () => {
     const root = document.documentElement;
-    api.rgb = getComputedStyle(root).getPropertyValue("--fg-rgb").trim() || "255,255,255";
-    api.accent = root.dataset.theme === "light" ? "0,120,200" : "0,212,255";
+    const cs = getComputedStyle(root);
+    api.rgb = cs.getPropertyValue("--fg-rgb").trim() || "255,255,255";
+    api.accent = cs.getPropertyValue("--acc-rgb").trim() || (root.dataset.theme === "light" ? "184,85,0" : "224,112,15");
+    api.accent2 = cs.getPropertyValue("--acc-2-rgb").trim() || (root.dataset.theme === "light" ? "217,130,58" : "242,162,94");
   };
 
   const size = () => {

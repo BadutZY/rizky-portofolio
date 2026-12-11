@@ -45,7 +45,7 @@ const scene: SceneFactory = (a) => {
       const R = api.small ? 120 : 200;
       const fg = `rgb(${api.rgb})`;
       const ac = `rgb(${api.accent})`;
-      const rd = `rgb(${api.accent.startsWith("0,120") ? "220,30,70" : "255,45,85"})`;
+      const rd = `rgb(${api.accent2})`;
       let active = false;
 
       const ck = 1 - Math.exp(-dt * 3);

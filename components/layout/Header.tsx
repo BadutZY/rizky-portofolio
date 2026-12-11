@@ -74,26 +74,50 @@ export default function Header() {
     };
   }, [open]);
 
+  const vtRef = useRef<{ skipTransition: () => void } | null>(null);
+
   const toggleTheme = (e: React.MouseEvent<HTMLButtonElement>) => {
-    const next = theme === "dark" ? "light" : "dark";
+    const root = document.documentElement;
+    const next = root.dataset.theme === "light" ? "dark" : "light";
     const apply = () => {
-      document.documentElement.dataset.theme = next;
+      root.dataset.theme = next;
       try { localStorage.setItem("theme", next); } catch {}
       setTheme(next);
     };
-    const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } };
+    type VT = { ready: Promise<void>; finished: Promise<void>; skipTransition: () => void };
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => VT };
     if (!doc.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return apply();
+
+    // Klik berulang saat animasi masih jalan: selesaikan yang lama dulu.
+    vtRef.current?.skipTransition();
+
     const r = e.currentTarget.getBoundingClientRect();
     const x = r.left + r.width / 2;
     const y = r.top + r.height / 2;
     const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+
+    // Matikan semua CSS transition selama animasi supaya warna tidak "fade" sendiri-sendiri
+    // di dalam lingkaran (penyebab patah). Ikon tema dikecualikan agar putarannya tetap jalan.
+    const freeze = document.createElement("style");
+    freeze.textContent = "*:not(.theme-ic),*::before,*::after{transition:none!important}";
+    document.head.appendChild(freeze);
+
     const vt = doc.startViewTransition(() => flushSync(apply));
-    vt.ready.then(() => {
-      document.documentElement.animate(
-        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
-        { duration: 650, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" },
-      );
-    }).catch(() => {});
+    vtRef.current = vt;
+    vt.ready
+      .then(() => {
+        root.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+          { duration: 900, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" },
+        );
+      })
+      .catch(() => {});
+    vt.finished
+      .catch(() => {})
+      .finally(() => {
+        if (vtRef.current === vt) vtRef.current = null;
+        freeze.remove();
+      });
   };
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");

@@ -6,6 +6,10 @@
   --mut: #8c8c8c;
   --line: #262626;
   --soft: #101010;
+  --acc: #e0700f;
+  --acc-rgb: 224, 112, 15;
+  --acc-2: #f2a25e;
+  --acc-2-rgb: 242, 162, 94;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
   --pad: clamp(1.25rem, 4vw, 3rem);
@@ -24,6 +28,10 @@
   --mut: #6a6a6a;
   --line: #dedede;
   --soft: #f3f3f3;
+  --acc: #b85500;
+  --acc-rgb: 184, 85, 0;
+  --acc-2: #d9823a;
+  --acc-2-rgb: 217, 130, 58;
   color-scheme: light;
 }
 
@@ -608,10 +616,10 @@ a:hover .art svg { transform: scale(1.06); }
 .intro {
   position: fixed; inset: 0; z-index: 300; color: var(--fg); overflow: hidden;
   --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
-  --ok: #2bd576; --warn: #ffb020; --err: #ff3158;
-  --c1: rgba(255, 30, 80, 0.8); --c2: rgba(0, 210, 255, 0.8);
+  --ok: var(--acc); --warn: var(--acc-2); --err: var(--acc);
+  --c1: rgba(var(--acc-rgb), 0.8); --c2: rgba(var(--acc-2-rgb), 0.8);
 }
-html[data-theme="light"] .intro { --ok: #109a4c; --warn: #c27400; --err: #e0143d; --c1: rgba(224, 20, 61, 0.7); --c2: rgba(0, 120, 255, 0.7); }
+html[data-theme="light"] .intro { --c1: rgba(var(--acc-rgb), 0.7); --c2: rgba(var(--acc-2-rgb), 0.7); }
 html[data-intro="skip"] .intro { display: none; }
 .in-strips { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(7, 1fr); }
 .in-strip { background: var(--bg); outline: 1px solid var(--bg); transform-origin: 50% 0; }
@@ -831,13 +839,13 @@ button.fcard-in { display: grid; }
 @keyframes in-pop { from { transform: scale(0.7); opacity: 0; } }
 @keyframes in-ring { 0% { opacity: 0.9; transform: scale(0.2); } 100% { opacity: 0; transform: scale(3.6); } }
 
-.hero-title { --g1: #ff2d55; --g2: #00d4ff; }
+.hero-title { --g1: var(--acc); --g2: var(--acc-2); }
 .gw { position: relative; display: inline-block; will-change: transform; }
 .gw::before, .gw::after { content: attr(data-text); position: absolute; left: 0; top: 0; white-space: nowrap; pointer-events: none; opacity: 0; }
 .gw.is-glitch::before { opacity: 1; color: var(--g1); clip-path: inset(var(--t1, 0%) 0 var(--b1, 100%) 0); transform: translateX(var(--o1, 0)); }
 .gw.is-glitch::after { opacity: 1; color: var(--g2); clip-path: inset(var(--t2, 0%) 0 var(--b2, 100%) 0); transform: translateX(var(--o2, 0)); }
 
-.phero-title { --g1: #ff2d55; --g2: #00d4ff; }
+.phero-title { --g1: var(--acc); --g2: var(--acc-2); }
 .gt-wrap { position: relative; display: inline-block; max-width: 100%; vertical-align: top; }
 .gt { position: relative; display: inline-block; max-width: 100%; }
 .gt-word { position: relative; will-change: transform; }

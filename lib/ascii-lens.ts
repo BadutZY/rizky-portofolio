@@ -19,6 +19,8 @@ export function attachAsciiLens(wrap: HTMLElement, inner: HTMLElement, canvas: H
   let cw = 8, ch = 14, fs = 12, cols = 0, rows = 0, R = 140;
   let cov = new Float32Array(0);
   let color = "255,255,255";
+  let acc = "224,112,15";
+  let acc2 = "242,162,94";
   let ripples: Ripple[] = [];
   let raf = 0;
   let last = 0;
@@ -104,7 +106,10 @@ export function attachAsciiLens(wrap: HTMLElement, inner: HTMLElement, canvas: H
   const open = () => {
     if (dirty) dirty = !build();
     if (dirty) return false;
-    color = getComputedStyle(document.documentElement).getPropertyValue("--fg-rgb").trim() || "255,255,255";
+    const rs = getComputedStyle(document.documentElement);
+    color = rs.getPropertyValue("--fg-rgb").trim() || "255,255,255";
+    acc = rs.getPropertyValue("--acc-rgb").trim() || "224,112,15";
+    acc2 = rs.getPropertyValue("--acc-2-rgb").trim() || "242,162,94";
     if (L.r < 1) {
       L.x = L.tx;
       L.y = L.ty;
@@ -196,6 +201,8 @@ export function attachAsciiLens(wrap: HTMLElement, inner: HTMLElement, canvas: H
     const tick = Math.floor(now / 85);
     const slow = Math.floor(now / 260);
     const fg = `rgb(${color})`;
+    const ac1 = `rgb(${acc})`;
+    const ac2 = `rgb(${acc2})`;
     let cur = "";
     const paint = (style: string) => {
       if (style !== cur) {
@@ -243,7 +250,7 @@ export function attachAsciiLens(wrap: HTMLElement, inner: HTMLElement, canvas: H
 
           if (glyph === " ") continue;
           ctx.globalAlpha = clamp(s * (0.45 + 0.55 * v) * (accent ? 1 : 0.95));
-          paint(accent === 1 ? "rgb(0,212,255)" : accent === 2 ? "rgb(255,45,85)" : fg);
+          paint(accent === 1 ? ac1 : accent === 2 ? ac2 : fg);
           ctx.fillText(glyph, px, py + ch * 0.04);
         } else if (d > 0.5 && d < 0.96 && hash(i * 13 + tick * 601) < 0.011) {
           ctx.globalAlpha = 0.4 * s;

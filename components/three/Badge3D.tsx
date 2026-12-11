@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, startTransition, useEffect, useState } from "react";
 import { NeutralToneMapping } from "three";
 import { Canvas } from "@react-three/fiber";
 import { Environment, Lightformer, useGLTF, useTexture } from "@react-three/drei";
@@ -14,7 +14,8 @@ export default function Badge3D({ active }: { active: boolean }) {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
 
   useEffect(() => {
-    const read = () => setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
+    // startTransition: Suspense mempertahankan kartu lama sampai tekstur baru siap, jadi tidak ada kedipan/patah.
+    const read = () => startTransition(() => setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light"));
     read();
     const mo = new MutationObserver(read);
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
@@ -48,4 +49,4 @@ export default function Badge3D({ active }: { active: boolean }) {
 }
 
 useGLTF.preload(MODEL);
-useTexture.preload(art("light").card);
+useTexture.preload([art("light").card, art("light").tag, art("dark").card, art("dark").tag]);
