@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createTimeline, stagger } from "animejs";
 import { reducedMotion } from "@/lib/gsap";
 import { site } from "@/lib/data";
 import { setGo } from "@/lib/motion";
 import { lockScroll } from "./SmoothScroll";
 import Icon from "@/components/ui/Icon";
+import "./intro.css";
 
 const STRIPS = 7;
 const GBARS = 6;
@@ -24,34 +25,35 @@ const TM = {
 
 type Kind = "cmd" | "ok" | "warn" | "err" | "dim";
 type Phase = "boot" | "err" | "fix";
-type Line = { at: number; text: string; kind: Kind; phase: Phase };
+type Glyph = "ok" | "warn" | "err" | "dot" | "xc" | "rec";
+type Line = { at: number; text: string; kind: Kind; phase: Phase; icon?: Glyph };
 
 const LINES: Line[] = [
   { at: 0, text: "$ npm run dev", kind: "cmd", phase: "boot" },
   { at: 170, text: "> compiling portfolio...", kind: "dim", phase: "boot" },
-  { at: 360, text: "✓ compiled in 312ms", kind: "ok", phase: "boot" },
-  { at: 780, text: "⚠ warn  hydration mismatch in <Hero />", kind: "warn", phase: "err" },
-  { at: 980, text: "✕ TypeError: Cannot read 'name' of undefined", kind: "err", phase: "err" },
-  { at: 1170, text: "    at render (portfolio.tsx:36:12)", kind: "err", phase: "err" },
-  { at: 1350, text: "✕ ReferenceError: rizky is not defined", kind: "err", phase: "err" },
-  { at: 1540, text: "✕ FATAL: memory corrupted @ 0xDEADBEEF", kind: "err", phase: "err" },
-  { at: 1740, text: "✕ unhandled exception, exit code 1", kind: "err", phase: "err" },
+  { at: 360, text: "compiled in 312ms", kind: "ok", phase: "boot", icon: "ok" },
+  { at: 780, text: "warn  hydration mismatch in <Hero />", kind: "warn", phase: "err", icon: "warn" },
+  { at: 980, text: "TypeError: Cannot read 'name' of undefined", kind: "err", phase: "err", icon: "err" },
+  { at: 1170, text: "  at render (portfolio.tsx:36:12)", kind: "err", phase: "err" },
+  { at: 1350, text: "ReferenceError: rizky is not defined", kind: "err", phase: "err", icon: "err" },
+  { at: 1540, text: "FATAL: memory corrupted @ 0xDEADBEEF", kind: "err", phase: "err", icon: "err" },
+  { at: 1740, text: "unhandled exception, exit code 1", kind: "err", phase: "err", icon: "err" },
   { at: 2580, text: "$ fix --auto", kind: "cmd", phase: "fix" },
-  { at: 2700, text: "✓ patched undefined reference", kind: "ok", phase: "fix" },
-  { at: 2820, text: "✓ memory restored", kind: "ok", phase: "fix" },
-  { at: 2940, text: "✓ build passing, 0 errors", kind: "ok", phase: "fix" },
+  { at: 2700, text: "patched undefined reference", kind: "ok", phase: "fix", icon: "ok" },
+  { at: 2820, text: "memory restored", kind: "ok", phase: "fix", icon: "ok" },
+  { at: 2940, text: "build passing, 0 errors", kind: "ok", phase: "fix", icon: "ok" },
 ];
 
-const POPS = [
-  { at: 880, x: 6, y: 27, title: "error.exe", body: "undefined is not a function" },
-  { at: 1280, x: 50, y: 17, title: "warning", body: "stack overflow in render()" },
-  { at: 1580, x: 10, y: 63, title: "fatal", body: "kernel panic: portfolio not found" },
-  { at: 1790, x: 52, y: 60, title: "404", body: "cannot find module 'rizky'" },
+const POPS: { at: number; x: number; y: number; title: string; body: string; k: "err" | "warn" }[] = [
+  { at: 880, x: 6, y: 27, title: "error.exe", body: "undefined is not a function", k: "err" },
+  { at: 1280, x: 50, y: 17, title: "warning", body: "stack overflow in render()", k: "warn" },
+  { at: 1580, x: 10, y: 63, title: "fatal", body: "kernel panic: portfolio not found", k: "err" },
+  { at: 1790, x: 52, y: 60, title: "404", body: "cannot find module 'rizky'", k: "err" },
 ];
 const RAIN = "01{}[]<>/\\;=+-*#%&$xX";
 
 const TOKENS = ["undefined", "NaN", "null", "404", "0xDEADBEEF", "SEGFAULT", "Error", "undefined", "NaN"];
-const GLYPHS = "█▓▒░▌▐╳#@%&$!?<>/\\{}[]01xX";
+const GLYPHS = "#@%&$!?<>/\\{}[]01xX*+=";
 const DECODE = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#@%&$<>/{}[]*+=_";
 
 const rnd = () => Math.random();
@@ -98,12 +100,12 @@ function wordAt(t: number) {
 }
 
 function stateAt(t: number): [string, string, string] {
-  if (t < 700) return ["boot", "● RUNNING", "Booting portfolio"];
-  if (t < 1300) return ["warn", "▲ WARNING", "Unstable build"];
-  if (t < TM.crash) return ["err", "✕ CRITICAL", "Error, process unstable"];
-  if (t < TM.dark) return ["crash", "✕ CRASHED", "Process crashed"];
-  if (t < TM.name) return ["fix", "↻ RECOVERING", "Recovering"];
-  return ["ok", "✓ FIXED", "Ready"];
+  if (t < 700) return ["boot", "RUNNING", "Booting portfolio"];
+  if (t < 1300) return ["warn", "WARNING", "Unstable build"];
+  if (t < TM.crash) return ["err", "CRITICAL", "Error, process unstable"];
+  if (t < TM.dark) return ["crash", "CRASHED", "Process crashed"];
+  if (t < TM.name) return ["fix", "RECOVERING", "Recovering"];
+  return ["ok", "FIXED", "Ready"];
 }
 
 function progressAt(t: number) {
@@ -122,6 +124,64 @@ function crtAt(t: number) {
   if (t < TM.open + 160) return { sx: 1, sy: 0.006 + 0.994 * easeIO((t - TM.open) / 160), hidden: false, glow: true };
   return { sx: 1, sy: 1, hidden: false, glow: false };
 }
+
+/* Ikon SVG (menggantikan karakter simbol / emoji) */
+function Svg({ children, fill, ...rest }: { children: ReactNode; fill?: boolean; "data-i"?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill={fill ? "currentColor" : "none"}
+      stroke={fill ? "none" : "currentColor"}
+      strokeWidth={2.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      focusable="false"
+      {...rest}
+    >
+      {children}
+    </svg>
+  );
+}
+
+const GLYPH: Record<Glyph, (p?: { "data-i"?: string }) => ReactNode> = {
+  ok: (p) => (
+    <Svg {...p}>
+      <path d="M20 6 9 17l-5-5" />
+    </Svg>
+  ),
+  err: (p) => (
+    <Svg {...p}>
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </Svg>
+  ),
+  warn: (p) => (
+    <Svg {...p}>
+      <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+      <path d="M12 9v4" />
+      <path d="M12 17h.01" />
+    </Svg>
+  ),
+  dot: (p) => (
+    <Svg fill {...p}>
+      <circle cx="12" cy="12" r="6" />
+    </Svg>
+  ),
+  xc: (p) => (
+    <Svg {...p}>
+      <circle cx="12" cy="12" r="9.5" />
+      <path d="m15 9-6 6" />
+      <path d="m9 9 6 6" />
+    </Svg>
+  ),
+  rec: (p) => (
+    <Svg {...p}>
+      <path d="M21 12a9 9 0 1 1-3-6.7" />
+      <path d="M21 3v6h-6" />
+    </Svg>
+  ),
+};
 
 export default function Intro() {
   const root = useRef<HTMLDivElement>(null);
@@ -142,7 +202,7 @@ export default function Intro() {
     const qa = (sel: string) => Array.from(el.querySelectorAll<HTMLElement>(sel));
     const stage = q("[data-stage]");
     const word = q("[data-word]");
-    const tag = q("[data-tag]");
+    const tagT = q("[data-tag-t]");
     const sub = q("[data-sub]");
     const nameEl = q("[data-name]");
     const num = q("[data-num]");
@@ -150,8 +210,10 @@ export default function Intro() {
     const status = q("[data-status]");
     const flash = q("[data-flash]");
     const noise = q("[data-noise]");
+    const crt = q("[data-crt]");
     const gbars = qa("[data-gbar]");
     const lines = qa("[data-ln]");
+    const texts = qa("[data-t]");
     const chars = qa("[data-ch]");
     const strips = qa(".in-strip");
     const rain = q("[data-rain]") as unknown as HTMLCanvasElement;
@@ -160,26 +222,29 @@ export default function Intro() {
     const alarm = q("[data-alarm]");
     const sweep = q("[data-sweep]");
     const rings = qa("[data-ring]");
-    const warpN = el.querySelector<SVGElement>("[data-warp-n]");
-    const warpD = el.querySelector<SVGElement>("[data-warp-d]");
-    const heavy = (navigator.hardwareConcurrency || 8) > 4;
+
+    /* perangkat ringan: resolusi canvas dan frekuensi update dikurangi */
+    const lowEnd = (navigator.hardwareConcurrency || 8) <= 4 || window.innerWidth < 700;
+    const TICK_MS = lowEnd ? 50 : 33;
+    const RS = lowEnd ? 0.5 : 0.75;
 
     const CELL = 18;
     const cs = getComputedStyle(el);
-    const cErr = cs.getPropertyValue("--err").trim() || "#ff3158";
-    const cOk = cs.getPropertyValue("--ok").trim() || "#2bd576";
-    let rw = 0, rh = 0;
+    const cErr = cs.getPropertyValue("--err").trim() || "#ff3b4e";
+    const cOk = cs.getPropertyValue("--ok").trim() || "#22d37a";
+    let rw = 0, rh = 0, cell = CELL * RS;
     let drops: number[] = [];
     let rainClear = true;
     const sizeRain = () => {
-      rw = rain.width = window.innerWidth;
-      rh = rain.height = window.innerHeight;
-      drops = Array.from({ length: Math.ceil(rw / CELL) }, () => -1);
+      rw = rain.width = Math.max(1, Math.round(window.innerWidth * RS));
+      rh = rain.height = Math.max(1, Math.round(window.innerHeight * RS));
+      cell = CELL * RS;
+      drops = Array.from({ length: Math.ceil(rw / cell) }, () => -1);
+      if (rctx) rctx.font = `${Math.round(15 * RS)}px monospace`;
     };
     sizeRain();
     window.addEventListener("resize", sizeRain);
     const sweepH = window.innerHeight * 0.18;
-    let warpOn = false;
 
     let finished = false;
     let exiting = false;
@@ -191,6 +256,12 @@ export default function Intro() {
     let state = "";
     let lastWord = "";
     let lastTag = "";
+    let lastKey = "";
+    let lastStatus = "";
+    let lastTf = "";
+    let lastNoise = "";
+    let lastAlarm = "";
+    let sweepOn = false;
     let measured = false;
     let snapped = false;
     const lastLine: string[] = lines.map(() => "");
@@ -227,11 +298,16 @@ export default function Intro() {
           b.style.top = (rnd() * 100).toFixed(1) + "%";
           b.style.height = (0.6 + rnd() * (2 + I * 7)).toFixed(1) + "vh";
           b.style.transform = `translateX(${((rnd() - 0.5) * 2 * I * 90).toFixed(0)}px)`;
-          b.style.opacity = (0.3 + rnd() * 0.5).toFixed(2);
-        } else b.style.opacity = "0";
+          b.style.opacity = (0.25 + rnd() * 0.4).toFixed(2);
+        } else if (b.style.opacity !== "0") b.style.opacity = "0";
       });
-      noise.style.opacity = I > 0.2 ? Math.min(0.24, I * 0.16).toFixed(2) : "0";
-      noise.style.backgroundPosition = `${(rnd() * 160) | 0}px ${(rnd() * 160) | 0}px`;
+
+      const nOp = I > 0.2 ? Math.min(0.24, I * 0.16).toFixed(2) : "0";
+      if (nOp !== lastNoise) {
+        lastNoise = nOp;
+        noise.style.opacity = nOp;
+      }
+      if (nOp !== "0") noise.style.transform = `translate3d(${(rnd() * 160) | 0}px, ${(rnd() * 160) | 0}px, 0)`;
 
       const [s, tg, st] = stateAt(t);
       if (s !== state) {
@@ -240,17 +316,27 @@ export default function Intro() {
       }
       if (tg !== lastTag) {
         lastTag = tg;
-        tag.textContent = tg;
+        tagT.textContent = tg;
       }
-      status.textContent = s === "warn" || s === "err" ? corrupt(st, I * 0.12) : st;
+      const stOut = s === "warn" || s === "err" ? corrupt(st, I * 0.12) : st;
+      if (stOut !== lastStatus) {
+        lastStatus = stOut;
+        status.textContent = stOut;
+      }
 
       let w = wordAt(t);
       if (I > 0.5 && t < TM.dark) w = corrupt(w, Math.min(0.3, (I - 0.4) * 0.25));
       if (w !== lastWord) {
         lastWord = w;
         word.textContent = w;
+        word.dataset.text = w;
       }
-      word.dataset.text = w;
+      const wk = s === "warn" ? "warn" : s === "err" || s === "crash" ? "err" : t >= 2900 ? "ok" : s === "fix" ? "warn" : "";
+      if (wk !== lastKey) {
+        lastKey = wk;
+        if (wk) word.dataset.k = wk;
+        else word.removeAttribute("data-k");
+      }
       if (I > 0.3 && !calm) {
         const a = rnd() * 70, ha = 8 + rnd() * 24, b = rnd() * 70, hb = 8 + rnd() * 24;
         word.style.setProperty("--t1", a.toFixed(0) + "%");
@@ -273,12 +359,12 @@ export default function Intro() {
           if (ln.style.display !== "none") ln.style.display = "none";
           return;
         }
-        if (ln.style.display !== "block") ln.style.display = "block";
+        if (ln.style.display !== "flex") ln.style.display = "flex";
         const typed = L.text.slice(0, Math.max(0, Math.floor((t - L.at) / 16)));
         const out = L.phase === "fix" ? typed : corrupt(typed, I * 0.14);
         if (out !== lastLine[i]) {
           lastLine[i] = out;
-          ln.textContent = out;
+          texts[i].textContent = out;
         }
         if (typed.length <= L.text.length) live = i;
         ln.classList.remove("is-live");
@@ -286,13 +372,13 @@ export default function Intro() {
       if (live >= 0) lines[live].classList.add("is-live");
 
       pops.forEach((pp, i) => pp.classList.toggle("is-on", t >= POPS[i].at && t < TM.off));
-      alarm.style.opacity =
+      const aOp =
         t < TM.off && I > 0.35 ? Math.min(0.6, (I - 0.25) * 0.55 * (0.6 + 0.4 * Math.abs(Math.sin(t / 85)))).toFixed(2) : "0";
-      warpOn = heavy && I > 0.6 && t < TM.off && !!warpD && !!warpN;
-      if (warpOn) {
-        warpD!.setAttribute("scale", (I * 38 * (0.4 + rnd() * 0.8)).toFixed(0));
-        warpN!.setAttribute("seed", String((rnd() * 200) | 0));
+      if (aOp !== lastAlarm) {
+        lastAlarm = aOp;
+        alarm.style.opacity = aOp;
       }
+
       if (rctx) {
         const fixRain = t >= TM.open;
         const rainOn = (t >= 650 && t < TM.off) || (fixRain && t < TM.name + 300);
@@ -308,15 +394,14 @@ export default function Intro() {
           rctx.fillStyle = "rgba(0,0,0,0.16)";
           rctx.fillRect(0, 0, rw, rh);
           rctx.globalCompositeOperation = "source-over";
-          rctx.font = "15px monospace";
           rctx.fillStyle = fixRain ? cOk : cErr;
           for (let i = 0; i < drops.length; i++) {
             if (drops[i] < 0) {
               if (rnd() < dens * 0.06) drops[i] = 0;
               continue;
             }
-            const y = drops[i] * CELL;
-            rctx.fillText(RAIN[(rnd() * RAIN.length) | 0], i * CELL, y);
+            const y = drops[i] * cell;
+            rctx.fillText(RAIN[(rnd() * RAIN.length) | 0], i * cell, y);
             drops[i]++;
             if (y > rh) drops[i] = -1;
           }
@@ -372,11 +457,11 @@ export default function Intro() {
       exiting = true;
       cancelAnimationFrame(raf);
       stage.style.transform = "";
-      stage.style.filter = "";
       stage.style.visibility = "visible";
       stage.removeAttribute("data-fx");
       flash.style.opacity = "0";
       noise.style.opacity = "0";
+      crt.style.opacity = "0";
       gbars.forEach((b) => (b.style.opacity = "0"));
       word.style.opacity = "0";
       alarm.style.opacity = "0";
@@ -400,20 +485,33 @@ export default function Intro() {
       last = now;
       t += dt * speed;
 
-      if (now - lastTick >= 33) {
+      if (now - lastTick >= TICK_MS) {
         lastTick = now;
         tick(t);
       }
 
       const c = crtAt(t);
       stage.style.visibility = c.hidden ? "hidden" : "visible";
-      stage.style.filter = `${warpOn ? "url(#in-warp) " : ""}${c.glow ? "brightness(2.2)" : ""}`.trim();
-      if (t >= 2600 && t < 3080) {
+      crt.style.opacity = c.glow ? (1 - c.sy).toFixed(2) : "0";
+      if (c.glow) crt.style.transform = `scaleX(${c.sx.toFixed(3)})`;
+
+      const sw = t >= 2600 && t < 3080;
+      if (sw) {
         sweep.style.display = "block";
         sweep.style.transform = `translateY(${(-sweepH + (window.innerHeight + sweepH) * easeIO((t - 2600) / 480)).toFixed(0)}px)`;
-      } else sweep.style.display = "none";
-      stage.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) skewX(${sk.toFixed(2)}deg) scale(${c.sx.toFixed(3)}, ${c.sy.toFixed(3)})`;
-      flash.style.opacity = t >= TM.crash && t < TM.crash + 90 ? (0.45 * (1 - (t - TM.crash) / 90)).toFixed(2) : "0";
+        sweepOn = true;
+      } else if (sweepOn) {
+        sweep.style.display = "none";
+        sweepOn = false;
+      }
+
+      const tf = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) skewX(${sk.toFixed(2)}deg) scale(${c.sx.toFixed(3)}, ${c.sy.toFixed(3)})`;
+      if (tf !== lastTf) {
+        lastTf = tf;
+        stage.style.transform = tf;
+      }
+      const fo = t >= TM.crash && t < TM.crash + 90 ? (0.45 * (1 - (t - TM.crash) / 90)).toFixed(2) : "0";
+      if (flash.style.opacity !== fo) flash.style.opacity = fo;
 
       if (t >= TM.exit) return exit();
       raf = requestAnimationFrame(frame);
@@ -453,26 +551,28 @@ export default function Intro() {
           <span key={i} className="in-strip" />
         ))}
       </div>
-      <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden focusable="false">
-        <filter id="in-warp" x="0" y="-5%" width="100%" height="110%" colorInterpolationFilters="sRGB">
-          <feTurbulence data-warp-n type="fractalNoise" baseFrequency="0.002 0.28" numOctaves={1} seed={3} result="n" />
-          <feDisplacementMap data-warp-d in="SourceGraphic" in2="n" scale={0} xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-      </svg>
       <div className="in-grid in-fade" aria-hidden />
       <canvas className="in-rain" data-rain aria-hidden />
 
       <div className="in-stage" data-stage aria-hidden>
         <div className="in-term in-fade">
           {LINES.map((l, i) => (
-            <p key={i} className="in-ln" data-ln data-kind={l.kind} />
+            <p key={i} className="in-ln" data-ln data-kind={l.kind}>
+              <span className="in-ico">{l.icon ? GLYPH[l.icon]() : null}</span>
+              <span className="in-t" data-t />
+            </p>
           ))}
         </div>
 
         <div className="in-center">
           <div className="in-stack">
-            <span className="in-tag in-fade" data-tag>
-              ● RUNNING
+            <span className="in-tag in-fade">
+              {GLYPH.dot({ "data-i": "dot" })}
+              {GLYPH.warn({ "data-i": "tri" })}
+              {GLYPH.xc({ "data-i": "xc" })}
+              {GLYPH.rec({ "data-i": "rec" })}
+              {GLYPH.ok({ "data-i": "ok" })}
+              <span data-tag-t>RUNNING</span>
             </span>
             <div className="in-main">
               <span className="in-big" data-word>
@@ -499,10 +599,13 @@ export default function Intro() {
         </div>
 
         {POPS.map((pp, i) => (
-          <div key={i} className="in-pop" data-pop style={{ left: pp.x + "%", top: pp.y + "%" }}>
+          <div key={i} className="in-pop" data-pop data-k={pp.k} style={{ left: pp.x + "%", top: pp.y + "%" }}>
             <div className="in-pop-bar">
-              <span>{pp.title}</span>
-              <i>✕</i>
+              <span className="in-pop-t">
+                {pp.k === "warn" ? GLYPH.warn() : GLYPH.err()}
+                {pp.title}
+              </span>
+              {GLYPH.err()}
             </div>
             <p>{pp.body}</p>
           </div>
@@ -533,6 +636,7 @@ export default function Intro() {
         ))}
       </div>
       <i className="in-flash" data-flash aria-hidden />
+      <i className="in-crt" data-crt aria-hidden />
 
       <div className="in-top in-fade">
         <span className="in-brand">
