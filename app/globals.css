@@ -225,8 +225,9 @@ html { scrollbar-width: thin; scrollbar-color: var(--fg) var(--bg); }
 .hero-loc { display: inline-flex; align-items: center; gap: 0.5rem; }
 .hero-loc b { font-weight: 400; opacity: 0.5; }
 .hero-inner { container-type: inline-size; }
-.hero-title { font-weight: 700; font-size: clamp(2rem, 10.5vw, 9rem); line-height: 0.95; letter-spacing: -0.05em; }
-@supports (font-size: 1cqw) { .hero-title { font-size: clamp(2rem, 12.5cqw, 11rem); } }
+.hero-title { font-weight: 700; font-size: clamp(2rem, 13.8vw, 13rem); line-height: 0.95; letter-spacing: -0.05em; }
+/* 14.9cqw = baris terpanjang ("Maulana Putra") pas 97% lebar, jadi tidak perlu JS yang mengubah ukuran setelah render (penyebab CLS) */
+@supports (font-size: 1cqw) { .hero-title { font-size: clamp(2rem, 14.9cqw, 13rem); } }
 .hl { display: block; white-space: nowrap; overflow: hidden; padding: 0.1em 0.08em 0.2em; margin: -0.1em -0.08em -0.2em; }
 .hl > span { display: block; transform: translateY(105%); }
 [data-go] .hl > span { animation: rise 1.3s var(--ease) both; }

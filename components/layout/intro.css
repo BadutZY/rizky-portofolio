@@ -59,7 +59,7 @@ html[data-intro="skip"] .intro { display: none; }
 .in-bar i { display: block; height: 100%; background: var(--st); transform: scaleX(0); transform-origin: 0 50%; }
 .in-meta { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 1rem; color: var(--mut); font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; }
 .in-meta > span:first-child { font-family: var(--mono); }
-.in-num { color: var(--fg); font-size: clamp(3.5rem, 12vw, 9rem); font-weight: 700; line-height: 0.8; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.in-num { display: inline-block; width: 2.5em; text-align: right; white-space: nowrap; color: var(--fg); font-size: clamp(3.5rem, 12vw, 9rem); font-weight: 700; line-height: 0.8; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
 .in-num [data-bad] { color: var(--err); }
 
 .in-scan { position: absolute; inset: 0; pointer-events: none; opacity: 0.55; background: repeating-linear-gradient(to bottom, transparent 0 2px, color-mix(in srgb, var(--fg) 6%, transparent) 2px 3px); overflow: hidden; }

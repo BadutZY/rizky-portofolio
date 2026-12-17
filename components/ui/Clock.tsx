@@ -12,5 +12,10 @@ export default function Clock({ withZone = true }: { withZone?: boolean }) {
     const id = setInterval(tick, 15000);
     return () => clearInterval(id);
   }, []);
-  return <span suppressHydrationWarning>{time || "--:--"}{withZone ? " WIB" : ""}</span>;
+  return (
+    <span suppressHydrationWarning style={{ fontVariantNumeric: "tabular-nums", visibility: time ? "visible" : "hidden" }}>
+      {time || "00:00"}
+      {withZone ? " WIB" : ""}
+    </span>
+  );
 }

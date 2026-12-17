@@ -56,6 +56,20 @@ const TOKENS = ["undefined", "NaN", "null", "404", "0xDEADBEEF", "SEGFAULT", "Er
 const GLYPHS = "#@%&$!?<>/\\{}[]01xX*+=";
 const DECODE = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#@%&$<>/{}[]*+=_";
 
+/* Lebar teks intro dibuat konstan (font mono + NBSP di kiri/kanan) supaya
+   elemen tidak bergeser saat teks berganti, ini yang bikin CLS tinggi di mobile. */
+const NB = "\u00A0";
+const padC = (s: string, n: number) => {
+  const gap = Math.max(0, n - s.length);
+  const l = Math.floor(gap / 2);
+  return NB.repeat(l) + s + NB.repeat(gap - l);
+};
+const WORD_W = 13;
+const TAG_W = 10;
+
+/* Di layar kecil intro diputar lebih cepat (Speed Index mobile) */
+const MOBILE_SPEED = 1.8;
+
 const rnd = () => Math.random();
 const clamp01 = (k: number) => Math.max(0, Math.min(1, k));
 const easeOut = (k: number) => 1 - Math.pow(1 - clamp01(k), 3);
@@ -68,7 +82,7 @@ const pick = <V,>(a: readonly V[]) => a[(rnd() * a.length) | 0];
 function corrupt(s: string, p: number) {
   if (p <= 0) return s;
   let out = "";
-  for (const ch of s) out += ch === " " || rnd() > p ? ch : GLYPHS[(rnd() * GLYPHS.length) | 0];
+  for (const ch of s) out += ch === " " || ch === NB || rnd() > p ? ch : GLYPHS[(rnd() * GLYPHS.length) | 0];
   return out;
 }
 
@@ -248,7 +262,7 @@ export default function Intro() {
 
     let finished = false;
     let exiting = false;
-    let speed = 1;
+    let speed = window.innerWidth < 700 ? MOBILE_SPEED : 1;
     let raf = 0;
     let tl: ReturnType<typeof createTimeline> | null = null;
 
@@ -316,7 +330,7 @@ export default function Intro() {
       }
       if (tg !== lastTag) {
         lastTag = tg;
-        tagT.textContent = tg;
+        tagT.textContent = padC(tg, TAG_W);
       }
       const stOut = s === "warn" || s === "err" ? corrupt(st, I * 0.12) : st;
       if (stOut !== lastStatus) {
@@ -326,6 +340,7 @@ export default function Intro() {
 
       let w = wordAt(t);
       if (I > 0.5 && t < TM.dark) w = corrupt(w, Math.min(0.3, (I - 0.4) * 0.25));
+      w = padC(w, WORD_W);
       if (w !== lastWord) {
         lastWord = w;
         word.textContent = w;
@@ -481,7 +496,8 @@ export default function Intro() {
     let lastTick = -999;
     let t = 0;
     const frame = (now: number) => {
-      const dt = Math.min(now - last, 50);
+      /* pakai waktu nyata: di CPU lambat intro tidak boleh jadi ikut melambat */
+      const dt = Math.min(now - last, 250);
       last = now;
       t += dt * speed;
 
@@ -572,11 +588,11 @@ export default function Intro() {
               {GLYPH.xc({ "data-i": "xc" })}
               {GLYPH.rec({ "data-i": "rec" })}
               {GLYPH.ok({ "data-i": "ok" })}
-              <span data-tag-t>RUNNING</span>
+              <span data-tag-t>{padC("RUNNING", TAG_W)}</span>
             </span>
             <div className="in-main">
               <span className="in-big" data-word>
-                {"<Portfolio />"}
+                {padC("<Portfolio />", WORD_W)}
               </span>
               <span className="in-name" data-name>
                 {name.split(" ").map((w, wi) => (
