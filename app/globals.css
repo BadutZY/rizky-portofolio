@@ -803,3 +803,7 @@ button.fcard-in { display: grid; }
   html, body { max-width: 100%; overflow-x: clip; }
   #page { overflow-x: clip; }
 }
+
+.skip-link { position: fixed; top: 0.75rem; left: 0.75rem; z-index: 100000; padding: 0.7rem 1.2rem; border-radius: 999px; background: var(--fg); color: var(--bg); font-size: 0.9rem; font-weight: 600; transform: translateY(-200%); transition: transform 0.3s var(--ease); }
+.skip-link:focus-visible { transform: none; outline-offset: 2px; }
+main:focus { outline: none; }

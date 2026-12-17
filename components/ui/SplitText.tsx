@@ -3,6 +3,18 @@
 import { Fragment, useEffect, useRef } from "react";
 import { whenGo } from "@/lib/motion";
 
+const SR_ONLY: React.CSSProperties = {
+  position: "absolute",
+  width: 1,
+  height: 1,
+  padding: 0,
+  margin: -1,
+  overflow: "hidden",
+  clip: "rect(0, 0, 0, 0)",
+  whiteSpace: "nowrap",
+  border: 0,
+};
+
 export default function SplitText({
   text,
   as: Tag = "span",
@@ -50,9 +62,9 @@ export default function SplitText({
     <T
       ref={ref as React.RefObject<HTMLSpanElement>}
       className={`st ${className}`}
-      aria-label={text}
       style={{ "--base": `${delay}ms`, "--gap": `${stagger}ms` } as React.CSSProperties}
     >
+      <span style={SR_ONLY}>{text}</span>
       {words.map((w, wi) => (
         <Fragment key={wi}>
         <span className="st-word" aria-hidden>

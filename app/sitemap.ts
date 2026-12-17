@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
-import { abs, pages, type PageKey } from "@/lib/seo";
+import { projects } from "@/lib/data";
+import { LAST_MODIFIED, abs, pages, type PageKey } from "@/lib/seo";
 
-const LAST_UPDATED = new Date("2026-11-27");
+const lastModified = new Date(LAST_MODIFIED);
 
 const priority: Record<PageKey, number> = {
   home: 1,
@@ -12,11 +13,24 @@ const priority: Record<PageKey, number> = {
   contact: 0.6,
 };
 
+const images = (p: (typeof projects)[number]) =>
+  [p.image, ...(p.images ?? [])].filter((x): x is string => Boolean(x)).map((x) => abs(x));
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return (Object.keys(pages) as PageKey[]).map((key) => ({
+  const staticPages = (Object.keys(pages) as PageKey[]).map((key) => ({
     url: abs(pages[key].path),
-    lastModified: LAST_UPDATED,
-    changeFrequency: key === "home" || key === "projects" ? "weekly" : "monthly",
+    lastModified,
+    changeFrequency: (key === "home" || key === "projects" ? "weekly" : "monthly") as "weekly" | "monthly",
     priority: priority[key],
   }));
+
+  const caseStudies = projects.map((p) => ({
+    url: abs(`/projects/${p.slug}`),
+    lastModified,
+    changeFrequency: "monthly" as const,
+    priority: p.featured ? 0.8 : 0.6,
+    ...(images(p).length ? { images: images(p) } : {}),
+  }));
+
+  return [...staticPages, ...caseStudies];
 }

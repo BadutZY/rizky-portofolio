@@ -9,6 +9,7 @@ import CoverImage from "@/components/ui/CoverImage";
 import Icon from "@/components/ui/Icon";
 import StackTag from "@/components/ui/StackTag";
 import { lockScroll } from "@/components/layout/SmoothScroll";
+import TransitionLink from "@/components/layout/TransitionLink";
 
 type Shot = { src: string; caption?: string };
 
@@ -259,6 +260,9 @@ export default function ProjectModal({ slug, onChange }: { slug: string | null; 
                     <Icon name="github" size={18} /> Source code
                   </a>
                 )}
+                <TransitionLink className="btn" href={`/projects/${p.slug}`}>
+                  Full case study <Icon name="arrow-right" size={18} />
+                </TransitionLink>
               </div>
             </header>
 

@@ -32,7 +32,7 @@ function RoleCycle() {
     };
   }, []);
   return (
-    <span ref={ref} aria-label={site.roles[0]}>
+    <span ref={ref}>
       {site.roles[0]}
     </span>
   );

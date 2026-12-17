@@ -15,8 +15,10 @@ export default function CoverImage({ p, lazy = true }: { p: Project; lazy?: bool
     return () => window.clearInterval(t);
   }, [imgs]);
 
+  const alt = `${p.title}, ${p.kind.toLowerCase()} project by Rizky Maulana Putra`;
+
   if (!imgs) {
-    return p.image ? <img src={p.image} alt={p.title} loading={lazy ? "lazy" : undefined} /> : <Art kind={p.art} />;
+    return p.image ? <img src={p.image} alt={alt} loading={lazy ? "lazy" : undefined} /> : <Art kind={p.art} />;
   }
 
   return (
@@ -25,7 +27,7 @@ export default function CoverImage({ p, lazy = true }: { p: Project; lazy?: bool
         <img
           key={src}
           src={src}
-          alt={k === 0 ? p.title : ""}
+          alt={k === 0 ? alt : ""}
           aria-hidden={k === 0 ? undefined : true}
           className={k === i ? "on" : undefined}
           loading={lazy ? "lazy" : undefined}

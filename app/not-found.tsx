@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import Icon from "@/components/ui/Icon";
 import TransitionLink from "@/components/layout/TransitionLink";
+
+export const metadata: Metadata = {
+  title: "Page not found",
+  description: "This page could not be found. Go back to the home page of Rizky Maulana Putra.",
+};
 
 export default function NotFound() {
   return (

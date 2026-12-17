@@ -32,6 +32,7 @@
 - [Halaman Situs](#halaman-situs)
 - [Fitur Utama](#fitur-utama)
 - [Mengganti Konten](#mengganti-konten)
+- [SEO, GEO, dan AIO](#seo-geo-dan-aio)
 - [Teknologi](#teknologi)
 - [Deployment](#deployment)
 - [Kredit](#kredit)
@@ -104,6 +105,10 @@ rizky-portofolio/
 |   |-- template.tsx          # Transisi antar halaman
 |   |-- page.tsx              # Home
 |   |-- about/  projects/  experience/  skills/  contact/
+|   |-- projects/[slug]/      # Halaman studi kasus tiap project (SEO)
+|   |-- og/[key]/             # Gambar Open Graph per halaman dan per project
+|   |-- sitemap.ts  robots.ts  manifest.ts
+|   |-- llms.txt/  llms-full.txt/  profile.json/   # Ringkasan untuk AI
 |   `-- not-found.tsx         # Halaman 404
 |
 |-- components/
@@ -115,6 +120,9 @@ rizky-portofolio/
 |
 |-- lib/
 |   |-- data.ts               # Seluruh konten website
+|   |-- seo.ts                # Semua metadata, JSON-LD, llms.txt, dan profile.json
+|   |-- og.tsx                # Template gambar Open Graph
+|   |-- image-size.ts         # Membaca ukuran gambar saat build
 |   |-- github.ts             # Grafik kontribusi GitHub + github-snapshot.json
 |   `-- ...                   # Helper animasi (gsap, motion, scramble, tilt, ascii)
 |
@@ -137,7 +145,8 @@ rizky-portofolio/
 |---|---|---|
 | Home | `/` | Hero, pernyataan, statistik, project unggulan, ringkasan skill dan pengalaman |
 | About | `/about` | Cerita singkat, fakta, kutipan, perjalanan, minat, dan badge 3D |
-| Projects | `/projects` | Daftar 16 project dengan filter, tampilan grid atau list, dan modal detail |
+| Projects | `/projects` | Daftar project dengan filter, tampilan grid atau list, dan modal detail |
+| Studi kasus | `/projects/[slug]` | Satu halaman per project: ringkasan, tantangan, solusi, hasil, stack, dan galeri |
 | Experience | `/experience` | Timeline pengalaman, pendidikan, kompetisi, dan karya yang dipublikasikan |
 | Skills | `/skills` | Stack per kategori, tools, fokus belajar, dan grafik kontribusi GitHub |
 | Contact | `/contact` | Kartu media sosial, peta lokasi, dan formulir kontak |
@@ -181,6 +190,55 @@ Catatan penting:
 - **CV**: taruh file di `public/` lalu isi `site.cv` (contoh `"/cv.pdf"`) agar tombol Download CV muncul.
 - **Statistik**: isi `about.stats` dengan item seperti `{ value: 10, suffix: "+", label: "Projects built" }`.
 - **Badge 3D**: ganti `card_dark.webp`, `card_light.webp`, `tag_dark.webp`, dan `tag_light.webp` di `public/assets/images/`. Kartu berukuran 1080x1080 (depan di kiri, belakang di kanan) dan tag berukuran 1024x248.
+
+---
+
+## SEO, GEO, dan AIO
+
+Semua pengaturan ada di `lib/seo.ts` dan otomatis mengikuti isi `lib/data.ts`.
+
+### SEO (mesin pencari)
+
+| Item | Keterangan |
+|---|---|
+| Metadata per halaman | Judul, deskripsi (150-160 karakter), canonical, hreflang, Open Graph, dan Twitter Card |
+| Halaman studi kasus | `/projects/[slug]` untuk setiap project, dibuat statis, masuk sitemap, dan punya metadata sendiri |
+| Gambar Open Graph | Dibuat otomatis di `/og/[key]`: satu untuk tiap halaman dan satu untuk tiap project |
+| Sitemap | `/sitemap.xml` berisi semua halaman dan studi kasus beserta gambarnya |
+| Robots | `/robots.txt` mengizinkan crawler mesin pencari dan crawler AI |
+| Ikon | Favicon dengan latar hitam (terlihat di tab terang dan hasil Google), apple-icon, dan ikon manifest |
+| Manifest | `/manifest.webmanifest` agar website bisa dipasang di layar utama |
+| Header | Header keamanan, cache aset statis, dan header `Link` ke `llms.txt` |
+| Aksesibilitas | Tautan "Skip to content", `<main>` dapat difokuskan, `alt` gambar deskriptif, dan `width`/`height` gambar galeri |
+
+### GEO (lokasi dan mesin generatif)
+
+| Item | Keterangan |
+|---|---|
+| Entitas lokasi | Node `City` Bogor, West Java, Indonesia di JSON-LD, lengkap dengan koordinat dan tautan Wikipedia untuk disambiguasi |
+| Meta geo | `geo.region`, `geo.placename`, `geo.position`, dan `ICBM` |
+| Identitas | `sameAs`, `identifier` (GitHub, Instagram, X), dan `rel="me"` ke semua akun sosial |
+| Layanan | `makesOffer` untuk pembuatan website, game, mod Minecraft, dan aplikasi mobile (ketersediaan terbatas) |
+| Kata kunci lokal | Frasa berbahasa Indonesia seperti "pembuat website Bogor" ikut di meta keywords |
+
+### AIO (asisten dan jawaban AI)
+
+| Item | Keterangan |
+|---|---|
+| `/llms.txt` | Ringkasan website untuk model bahasa: halaman, project, skill, pengalaman, dan FAQ |
+| `/llms-full.txt` | Seluruh konten (studi kasus lengkap, timeline, FAQ) dalam satu file Markdown |
+| `/profile.json` | Profil terstruktur (schema.org) yang bisa dibaca mesin |
+| FAQ entitas | Tanya jawab yang mandiri ("Siapa kamu?", "Di mana?", "Teknologi apa?") tampil di halaman Contact dan masuk skema `FAQPage` |
+| JSON-LD | `Person`, `WebSite`, `City`, `ProfilePage`, `CollectionPage`, `ItemPage`, `BreadcrumbList`, `FAQPage`, `Speakable`, dan tipe khusus per project |
+
+### Yang perlu Anda lakukan
+
+1. Tentukan domain utama lewat `NEXT_PUBLIC_SITE_URL` (lihat `.env.example`) dan pastikan Vercel mengarahkan domain lain ke domain itu.
+2. Perbarui `LAST_MODIFIED` di `lib/seo.ts` setiap kali konten berubah. Mesin pencari hanya mempercayai `lastmod` yang jujur.
+3. Daftarkan sitemap di Google Search Console dan Bing Webmaster Tools. Token Bing bisa diisi lewat `NEXT_PUBLIC_BING_VERIFICATION`.
+4. Tambahkan `public/profile.jpg` (foto asli) agar foto profil tampil dan bisa dipakai sebagai gambar entitas.
+5. Setelah deploy, uji dengan Rich Results Test, Schema Markup Validator, dan buka `/llms.txt`.
+6. Ingin menolak crawler AI tertentu? Hapus namanya dari `AI_TRAINING` atau `AI_SEARCH` di `app/robots.ts`.
 
 ---
 

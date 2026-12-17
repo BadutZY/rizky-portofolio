@@ -136,6 +136,34 @@ export const faqs = [
     q: "What's the best way to reach me?",
     a: "A direct message on Instagram or X is the easiest way. You can also look at my code on GitHub if you'd like to see how I work.",
   },
+  {
+    q: "Who are you?",
+    a: "I'm Rizky Maulana Putra, a vibe coder, web developer, game developer and Minecraft modder from Bogor, West Java, Indonesia. I started coding in 2023 and I'm now in my final year of vocational school, majoring in Software Engineering.",
+  },
+  {
+    q: "Where are you based?",
+    a: "I'm based in Bogor, West Java, Indonesia, in the Asia/Jakarta time zone (UTC+7). I usually reply to messages within a day.",
+  },
+  {
+    q: "Which technologies do you work with?",
+    a: "For the web I mainly use React, Next.js and TypeScript, with Laravel, Supabase and PostgreSQL on the backend. For games I use Godot and Unity, and for Minecraft mods I work with Fabric, Forge and NeoForge. The full list is on the Skills page.",
+  },
+  {
+    q: "What projects have you built?",
+    a: "Over a dozen so far: fanbase websites like VYRÉZTA, a pixel art portfolio, the JKT48 Stream website, a 3D Solar System web experience, web games like BoxSiege and Super Pixel Bros, and a multiplayer Guess Who? game. Every project has its own case study page.",
+  },
+  {
+    q: "Do you make Minecraft mods?",
+    a: "Yes. I've published three Minecraft mods on Modrinth and CurseForge: Craftable Item, Breakable Block and Auto Use Totem. I build mods with Fabric, Forge and NeoForge.",
+  },
+  {
+    q: "What are you studying?",
+    a: "I study Software Engineering (RPL) at the Vocational High School of Informatics and Telecommunications Bogor, where I'm now in Grade 12.",
+  },
+  {
+    q: "Where can I see your code?",
+    a: "My code is on GitHub under the username BadutZY, and most projects link straight to their own repository from the Projects page.",
+  },
 ];
 
 export type Entry = { period: string; title: string; org: string; place?: string; desc: string; points?: string[] };
