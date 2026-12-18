@@ -35,10 +35,15 @@ export const viewport: Viewport = {
 
 const boot = `try{var d=document.documentElement;d.dataset.theme=localStorage.getItem('theme')||'dark';if(sessionStorage.getItem('intro'))d.dataset.intro='skip'}catch(e){}`;
 
+/* Warna dasar langsung ada di HTML: tidak ada layar putih sebelum CSS selesai dimuat
+   (memperbaiki frame kosong di awal dan menurunkan Speed Index). */
+const critical = `html{background:#000}html[data-theme="light"]{background:#fff}`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" data-theme="dark" className={font.variable} suppressHydrationWarning>
       <head>
+        <style dangerouslySetInnerHTML={{ __html: critical }} />
         <script dangerouslySetInnerHTML={{ __html: boot }} />
         <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
         {socials.map((s) => (

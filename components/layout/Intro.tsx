@@ -68,7 +68,7 @@ const WORD_W = 13;
 const TAG_W = 10;
 
 /* Di layar kecil intro diputar lebih cepat (Speed Index mobile) */
-const MOBILE_SPEED = 1.8;
+const MOBILE_SPEED = 2.8;
 
 const rnd = () => Math.random();
 const clamp01 = (k: number) => Math.max(0, Math.min(1, k));
@@ -309,9 +309,12 @@ export default function Intro() {
 
       gbars.forEach((b) => {
         if (I > 0.15 && rnd() < Math.min(0.85, I * 0.45)) {
-          b.style.top = (rnd() * 100).toFixed(1) + "%";
-          b.style.height = (0.6 + rnd() * (2 + I * 7)).toFixed(1) + "vh";
-          b.style.transform = `translateX(${((rnd() - 0.5) * 2 * I * 90).toFixed(0)}px)`;
+          /* Hanya transform + opacity (top/height diubah statis lewat CSS) supaya
+             tidak dihitung sebagai layout shift (CLS). */
+          const y = rnd() * window.innerHeight;
+          const h = ((0.6 + rnd() * (2 + I * 7)) * window.innerHeight) / 100;
+          const x = (rnd() - 0.5) * 2 * I * 90;
+          b.style.transform = `translate3d(${x.toFixed(0)}px, ${y.toFixed(0)}px, 0) scaleY(${(h / 100).toFixed(3)})`;
           b.style.opacity = (0.25 + rnd() * 0.4).toFixed(2);
         } else if (b.style.opacity !== "0") b.style.opacity = "0";
       });

@@ -26,5 +26,12 @@
     "@types/react-dom": "^19.1.0",
     "@types/three": "^0.187.0",
     "typescript": "^5.6.0"
-  }
+  },
+  "browserslist": [
+    "chrome >= 92",
+    "edge >= 92",
+    "firefox >= 90",
+    "safari >= 15.4",
+    "ios_saf >= 15.4"
+  ]
 }
