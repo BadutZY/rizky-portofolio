@@ -45,7 +45,6 @@ const nextConfig = {
 
   async redirects() {
     return [
-      // The old Open Graph image URL now lives under /og.
       { source: "/opengraph-image", destination: "/og/home", permanent: false },
     ];
   },
@@ -54,7 +53,6 @@ const nextConfig = {
     return [
       { source: "/:path*", headers: securityHeaders },
       {
-        // Lets crawlers and AI agents discover the machine-readable versions from any page.
         source: "/",
         headers: [
           { key: "Link", value: '</llms.txt>; rel="alternate"; type="text/plain", </profile.json>; rel="alternate"; type="application/json"' },

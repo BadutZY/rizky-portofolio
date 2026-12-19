@@ -215,7 +215,6 @@ export function pageMeta(key: PageKey): Metadata {
 
 export function projectMeta(p: Project): Metadata {
   const url = abs(detailPath(p));
-  // The layout template adds " | Name" (about 22 characters), so keep the title near 38 to stay under ~60 in results.
   const title = [`${p.title}: ${p.kind} (${p.year})`, `${p.title} (${p.year})`].find((t) => t.length <= 38) ?? p.title;
   const suffix = " Case study with stack, challenge and results.";
   const description = p.desc.length + suffix.length <= 158 ? `${p.desc}${suffix}` : clip(p.desc);

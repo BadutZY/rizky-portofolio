@@ -87,8 +87,6 @@ export default function Header() {
     type VT = { ready: Promise<void>; finished: Promise<void>; skipTransition: () => void };
     const doc = document as Document & { startViewTransition?: (cb: () => void) => VT };
     if (!doc.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return apply();
-
-    // Klik berulang saat animasi masih jalan: selesaikan yang lama dulu.
     vtRef.current?.skipTransition();
 
     const r = e.currentTarget.getBoundingClientRect();
@@ -96,8 +94,6 @@ export default function Header() {
     const y = r.top + r.height / 2;
     const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
 
-    // Matikan semua CSS transition selama animasi supaya warna tidak "fade" sendiri-sendiri
-    // di dalam lingkaran (penyebab patah). Ikon tema dikecualikan agar putarannya tetap jalan.
     const freeze = document.createElement("style");
     freeze.textContent = "*:not(.theme-ic),*::before,*::after{transition:none!important}";
     document.head.appendChild(freeze);

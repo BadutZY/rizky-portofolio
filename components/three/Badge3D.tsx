@@ -14,7 +14,6 @@ export default function Badge3D({ active }: { active: boolean }) {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
 
   useEffect(() => {
-    // startTransition: Suspense mempertahankan kartu lama sampai tekstur baru siap, jadi tidak ada kedipan/patah.
     const read = () => startTransition(() => setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light"));
     read();
     const mo = new MutationObserver(read);
