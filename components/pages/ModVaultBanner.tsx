@@ -4,7 +4,6 @@ import "./mod-vault-banner.css";
 
 export const MOD_VAULT_URL = "https://modvault.rizkymp.my.id";
 
-// Isometric block, drawn with the theme colours so it follows light and dark mode
 function Block() {
   return (
     <svg viewBox="0 0 64 72" aria-hidden="true" shapeRendering="geometricPrecision">
