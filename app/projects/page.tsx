@@ -4,6 +4,7 @@ import { projectsGraph, pageMeta } from "@/lib/seo";
 import PageHero from "@/components/pages/PageHero";
 import ProjectsExplorer from "@/components/pages/ProjectsExplorer";
 import ProjectsStats from "@/components/pages/ProjectsStats";
+import ModVaultBanner from "@/components/pages/ModVaultBanner";
 import TransitionLink from "@/components/layout/TransitionLink";
 import SectionHead from "@/components/pages/SectionHead";
 import { projects } from "@/lib/data";
@@ -21,6 +22,7 @@ export default function ProjectsPage() {
         lead="A selection of websites, apps and experiments. Search, filter or tap any card to see the full details."
       />
       <ProjectsStats />
+      <ModVaultBanner />
       <section className="sec-sm pj-main">
         <ProjectsExplorer />
       </section>
