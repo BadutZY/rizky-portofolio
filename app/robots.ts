@@ -1,11 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo";
 
-/**
- * Search and answer-engine crawlers are welcome: being cited by AI assistants is
- * part of the goal. Names are grouped by purpose so a single bot can be switched
- * off later without touching the rest.
- */
 const AI_SEARCH = [
   "OAI-SearchBot",
   "ChatGPT-User",

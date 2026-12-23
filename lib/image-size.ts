@@ -5,10 +5,6 @@ export type Dimensions = { width: number; height: number };
 
 const cache = new Map<string, Dimensions | null>();
 
-/**
- * Reads the pixel size of a WebP, PNG or JPEG in /public at build time.
- * Used to give <img> real width and height so the page does not jump while loading.
- */
 export function imageSize(publicPath: string): Dimensions | null {
   if (cache.has(publicPath)) return cache.get(publicPath)!;
   let result: Dimensions | null = null;

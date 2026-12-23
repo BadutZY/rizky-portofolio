@@ -56,8 +56,6 @@ const TOKENS = ["undefined", "NaN", "null", "404", "0xDEADBEEF", "SEGFAULT", "Er
 const GLYPHS = "#@%&$!?<>/\\{}[]01xX*+=";
 const DECODE = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#@%&$<>/{}[]*+=_";
 
-/* Lebar teks intro dibuat konstan (font mono + NBSP di kiri/kanan) supaya
-   elemen tidak bergeser saat teks berganti, ini yang bikin CLS tinggi di mobile. */
 const NB = "\u00A0";
 const padC = (s: string, n: number) => {
   const gap = Math.max(0, n - s.length);
@@ -67,7 +65,6 @@ const padC = (s: string, n: number) => {
 const WORD_W = 13;
 const TAG_W = 10;
 
-/* Di layar kecil intro diputar lebih cepat (Speed Index mobile) */
 const MOBILE_SPEED = 2.8;
 
 const rnd = () => Math.random();
@@ -139,7 +136,6 @@ function crtAt(t: number) {
   return { sx: 1, sy: 1, hidden: false, glow: false };
 }
 
-/* Ikon SVG (menggantikan karakter simbol / emoji) */
 function Svg({ children, fill, ...rest }: { children: ReactNode; fill?: boolean; "data-i"?: string }) {
   return (
     <svg
@@ -237,7 +233,6 @@ export default function Intro() {
     const sweep = q("[data-sweep]");
     const rings = qa("[data-ring]");
 
-    /* perangkat ringan: resolusi canvas dan frekuensi update dikurangi */
     const lowEnd = (navigator.hardwareConcurrency || 8) <= 4 || window.innerWidth < 700;
     const TICK_MS = lowEnd ? 50 : 33;
     const RS = lowEnd ? 0.5 : 0.75;
@@ -309,8 +304,6 @@ export default function Intro() {
 
       gbars.forEach((b) => {
         if (I > 0.15 && rnd() < Math.min(0.85, I * 0.45)) {
-          /* Hanya transform + opacity (top/height diubah statis lewat CSS) supaya
-             tidak dihitung sebagai layout shift (CLS). */
           const y = rnd() * window.innerHeight;
           const h = ((0.6 + rnd() * (2 + I * 7)) * window.innerHeight) / 100;
           const x = (rnd() - 0.5) * 2 * I * 90;
@@ -499,7 +492,6 @@ export default function Intro() {
     let lastTick = -999;
     let t = 0;
     const frame = (now: number) => {
-      /* pakai waktu nyata: di CPU lambat intro tidak boleh jadi ikut melambat */
       const dt = Math.min(now - last, 250);
       last = now;
       t += dt * speed;

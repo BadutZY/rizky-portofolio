@@ -31,7 +31,6 @@ type Shot = { src: string; caption?: string };
 const shotsOf = (p: Project): Shot[] =>
   (p.gallery ?? []).map((g) => (typeof g === "string" ? { src: g } : g));
 
-/** Projects that share the most technologies with this one. */
 function related(p: Project, count = 3): Project[] {
   const mine = new Set(p.stack);
   return projects
