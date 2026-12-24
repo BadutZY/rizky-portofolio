@@ -1,4 +1,3 @@
-
 export const site = {
   name: "Rizky Maulana Putra",
   short: "RMP",
@@ -336,7 +335,7 @@ export const projects: Project[] = [
       { value: 2, suffix: "", label: "Themes, dark and light" },
       { value: 3, suffix: "", label: "Screen sizes designed" },
     ],
-    link: "https://badutzy.vercel.app/",
+    link: "https://badutzy.rizkymp.my.id/",
     repo: "https://github.com/BadutZY/badutzy-portfolio",
     art: "landing",
     featured: true,
@@ -859,6 +858,82 @@ export const projects: Project[] = [
       "/projects/jkt48-website.webp",
       { src: "/projects/jkt48/tablet.webp", caption: "Tablet" },
       { src: "/projects/jkt48/mobile.webp", caption: "Mobile" },
+    ],
+  },
+  {
+    image: "/projects/jeketi-rhythm.webp",
+    slug: "jeketi-rhythm-redesign",
+    title: "Jeketi Rhythm Redesign",
+    year: "2026",
+    kind: "Web Game",
+    desc: "A fan redesign of the Jeketi Rhythm browser game with smoother animation, multiplayer, controller support and new member cards.",
+    overview:
+      "An unofficial redesign of Jeketi Rhythm (jeketirhythm.web.id), a JKT48 rhythm game originally created by @bnuratmaja. I like animation that feels smooth and never stutters, and I felt some of the motion and layout in the original could be better, so I rebuilt it in Next.js. The redesign reworks parts of the interface, adds smoother transitions, online and same-PC multiplayer, controller support, lineup editing, in-game mods and R and EX member cards, and uses lighter card images. I have asked the original creator for permission and am still waiting for a reply. Most of the code was vibe coded with AI, while I added the photos, songs and notes myself.",
+    role: "Design and AI-Assisted Development",
+    duration: "2 weeks",
+    team: "Solo",
+    stack: ["Next.js", "React", "JavaScript", "CSS", "Supabase", "PostgreSQL", "Vercel"],
+    highlights: [
+      "Multiplayer, both online and on a single PC",
+      "Controller support",
+      "New R and EX member cards",
+      "Lineup editor and in-game mods",
+      "Smoother animation and a reworked interface",
+      "Card images optimized to load much lighter",
+    ],
+    challenge:
+      "The original game is not open source, so it took many attempts with AI to get a faithful starting point. Collecting the cards, songs and note charts was also slow, because there are so many of them and each one had to be added by hand.",
+    solution:
+      "The original appeared to be built with plain HTML, so I downloaded the files the live site serves to the browser, used them as a reference for AI and rebuilt the game in Next.js. I downloaded the card photos one by one, and instead of adding every song I started with the ones I like, so the library is still small but playable.",
+    results: [
+      { value: 2, suffix: "", label: "Multiplayer modes" },
+      { value: 2, suffix: "", label: "New card types, R and EX" },
+      { value: 2, suffix: "", label: "Weeks to build" },
+    ],
+    link: "https://jeketi-rhythm.rizkymp.my.id",
+    art: "mobile",
+    gallery: [
+      "/projects/jeketi-rhythm.webp",
+      { src: "/projects/jeketi-rhythm/tablet.webp", caption: "Tablet" },
+    ],
+  },
+  {
+    image: "/projects/mod-vault.webp",
+    slug: "mod-vault",
+    title: "Mod Vault",
+    year: "2026",
+    kind: "Website",
+    desc: "A home for my Minecraft mods that gathers them from Modrinth, CurseForge and unreleased local files in one place.",
+    overview:
+      "Mod Vault is a companion site to this portfolio, made for the Minecraft mods I created. Keeping it separate stops the main website from being crowded with projects and gives the mods a space that fits them. It works much like Modrinth: visitors can browse, read about and download each mod, styled to match my portfolio. Mods I publish on Modrinth or CurseForge appear and update on their own, and unreleased mods are written in by hand. I built it with the help of AI.",
+    role: "Full Stack",
+    duration: "1 to 5 days",
+    team: "Solo",
+    stack: ["Next.js", "React", "JavaScript", "CSS", "Vercel"],
+    highlights: [
+      "Modrinth, CurseForge and local mods combined in one list",
+      "The same mod on both platforms is merged into one card",
+      "Search with loader and source filters",
+      "Mod pages with description, gallery, versions and downloads",
+      "Data from the platform APIs refreshes every 15 minutes",
+      "Dark and light theme with Minecraft-style touches",
+    ],
+    challenge:
+      "The first designs did not feel right to me, and the colors had to be adjusted so the site would belong next to my main website.",
+    solution:
+      "I worked through the design with AI, adjusting the layout and colors until the vault felt like part of the same family as the portfolio, while keeping its own Minecraft character.",
+    results: [
+      { value: 3, suffix: "", label: "Mod sources combined" },
+      { value: 4, suffix: "", label: "Mod loaders to filter" },
+      { value: 15, suffix: " min", label: "Data refresh interval" },
+    ],
+    link: "https://modvault.rizkymp.my.id",
+    repo: "https://github.com/BadutZY/mod-vault",
+    art: "shop",
+    gallery: [
+      "/projects/mod-vault.webp",
+      { src: "/projects/mod-vault/tablet.webp", caption: "Tablet" },
+      { src: "/projects/mod-vault/mobile.webp", caption: "Mobile" },
     ],
   },
 ];
