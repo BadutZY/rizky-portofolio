@@ -861,43 +861,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    image: "/projects/jeketi-rhythm.webp",
-    slug: "jeketi-rhythm-redesign",
-    title: "Jeketi Rhythm Redesign",
-    year: "2026",
-    kind: "Web Game",
-    desc: "A fan redesign of the Jeketi Rhythm browser game with smoother animation, multiplayer, controller support and new member cards.",
-    overview:
-      "An unofficial redesign of Jeketi Rhythm (jeketirhythm.web.id), a JKT48 rhythm game originally created by @bnuratmaja. I like animation that feels smooth and never stutters, and I felt some of the motion and layout in the original could be better, so I rebuilt it in Next.js. The redesign reworks parts of the interface, adds smoother transitions, online and same-PC multiplayer, controller support, lineup editing, in-game mods and R and EX member cards, and uses lighter card images. I have asked the original creator for permission and am still waiting for a reply. Most of the code was vibe coded with AI, while I added the photos, songs and notes myself.",
-    role: "Design and AI-Assisted Development",
-    duration: "2 weeks",
-    team: "Solo",
-    stack: ["Next.js", "React", "JavaScript", "CSS", "Supabase", "PostgreSQL", "Vercel"],
-    highlights: [
-      "Multiplayer, both online and on a single PC",
-      "Controller support",
-      "New R and EX member cards",
-      "Lineup editor and in-game mods",
-      "Smoother animation and a reworked interface",
-      "Card images optimized to load much lighter",
-    ],
-    challenge:
-      "The original game is not open source, so it took many attempts with AI to get a faithful starting point. Collecting the cards, songs and note charts was also slow, because there are so many of them and each one had to be added by hand.",
-    solution:
-      "The original appeared to be built with plain HTML, so I downloaded the files the live site serves to the browser, used them as a reference for AI and rebuilt the game in Next.js. I downloaded the card photos one by one, and instead of adding every song I started with the ones I like, so the library is still small but playable.",
-    results: [
-      { value: 2, suffix: "", label: "Multiplayer modes" },
-      { value: 2, suffix: "", label: "New card types, R and EX" },
-      { value: 2, suffix: "", label: "Weeks to build" },
-    ],
-    link: "https://jeketi-rhythm.rizkymp.my.id",
-    art: "mobile",
-    gallery: [
-      "/projects/jeketi-rhythm.webp",
-      { src: "/projects/jeketi-rhythm/tablet.webp", caption: "Tablet" },
-    ],
-  },
-  {
     image: "/projects/mod-vault.webp",
     slug: "mod-vault",
     title: "Mod Vault",
