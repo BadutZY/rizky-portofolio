@@ -306,6 +306,44 @@ export const projects: Project[] = [
     ],
   },
   {
+    image: "/projects/rhythm48.webp",
+    slug: "rhythm48",
+    title: "Rhythm48",
+    year: "2026",
+    kind: "Web Game",
+    desc: "A free JKT48 themed rhythm game in the browser, with four note lanes, member card collecting and no installation needed.",
+    overview:
+      "Rhythm48 is a JKT48 themed rhythm game that runs right in the browser, so there is nothing to install. I made it for JKT48 fans who want a rhythm game built around the group, and because I really enjoy this kind of game. Players hit notes on four lanes with the keyboard (D, F, J, K by default), a controller or the touch screen, across 25 songs and about four difficulty levels from Easy to Expert. The points earned can be spent on card packs to collect member cards from Team Love, Dream and Passion, with grades from C up to EX, and there are also Trainee cards. The cards in your lineup add bonus points, and there are daily rewards, mods that make a song easier or harder, and settings for music, sound effects and controls. It started as a remake of jeketi-rhythm, which I was given permission to build on with a few conditions. It is a fan made project and not an official JKT48 product.",
+    role: "Full Stack",
+    duration: "1 to 2 weeks",
+    team: "Solo",
+    stack: ["Next.js", "React", "JavaScript", "CSS", "Supabase", "PostgreSQL", "Vercel"],
+    highlights: [
+      "Four lane rhythm gameplay with 25 JKT48 songs, and more may be added later",
+      "Play with a keyboard, a controller or touch, with keys and buttons that can be remapped",
+      "Member cards from Team Love, Dream and Passion in 7 grades, plus Trainee cards",
+      "Card grades and your lineup add bonus points",
+      "Daily rewards, and mods that make the game easier or harder",
+      "Settings for music, sound effects, controls and more",
+    ],
+    challenge:
+      "Turning jeketi-rhythm into Rhythm48 meant changing the whole look, which was quite hard. There were many bugs to fix, and the animations were fairly heavy.",
+    solution:
+      "With the help of AI, I changed the game part by part until it became what it is now. The bugs were gradually fixed, and in the end it was ready to be released.",
+    results: [
+      { value: 25, suffix: "", label: "JKT48 songs" },
+      { value: 4, suffix: "", label: "Difficulty levels" },
+      { value: 7, suffix: "", label: "Card grades, C to EX" },
+    ],
+    link: "https://www.rhythm48.web.id/",
+    art: "dashboard",
+    featured: true,
+    gallery: [
+      "/projects/rhythm48.webp",
+      { src: "/projects/rhythm48/tablet.webp", caption: "Tablet" },
+    ],
+  },
+  {
     image: "/projects/badutzy-website.webp",
     slug: "badutzy-portfolio",
     title: "BadutZY Portfolio",
@@ -338,7 +376,6 @@ export const projects: Project[] = [
     link: "https://badutzy.rizkymp.my.id/",
     repo: "https://github.com/BadutZY/badutzy-portfolio",
     art: "landing",
-    featured: true,
     gallery: [
       "/projects/badutzy-website.webp",
       { src: "/projects/badutzy/tablet.webp", caption: "Tablet" },
